@@ -1,7 +1,7 @@
 /** A readable day plan from the reader's stops, ready to copy into a message or notes app. */
-import { durationLabel } from '$lib/categories';
-import type { Location } from '$lib/data/types';
-import type { TourMode } from '$lib/stores/tour.svelte';
+import { durationLabel } from '#lib/categories';
+import type { Location } from '#lib/data/types';
+import type { TourMode } from '#lib/stores/tour.svelte';
 
 export function buildItinerary(
 	stops: Location[],

@@ -2,7 +2,7 @@
  * Tiny guides for the situation the reader is actually in: grey sky, hot sun, or just the season.
  * They reuse the same ids and the same selection flow as the everyday collections.
  */
-import type { LocalizedText } from '$lib/data/types';
+import type { LocalizedText } from '#lib/data/types';
 
 export interface MiniGuide {
 	id: string;

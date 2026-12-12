@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { Map as LMap, TileLayer, Marker, DivIcon, ControlZoom, Polyline } from 'sveaflet';
 	import type { Map } from 'leaflet';
-	import { browser } from '$app/environment';
-	import type { Location } from '$lib/data/types';
-	import { localize } from '$lib/i18n';
-	import { locationMarks } from '$lib/stores/locationMarks.svelte';
-	import { fluentImg, locationIconName } from '$lib/icons';
-	import { mapTiles as tiles, type MapLayer as Layer } from '$lib/mapTiles';
-	import { haversineDistanceKm } from '$lib/geo';
-	import { tour } from '$lib/stores/tour.svelte';
+	import { browser } from '$app/env';
+	import type { Location } from '#lib/data/types';
+	import { localize } from '#lib/i18n';
+	import { locationMarks } from '#lib/stores/locationMarks.svelte';
+	import { fluentImg, locationIconName } from '#lib/icons';
+	import { mapTiles as tiles, type MapLayer as Layer } from '#lib/mapTiles';
+	import { haversineDistanceKm } from '#lib/geo';
+	import { tour } from '#lib/stores/tour.svelte';
 
 	const reducedMotion =
 		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

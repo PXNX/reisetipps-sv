@@ -3,7 +3,7 @@
  * often mention seasons or holidays, so this only reports open/closed when the text is clear.
  * Anything ambiguous gets no badge at all — a wrong "open" is worse than no badge.
  */
-import type { LocalizedText } from '$lib/data/types';
+import type { LocalizedText } from '#lib/data/types';
 
 export type OpenStatus = 'open' | 'closed' | 'unknown';
 

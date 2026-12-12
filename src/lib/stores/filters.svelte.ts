@@ -1,6 +1,6 @@
-import { browser } from '$app/environment';
-import { allCategories, allDurations } from '$lib/categories';
-import type { Category, Duration } from '$lib/data/types';
+import { browser } from '$app/env';
+import { allCategories, allDurations } from '#lib/categories';
+import type { Category, Duration } from '#lib/data/types';
 
 const KEY = 'recommend-filters';
 

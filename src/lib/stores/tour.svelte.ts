@@ -1,7 +1,7 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { SvelteSet } from 'svelte/reactivity';
-import { locations } from '$lib/data/locations';
-import type { Location } from '$lib/data/types';
+import { locations } from '#lib/data/locations';
+import type { Location } from '#lib/data/types';
 
 export type TourMode = 'walk' | 'bike';
 

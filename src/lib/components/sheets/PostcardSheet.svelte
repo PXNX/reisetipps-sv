@@ -1,10 +1,10 @@
 <script lang="ts">
 	/** Turns one place into a shareable picture. No account, no upload — just a PNG. */
-	import * as m from '$lib/paraglide/messages.js';
-	import { currentLocale } from '$lib/i18n';
-	import type { Location } from '$lib/data/types';
-	import { canvasToBlob, renderPostcard } from '$lib/postcard';
-	import { trackEvent } from '$lib/telemetry';
+	import * as m from '#lib/paraglide/messages.js';
+	import { currentLocale } from '#lib/i18n';
+	import type { Location } from '#lib/data/types';
+	import { canvasToBlob, renderPostcard } from '#lib/postcard';
+	import { trackEvent } from '#lib/telemetry';
 	import Icon from '../ui/Icon.svelte';
 	import BottomSheet from './BottomSheet.svelte';
 

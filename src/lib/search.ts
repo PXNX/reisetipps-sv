@@ -2,9 +2,9 @@
  * Search that understands how people actually talk about a day out: they type "Käse", "cheese",
  * "Aussicht" or make a small typo. Everything is normalised once per place, so typing stays quick.
  */
-import { categoryLabel, durationLabel } from '$lib/categories';
-import type { Location } from '$lib/data/types';
-import { localize } from '$lib/i18n';
+import { categoryLabel, durationLabel } from '#lib/categories';
+import type { Location } from '#lib/data/types';
+import { localize } from '#lib/i18n';
 
 type Locale = 'de' | 'en';
 

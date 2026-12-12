@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Spring } from 'svelte/motion';
-	import * as m from '$lib/paraglide/messages.js';
+	import * as m from '#lib/paraglide/messages.js';
 	import { untrack, type Snippet } from 'svelte';
 	import Icon from '../ui/Icon.svelte';
 

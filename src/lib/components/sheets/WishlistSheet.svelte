@@ -5,15 +5,15 @@
 	 * one after another so opening the sheet feels like flipping through a scrapbook.
 	 */
 	import { goto } from '$app/navigation';
-	import { localizeHref } from '$lib/paraglide/runtime';
-	import * as m from '$lib/paraglide/messages.js';
-	import { localize } from '$lib/i18n';
-	import { locationMarks } from '$lib/stores/locationMarks.svelte';
-	import { trackEvent } from '$lib/telemetry';
-	import { locations } from '$lib/data/locations';
-	import { directionsUrl, type Location } from '$lib/data/types';
+	import { localizeHref } from '#lib/paraglide/runtime';
+	import * as m from '#lib/paraglide/messages.js';
+	import { localize } from '#lib/i18n';
+	import { locationMarks } from '#lib/stores/locationMarks.svelte';
+	import { trackEvent } from '#lib/telemetry';
+	import { locations } from '#lib/data/locations';
+	import { directionsUrl, type Location } from '#lib/data/types';
 	import Icon from '../ui/Icon.svelte';
-	import { thumbnail } from '$lib/photos';
+	import { thumbnail } from '#lib/photos';
 	import BottomSheet from './BottomSheet.svelte';
 
 	interface Props {

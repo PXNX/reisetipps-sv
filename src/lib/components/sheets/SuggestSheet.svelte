@@ -1,9 +1,9 @@
 <script lang="ts">
 	/** A simple form that turns a suggestion into a message the reader can send anywhere. */
-	import * as m from '$lib/paraglide/messages.js';
-	import { currentLocale } from '$lib/i18n';
-	import { buildTipMessage, type TipFields } from '$lib/tipDraft';
-	import { trackEvent } from '$lib/telemetry';
+	import * as m from '#lib/paraglide/messages.js';
+	import { currentLocale } from '#lib/i18n';
+	import { buildTipMessage, type TipFields } from '#lib/tipDraft';
+	import { trackEvent } from '#lib/telemetry';
 	import Icon from '../ui/Icon.svelte';
 	import BottomSheet from './BottomSheet.svelte';
 

@@ -1,12 +1,12 @@
 <script lang="ts">
 	/** All recommendation choices, kept in a sheet so the map itself stays calm. */
-	import * as m from '$lib/paraglide/messages.js';
+	import * as m from '#lib/paraglide/messages.js';
 	import Icon from '../ui/Icon.svelte';
-	import { allCategories, allDurations, categoryLabel, durationLabel } from '$lib/categories';
-	import type { Category, Duration } from '$lib/data/types';
-	import { categoryIcons } from '$lib/icons';
-	import { filters } from '$lib/stores/filters.svelte';
-	import { trackEvent } from '$lib/telemetry';
+	import { allCategories, allDurations, categoryLabel, durationLabel } from '#lib/categories';
+	import type { Category, Duration } from '#lib/data/types';
+	import { categoryIcons } from '#lib/icons';
+	import { filters } from '#lib/stores/filters.svelte';
+	import { trackEvent } from '#lib/telemetry';
 	import BottomSheet from './BottomSheet.svelte';
 
 	interface Props {

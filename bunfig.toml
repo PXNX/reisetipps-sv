@@ -1,0 +1,6 @@
+# Bun's built-in formatter and linter replace Prettier/ESLint for everyday checks.
+# The settings mirror the old Prettier config so the diff stays small.
+[fmt]
+useTabs = true
+printWidth = 100
+singleQuote = true

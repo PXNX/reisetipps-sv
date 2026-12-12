@@ -5,13 +5,13 @@
 	 * from the details view of any place.
 	 */
 	import { page } from '$app/state';
-	import * as m from '$lib/paraglide/messages.js';
-	import { currentLocale, localize } from '$lib/i18n';
-	import { tour, tourRouteUrl } from '$lib/stores/tour.svelte';
-	import { filters } from '$lib/stores/filters.svelte';
-	import { shareOrCopy, sharePath } from '$lib/share';
-	import { buildItinerary } from '$lib/itinerary';
-	import { trackEvent } from '$lib/telemetry';
+	import * as m from '#lib/paraglide/messages.js';
+	import { currentLocale, localize } from '#lib/i18n';
+	import { tour, tourRouteUrl } from '#lib/stores/tour.svelte';
+	import { filters } from '#lib/stores/filters.svelte';
+	import { shareOrCopy, sharePath } from '#lib/share';
+	import { buildItinerary } from '#lib/itinerary';
+	import { trackEvent } from '#lib/telemetry';
 	import BottomSheet from './BottomSheet.svelte';
 	import Icon from '../ui/Icon.svelte';
 

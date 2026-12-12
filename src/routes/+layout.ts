@@ -1,7 +1,7 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { redirect } from '@sveltejs/kit';
-import { baseLocale, getLocale, localizeHref } from '$lib/paraglide/runtime';
-import { LOCALE_CHOICE_KEY } from '$lib/i18n';
+import { baseLocale, getLocale, localizeHref } from '#lib/paraglide/runtime';
+import { LOCALE_CHOICE_KEY } from '#lib/i18n';
 import type { LayoutLoad } from './$types';
 
 export const prerender = true;

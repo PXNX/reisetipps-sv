@@ -1,5 +1,5 @@
 import { page } from '$app/state';
-import { getLocale, type Locale } from '$lib/paraglide/runtime';
+import { getLocale, type Locale } from '#lib/paraglide/runtime';
 import type { LocalizedText } from './data/types';
 
 /** Set only when the reader explicitly picks a language in Settings. */

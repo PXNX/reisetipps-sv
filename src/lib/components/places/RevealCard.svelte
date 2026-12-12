@@ -3,12 +3,12 @@
 	 * The small pause between asking for a recommendation and seeing it: a postcard settles into
 	 * place, then the details sheet takes over. Tapping anywhere skips straight to the details.
 	 */
-	import * as m from '$lib/paraglide/messages.js';
-	import { localize } from '$lib/i18n';
-	import { categoryLabel } from '$lib/categories';
-	import { mediumPhoto, thumbnail } from '$lib/photos';
+	import * as m from '#lib/paraglide/messages.js';
+	import { localize } from '#lib/i18n';
+	import { categoryLabel } from '#lib/categories';
+	import { mediumPhoto, thumbnail } from '#lib/photos';
 	import Icon from '../ui/Icon.svelte';
-	import type { Location } from '$lib/data/types';
+	import type { Location } from '#lib/data/types';
 
 	interface Props {
 		location: Location;

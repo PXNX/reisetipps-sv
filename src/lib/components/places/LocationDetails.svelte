@@ -6,19 +6,19 @@
 		hikingMapUrl,
 		transitUrl,
 		type Location
-	} from '$lib/data/types';
-	import { localize } from '$lib/i18n';
-	import { categoryLabel } from '$lib/categories';
-	import { locationIconName, categoryIcons } from '$lib/icons';
+	} from '#lib/data/types';
+	import { localize } from '#lib/i18n';
+	import { categoryLabel } from '#lib/categories';
+	import { locationIconName, categoryIcons } from '#lib/icons';
 	import Icon from '../ui/Icon.svelte';
-	import { locationMarks } from '$lib/stores/locationMarks.svelte';
-	import { tour } from '$lib/stores/tour.svelte';
-	import { placeholderImage } from '$lib/placeholderImage';
-	import { mediumPhoto } from '$lib/photos';
-	import { openingStatus } from '$lib/openingHours';
-	import { trackEvent } from '$lib/telemetry';
+	import { locationMarks } from '#lib/stores/locationMarks.svelte';
+	import { tour } from '#lib/stores/tour.svelte';
+	import { placeholderImage } from '#lib/placeholderImage';
+	import { mediumPhoto } from '#lib/photos';
+	import { openingStatus } from '#lib/openingHours';
+	import { trackEvent } from '#lib/telemetry';
 	import ZoomableImage from './ZoomableImage.svelte';
-	import * as m from '$lib/paraglide/messages.js';
+	import * as m from '#lib/paraglide/messages.js';
 
 	let {
 		location,

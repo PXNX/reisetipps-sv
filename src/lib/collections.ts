@@ -2,7 +2,7 @@
  * Small, hand-picked sets that answer "what shall we do today?" without another long list.
  * They are just ids, so they stay in step with the place entries they point at.
  */
-import type { LocalizedText } from '$lib/data/types';
+import type { LocalizedText } from '#lib/data/types';
 import { seasonalGuides, weatherGuides, type MiniGuide } from './miniGuides';
 
 export interface Collection {

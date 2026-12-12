@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages.js';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	const sections = [
 		{ heading: m.privacy_data_heading, body: m.privacy_data_body },

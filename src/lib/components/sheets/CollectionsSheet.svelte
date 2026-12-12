@@ -1,10 +1,10 @@
 <script lang="ts">
 	/** Hand-picked mini collections: a gentler way in than a long list of every place. */
-	import * as m from '$lib/paraglide/messages.js';
-	import { collections } from '$lib/collections';
-	import { seasonalGuideFor, weatherGuides } from '$lib/miniGuides';
-	import { localize } from '$lib/i18n';
-	import { trackEvent } from '$lib/telemetry';
+	import * as m from '#lib/paraglide/messages.js';
+	import { collections } from '#lib/collections';
+	import { seasonalGuideFor, weatherGuides } from '#lib/miniGuides';
+	import { localize } from '#lib/i18n';
+	import { trackEvent } from '#lib/telemetry';
 	import Icon from '../ui/Icon.svelte';
 	import BottomSheet from './BottomSheet.svelte';
 

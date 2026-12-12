@@ -6,11 +6,11 @@
 	 * the hook reports a waiting build through `needRefresh`, so the new version is only swapped in
 	 * when the reader taps the button instead of the page reloading under them.
 	 */
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { onMount } from 'svelte';
-	import * as m from '$lib/paraglide/messages.js';
+	import * as m from '#lib/paraglide/messages.js';
 	import { useRegisterSW } from 'virtual:pwa-register/svelte';
-	import { trackEvent } from '$lib/telemetry';
+	import { trackEvent } from '#lib/telemetry';
 	import BottomSheet from './BottomSheet.svelte';
 	import Icon from '../ui/Icon.svelte';
 

@@ -5,11 +5,11 @@
 	 * has no such event, so it gets the manual Share-sheet steps instead. An explicit dismissal is
 	 * remembered, but the sheet can always be opened again from Settings.
 	 */
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { onMount } from 'svelte';
-	import * as m from '$lib/paraglide/messages.js';
-	import { trackEvent } from '$lib/telemetry';
-	import { installHint } from '$lib/stores/installHint.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import { trackEvent } from '#lib/telemetry';
+	import { installHint } from '#lib/stores/installHint.svelte';
 	import BottomSheet from './BottomSheet.svelte';
 	import Icon from '../ui/Icon.svelte';
 

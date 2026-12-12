@@ -5,18 +5,18 @@
 	 * button with a visible state — no icon-only surprises.
 	 */
 	import { page } from '$app/state';
-	import { localizeHref, locales } from '$lib/paraglide/runtime';
-	import { currentLocale, LOCALE_CHOICE_KEY } from '$lib/i18n';
-	import { textSize } from '$lib/stores/textSize.svelte';
-	import { installHint } from '$lib/stores/installHint.svelte';
-	import { trackEvent } from '$lib/telemetry';
-	import { mapTiles } from '$lib/mapTiles';
-	import * as m from '$lib/paraglide/messages.js';
+	import { localizeHref, locales } from '#lib/paraglide/runtime';
+	import { currentLocale, LOCALE_CHOICE_KEY } from '#lib/i18n';
+	import { textSize } from '#lib/stores/textSize.svelte';
+	import { installHint } from '#lib/stores/installHint.svelte';
+	import { trackEvent } from '#lib/telemetry';
+	import { mapTiles } from '#lib/mapTiles';
+	import * as m from '#lib/paraglide/messages.js';
 	import BottomSheet from './BottomSheet.svelte';
 	import Icon from '../ui/Icon.svelte';
 
-	import { locationMarks } from '$lib/stores/locationMarks.svelte';
-	import { locations } from '$lib/data/locations';
+	import { locationMarks } from '#lib/stores/locationMarks.svelte';
+	import { locations } from '#lib/data/locations';
 
 	interface Props {
 		open: boolean;

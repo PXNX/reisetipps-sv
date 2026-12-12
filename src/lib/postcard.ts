@@ -2,10 +2,10 @@
  * Draws a small "postcard from the lake" on a canvas. Local photos are same-origin, so the result
  * can be shared or downloaded without tainting the canvas.
  */
-import type { Location } from '$lib/data/types';
-import { categoryLabel } from '$lib/categories';
-import { mediumPhoto } from '$lib/photos';
-import { placeholderImage } from '$lib/placeholderImage';
+import type { Location } from '#lib/data/types';
+import { categoryLabel } from '#lib/categories';
+import { mediumPhoto } from '#lib/photos';
+import { placeholderImage } from '#lib/placeholderImage';
 
 type Locale = 'de' | 'en';
 

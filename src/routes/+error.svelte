@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { browser, dev } from '$app/environment';
+	import { browser, dev } from '$app/env';
 	import { page } from '$app/state';
-	import { localizeHref } from '$lib/paraglide/runtime';
-	import { trackEvent } from '$lib/telemetry';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import * as m from '$lib/paraglide/messages.js';
+	import { localizeHref } from '#lib/paraglide/runtime';
+	import { trackEvent } from '#lib/telemetry';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import * as m from '#lib/paraglide/messages.js';
 
 	const status = $derived(page.status);
 	const isMissing = $derived(status === 404);

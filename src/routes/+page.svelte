@@ -1,32 +1,32 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { browser } from '$app/environment';
-	import * as m from '$lib/paraglide/messages.js';
-	import { locations } from '$lib/data/locations';
-	import { directionsUrl, type Category, type Location } from '$lib/data/types';
-	import { categoryLabel } from '$lib/categories';
-	import { categoryIcons } from '$lib/icons';
-	import { currentLocale, localize } from '$lib/i18n';
-	import { findMatches } from '$lib/recommend';
-	import { matchesQuery } from '$lib/search';
-	import { openingStatus } from '$lib/openingHours';
-	import { haversineDistanceKm } from '$lib/geo';
-	import { parseShareState, shareOrCopy, sharePath } from '$lib/share';
-	import { tour } from '$lib/stores/tour.svelte';
-	import { locationMarks } from '$lib/stores/locationMarks.svelte';
-	import { filters } from '$lib/stores/filters.svelte';
-	import { trackEvent } from '$lib/telemetry';
-	import { thumbnail } from '$lib/photos';
-	import BottomSheet from '$lib/components/sheets/BottomSheet.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import RevealCard from '$lib/components/places/RevealCard.svelte';
-	import CollectionsSheet from '$lib/components/sheets/CollectionsSheet.svelte';
-	import PostcardSheet from '$lib/components/sheets/PostcardSheet.svelte';
-	import { getCollection } from '$lib/collections';
-	import FilterSheet from '$lib/components/sheets/FilterSheet.svelte';
-	import LocationDetails from '$lib/components/places/LocationDetails.svelte';
-	import type { MapLayer } from '$lib/mapTiles';
+	import { browser } from '$app/env';
+	import * as m from '#lib/paraglide/messages.js';
+	import { locations } from '#lib/data/locations';
+	import { directionsUrl, type Category, type Location } from '#lib/data/types';
+	import { categoryLabel } from '#lib/categories';
+	import { categoryIcons } from '#lib/icons';
+	import { currentLocale, localize } from '#lib/i18n';
+	import { findMatches } from '#lib/recommend';
+	import { matchesQuery } from '#lib/search';
+	import { openingStatus } from '#lib/openingHours';
+	import { haversineDistanceKm } from '#lib/geo';
+	import { parseShareState, shareOrCopy, sharePath } from '#lib/share';
+	import { tour } from '#lib/stores/tour.svelte';
+	import { locationMarks } from '#lib/stores/locationMarks.svelte';
+	import { filters } from '#lib/stores/filters.svelte';
+	import { trackEvent } from '#lib/telemetry';
+	import { thumbnail } from '#lib/photos';
+	import BottomSheet from '#lib/components/sheets/BottomSheet.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import RevealCard from '#lib/components/places/RevealCard.svelte';
+	import CollectionsSheet from '#lib/components/sheets/CollectionsSheet.svelte';
+	import PostcardSheet from '#lib/components/sheets/PostcardSheet.svelte';
+	import { getCollection } from '#lib/collections';
+	import FilterSheet from '#lib/components/sheets/FilterSheet.svelte';
+	import LocationDetails from '#lib/components/places/LocationDetails.svelte';
+	import type { MapLayer } from '#lib/mapTiles';
 
 	let selected = $state<Location | null>(null);
 	let layer = $state<MapLayer>('standard');
@@ -386,7 +386,7 @@
 
 <div class="relative h-dvh w-full overflow-hidden bg-base-200">
 	<div class="absolute inset-0">
-		{#await import('$lib/components/map/LeafletMap.svelte')}
+		{#await import('#lib/components/map/LeafletMap.svelte')}
 			<div class="flex h-full items-center justify-center">
 				<span class="loading loading-lg loading-spinner text-primary"></span>
 			</div>

@@ -1,20 +1,20 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { deLocalizeUrl, localizeHref } from '$lib/paraglide/runtime';
-	import * as m from '$lib/paraglide/messages.js';
+	import { deLocalizeUrl, localizeHref } from '#lib/paraglide/runtime';
+	import * as m from '#lib/paraglide/messages.js';
 	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
-	import GreetingSheet from '$lib/components/sheets/GreetingSheet.svelte';
-	import InstallHint from '$lib/components/sheets/InstallHint.svelte';
-	import ServiceWorker from '$lib/components/sheets/ServiceWorker.svelte';
-	import SettingsSheet from '$lib/components/sheets/SettingsSheet.svelte';
-	import PassportSheet from '$lib/components/sheets/PassportSheet.svelte';
-	import SuggestSheet from '$lib/components/sheets/SuggestSheet.svelte';
-	import TourPlanner from '$lib/components/sheets/TourPlanner.svelte';
-	import WishlistSheet from '$lib/components/sheets/WishlistSheet.svelte';
-	import { locationMarks } from '$lib/stores/locationMarks.svelte';
-	import { trackEvent } from '$lib/telemetry';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import favicon from '#lib/assets/favicon.svg';
+	import GreetingSheet from '#lib/components/sheets/GreetingSheet.svelte';
+	import InstallHint from '#lib/components/sheets/InstallHint.svelte';
+	import ServiceWorker from '#lib/components/sheets/ServiceWorker.svelte';
+	import SettingsSheet from '#lib/components/sheets/SettingsSheet.svelte';
+	import PassportSheet from '#lib/components/sheets/PassportSheet.svelte';
+	import SuggestSheet from '#lib/components/sheets/SuggestSheet.svelte';
+	import TourPlanner from '#lib/components/sheets/TourPlanner.svelte';
+	import WishlistSheet from '#lib/components/sheets/WishlistSheet.svelte';
+	import { locationMarks } from '#lib/stores/locationMarks.svelte';
+	import { trackEvent } from '#lib/telemetry';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	let { children } = $props();
 

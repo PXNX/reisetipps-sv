@@ -1,10 +1,10 @@
 <script lang="ts">
 	/** A quiet collection of visited places. No streaks, no pressure — just a little proof. */
-	import * as m from '$lib/paraglide/messages.js';
-	import { locations } from '$lib/data/locations';
-	import { localize } from '$lib/i18n';
-	import { categoryIcons } from '$lib/icons';
-	import { locationMarks } from '$lib/stores/locationMarks.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import { locations } from '#lib/data/locations';
+	import { localize } from '#lib/i18n';
+	import { categoryIcons } from '#lib/icons';
+	import { locationMarks } from '#lib/stores/locationMarks.svelte';
 	import Icon from '../ui/Icon.svelte';
 	import EmptyState from '../ui/EmptyState.svelte';
 	import BottomSheet from './BottomSheet.svelte';

@@ -2,10 +2,10 @@
  * Shareable links for a plan. Everything lives in the URL, so a tour or a set of filters can be
  * copied, sent in a message and opened later without an account or a database.
  */
-import { allCategories, allDurations } from '$lib/categories';
-import { locations } from '$lib/data/locations';
-import type { Category, Duration } from '$lib/data/types';
-import type { TourMode } from '$lib/stores/tour.svelte';
+import { allCategories, allDurations } from '#lib/categories';
+import { locations } from '#lib/data/locations';
+import type { Category, Duration } from '#lib/data/types';
+import type { TourMode } from '#lib/stores/tour.svelte';
 
 export interface ShareState {
 	focus?: string | null;
@@ -28,7 +28,7 @@ function splitList(value: string | null): string[] {
 }
 
 /** Reads a link defensively: unknown ids and values are dropped, never trusted. */
-export function parseShareState(params: URLSearchParams): ShareState {
+export function parseShareState(params: Pick<URLSearchParams, 'get'>): ShareState {
 	const focus = params.get('focus');
 	const mode = params.get('mode');
 	const duration = params.get('dur');

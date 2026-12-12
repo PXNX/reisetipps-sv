@@ -16,7 +16,7 @@ export interface ShareState {
 	query?: string;
 }
 
-const knownIds = new Set(locations.map((location) => location.id));
+const defaultKnownIds = new Set(locations.map((location) => location.id));
 
 function splitList(value: string | null): string[] {
 	return value
@@ -28,16 +28,19 @@ function splitList(value: string | null): string[] {
 }
 
 /** Reads a link defensively: unknown ids and values are dropped, never trusted. */
-export function parseShareState(params: Pick<URLSearchParams, 'get'>): ShareState {
+export function parseShareState(
+	params: Pick<URLSearchParams, 'get'>,
+	known: Set<string> = defaultKnownIds
+): ShareState {
 	const focus = params.get('focus');
 	const mode = params.get('mode');
 	const duration = params.get('dur');
 	const query = params.get('q')?.trim().slice(0, 80) ?? '';
 
 	return {
-		focus: focus && knownIds.has(focus) ? focus : null,
+		focus: focus && known.has(focus) ? focus : null,
 		tour: splitList(params.get('tour'))
-			.filter((id) => knownIds.has(id))
+			.filter((id) => known.has(id))
 			.slice(0, 12),
 		mode: mode === 'bike' || mode === 'walk' ? mode : undefined,
 		categories: splitList(params.get('cat')).filter((value): value is Category =>
@@ -52,10 +55,11 @@ export function parseShareState(params: Pick<URLSearchParams, 'get'>): ShareStat
 }
 
 /** Relative URL for the current state. The caller makes it absolute when copying. */
-export function sharePath(state: ShareState): string {
+export function sharePath(state: ShareState, known: Set<string> = defaultKnownIds): string {
 	const params = new URLSearchParams();
-	if (state.focus) params.set('focus', state.focus);
-	if (state.tour && state.tour.length > 0) params.set('tour', state.tour.join(','));
+	if (state.focus && known.has(state.focus)) params.set('focus', state.focus);
+	const tour = state.tour?.filter((id) => known.has(id)) ?? [];
+	if (tour.length > 0) params.set('tour', tour.join(','));
 	if (state.mode) params.set('mode', state.mode);
 	if (state.categories && state.categories.length > 0) {
 		params.set('cat', state.categories.join(','));

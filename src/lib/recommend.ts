@@ -35,8 +35,8 @@ function byDistanceTo(origin: Coordinates | null) {
 	};
 }
 
-export function findMatches(filters: RecommendFilters): Location[] {
-	return locations
+export function findMatches(filters: RecommendFilters, pool: Location[] = locations): Location[] {
+	return pool
 		.map((location) => ({ location, score: scoreLocation(location, filters) }))
 		.filter((entry): entry is { location: Location; score: number } => entry.score !== null)
 		.sort((a, b) => b.score - a.score || byDistanceTo(filters.origin)(a.location, b.location))
@@ -51,9 +51,10 @@ export function findMatches(filters: RecommendFilters): Location[] {
  */
 export function pickRecommendation(
 	filters: RecommendFilters,
-	excludeIds: string[] = []
+	excludeIds: string[] = [],
+	pool: Location[] = locations
 ): Location | null {
-	const scored = locations
+	const scored = pool
 		.map((location) => ({ location, score: scoreLocation(location, filters) }))
 		.filter((entry): entry is { location: Location; score: number } => entry.score !== null);
 
@@ -69,7 +70,7 @@ export function pickRecommendation(
 	}
 
 	const unseen = topTier.filter((location) => !excludeIds.includes(location.id));
-	const pool = unseen.length > 0 ? unseen : topTier;
+	const candidates = unseen.length > 0 ? unseen : topTier;
 
-	return pool[Math.floor(Math.random() * pool.length)];
+	return candidates[Math.floor(Math.random() * candidates.length)];
 }

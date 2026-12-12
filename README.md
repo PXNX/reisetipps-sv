@@ -20,6 +20,8 @@ bun lint             # Bun's built-in lint for JS/TS
 bun fmt              # Bun's built-in formatter (uses the Prettier config)
 bun run lint:strict  # Prettier + ESLint, including .svelte files
 bun run test         # Vitest unit tests
+bun run build        # production build into build/
+bun run ci           # check + lint + test + build in one go
 bun run i18n:compile # Regenerate messages after editing messages/*.json
 ```
 
@@ -30,9 +32,10 @@ built-in tools. The stricter Prettier/ESLint pair remains available as `lint:str
 
 ```
 src/
-├── routes/                 # SvelteKit routes: map screen, privacy, redirects, error pages
+├── routes/                 # SvelteKit routes: map screen, changelog, privacy, redirects, error pages
 │   ├── +page.svelte        # the single full-screen map view
-│   ├── +layout.svelte      # floating header, shared sheets
+│   ├── +layout.svelte      # desktop sidebar, mobile header, shared sheets
+│   ├── changelog/          # reader-facing changelog with calendar and filters
 │   ├── +error.svelte       # localised, themed error view
 │   └── layout.css          # theme, type scale, motion and focus styles
 ├── lib/
@@ -43,7 +46,8 @@ src/
 │   ├── data/
 │   │   ├── locations.ts    # the place entries only
 │   │   └── types.ts        # shared types, stations and map links
-│   ├── stores/             # localStorage-backed wishlist, tour, filters, text size
+│   ├── stores/             # localStorage-backed wishlist, tour, filters, text size, shell
+│   ├── test/               # fixtures and browser mocks for unit tests
 │   ├── assets/             # logo and favicon source SVGs
 │   └── paraglide/          # generated i18n output (do not edit)
 ├── error.html              # standalone fallback for the static adapter

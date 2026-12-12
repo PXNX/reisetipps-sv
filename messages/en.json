@@ -222,5 +222,19 @@
 	"consult_copy": "Copy text",
 	"consult_copied": "Copied",
 	"consult_share": "Share",
-	"consult_again": "Back to route"
+	"consult_again": "Back to route",
+	"changelog_title": "What's new",
+	"changelog_intro": "What changed in the Bodensee Guide – filtered by day or kind.",
+	"changelog_open": "What's new",
+	"changelog_empty": "Nothing new on this day.",
+	"changelog_kind_label": "Kind",
+	"changelog_kind_all": "Everything",
+	"changelog_kind_feature": "New",
+	"changelog_kind_fix": "Fix",
+	"changelog_kind_polish": "Polish",
+	"changelog_latest": "Current",
+	"calendar_previous_month": "Previous month",
+	"calendar_next_month": "Next month",
+	"calendar_show_all": "Show all days",
+	"settings_changelog": "What's new"
 }

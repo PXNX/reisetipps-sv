@@ -28,9 +28,13 @@
 
 <BottomSheet {open} {onclose} title={m.passport_title()}>
 	<div class="space-y-5">
-		<div class="surface p-4">
+		<div class="rounded-box border border-white/8 bg-base-200/50 p-4">
 			<div class="flex items-center gap-3">
-				<span class="icon-tile h-11 w-11"><Icon name="check-circle" size={22} /></span>
+				<span
+					class="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+				>
+					<Icon name="check-circle" size={22} />
+				</span>
 				<div class="min-w-0 flex-1">
 					<p class="font-semibold">
 						{m.passport_progress({ count: stamps.length, total: locations.length })}
@@ -52,7 +56,7 @@
 			<ul class="grid grid-cols-3 gap-2 sm:grid-cols-4">
 				{#each stamps as place, index (place.id)}
 					<li
-						class="rise-in surface flex flex-col items-center gap-1.5 p-2.5 text-center"
+						class="rise-in flex flex-col items-center gap-1.5 rounded-box border border-white/8 bg-base-200/50 p-2.5 text-center"
 						style="animation-delay: {Math.min(index, 12) * 35}ms"
 					>
 						<span class="grid h-10 w-10 place-items-center rounded-full bg-success/15 text-success">

@@ -30,7 +30,7 @@
 	></button>
 
 	<div
-		class="reveal-card glass-panel rise-in relative w-full max-w-sm overflow-hidden rounded-[1.6rem] p-2"
+		class="reveal-card rise-in relative w-full max-w-sm overflow-hidden rounded-[1.6rem] border border-white/10 bg-base-100/90 p-2 shadow-2xl"
 	>
 		<button type="button" class="block w-full text-left" onclick={oncontinue}>
 			<img
@@ -60,7 +60,6 @@
 
 <style>
 	.reveal-card {
-		box-shadow: var(--shadow-sheet);
 		animation: reveal-in 420ms var(--ease-spring) both;
 	}
 

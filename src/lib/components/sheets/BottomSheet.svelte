@@ -177,7 +177,7 @@
 				{#if dismissible}
 					<button
 						type="button"
-						class="icon-btn -mr-1 text-base-content/80 hover:text-base-content"
+						class="btn btn-circle btn-ghost h-11 w-11 min-h-11 -mr-1 text-base-content/80 hover:text-base-content"
 						onclick={onclose}
 						aria-label={m.close()}
 					>

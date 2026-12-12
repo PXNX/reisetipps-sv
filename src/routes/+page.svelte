@@ -172,6 +172,8 @@
 		activeCollectionId = id;
 		collectionOpen = false;
 		listOpen = true;
+		// A hand-picked set should show its places, not the leftovers of an earlier filter.
+		filters.reset();
 	}
 
 	function leaveCollection() {
@@ -406,15 +408,15 @@
 	<!-- Search shares the top row with the wishlist and settings buttons from the layout, which
 	     sit in the top-right corner (2 × 2.75rem plus gaps), so the map below stays uncovered. -->
 	<div
-		class="pointer-events-none absolute top-[max(0.5rem,env(safe-area-inset-top))] right-[7.25rem] left-3 z-[1000] sm:right-auto sm:left-4 sm:w-[26rem]"
+		class="pointer-events-none absolute top-[max(0.5rem,env(safe-area-inset-top))] right-[7.25rem] left-3 z-[1000] sm:right-auto sm:left-4 sm:w-[26rem] lg:right-4"
 	>
 		<div
-			class="glass-panel pointer-events-auto flex h-11 items-center gap-1 rounded-full pr-1 pl-3.5 transition-shadow duration-200 focus-within:border-primary/60 focus-within:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-primary)_22%,transparent)]"
+			class="pointer-events-auto flex h-11 items-center gap-1 rounded-full border border-white/10 bg-base-100/90 pr-1 pl-3.5 shadow-xl transition-shadow duration-200 focus-within:border-primary/60 focus-within:ring-3 focus-within:ring-primary/20"
 		>
 			<Icon name="search" class="shrink-0 text-base-content/55" />
 			<input
 				type="search"
-				class="field-bare h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-base outline-none placeholder:text-base-content/45"
+				class="h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-base outline-none placeholder:text-base-content/45 focus:outline-none"
 				bind:value={query}
 				onkeydown={onSearchKeydown}
 				placeholder={m.map_search_placeholder()}
@@ -424,7 +426,7 @@
 			{#if voiceSupported}
 				<button
 					type="button"
-					class="icon-btn h-9 w-9 border-0 bg-transparent {listening
+					class="btn btn-circle btn-ghost btn-sm h-9 w-9 min-h-9 {listening
 						? 'mic-pulse text-primary'
 						: 'text-base-content/60'}"
 					onclick={toggleVoice}
@@ -438,7 +440,7 @@
 			{#if query}
 				<button
 					type="button"
-					class="icon-btn h-9 w-9 border-0 bg-transparent"
+					class="btn btn-circle btn-ghost btn-sm h-9 w-9 min-h-9"
 					onclick={() => (query = '')}
 					aria-label={m.map_clear_search()}
 					title={m.map_clear_search()}
@@ -450,7 +452,7 @@
 
 		{#if voiceError}
 			<p
-				class="glass-panel pointer-events-auto mt-2 rounded-xl px-3 py-2 text-sm text-error"
+				class="pointer-events-auto mt-2 rounded-xl border border-white/10 bg-base-100/90 px-3 py-2 text-sm text-error shadow-xl"
 				role="alert"
 			>
 				{m.voice_error()}
@@ -459,7 +461,7 @@
 
 		{#if query.trim()}
 			<div
-				class="glass-panel pointer-events-auto mt-2 overflow-hidden rounded-[1.15rem] p-1.5"
+				class="pointer-events-auto mt-2 overflow-hidden rounded-[1.15rem] border border-white/10 bg-base-100/90 p-1.5 shadow-xl"
 				role="listbox"
 				aria-label={m.map_search_placeholder()}
 			>
@@ -509,7 +511,7 @@
 									href={directionsUrl(location, origin)}
 									target="_blank"
 									rel="noreferrer"
-									class="icon-btn h-10 w-10 shrink-0 border-0 bg-primary/15 text-primary"
+									class="btn btn-circle btn-sm h-10 w-10 min-h-10 shrink-0 border-0 bg-primary/15 text-primary"
 									aria-label={m.bring_me_there()}
 									title={m.bring_me_there()}
 									onclick={() =>
@@ -533,9 +535,9 @@
 			>
 				<button
 					type="button"
-					class="chip min-h-11 shrink-0 gap-1.5 px-3.5 text-[0.95rem] {activeCollection
-						? 'chip-primary'
-						: ''}"
+					class="btn btn-sm h-11 shrink-0 gap-1.5 rounded-full px-3.5 text-[0.95rem] {activeCollection
+						? 'btn-primary'
+						: 'btn-soft'}"
 					onclick={() => {
 						collectionOpen = true;
 						trackEvent('collections_sheet_opened', {});
@@ -548,9 +550,9 @@
 					{@const selected = filters.categories.includes(category)}
 					<button
 						type="button"
-						class="chip min-h-11 shrink-0 gap-1.5 px-3.5 text-[0.95rem] {selected
-							? 'chip-primary'
-							: ''}"
+						class="btn btn-sm h-11 shrink-0 gap-1.5 rounded-full px-3.5 text-[0.95rem] {selected
+							? 'btn-primary'
+							: 'btn-soft'}"
 						aria-pressed={selected}
 						onclick={() => toggleQuickCategory(category)}
 					>
@@ -561,7 +563,7 @@
 				{#if filters.active}
 					<button
 						type="button"
-						class="chip min-h-11 shrink-0 px-3.5 text-[0.95rem]"
+						class="btn btn-sm h-11 shrink-0 rounded-full px-3.5 text-[0.95rem] btn-soft"
 						onclick={() => filters.reset()}
 					>
 						<Icon name="close" size={16} />
@@ -570,7 +572,7 @@
 				{/if}
 				<button
 					type="button"
-					class="chip min-h-11 shrink-0 px-3.5 text-[0.95rem]"
+					class="btn btn-sm h-11 shrink-0 rounded-full px-3.5 text-[0.95rem] btn-soft"
 					onclick={() => {
 						filterOpen = true;
 						trackEvent('filter_sheet_opened', {});
@@ -586,50 +588,51 @@
 	<!-- Layer switcher. Phones and tablets get one small button with a menu under the top-right
 	     buttons; wide screens have room for the labelled control in the top row. -->
 	{#if !query.trim()}
-		<div
+		<details
 			bind:this={layerMenu}
-			class="absolute top-[calc(max(0.5rem,env(safe-area-inset-top))+3.25rem)] right-3 z-[1000] flex flex-col items-end gap-2 lg:hidden"
+			bind:open={layersOpen}
+			class="dropdown dropdown-end absolute top-[calc(max(0.5rem,env(safe-area-inset-top))+3.25rem)] right-3 z-[1000] lg:hidden"
 		>
-			<button
-				type="button"
-				class="icon-btn text-base-content/85 shadow-[var(--shadow-float)]"
+			<summary
+				class="btn btn-circle btn-ghost border border-white/8 bg-base-100/90 text-base-content/85 shadow-xl"
 				aria-label="{m.map_layers()}: {currentLayer.label()}"
 				title={m.map_layers()}
-				aria-expanded={layersOpen}
-				onclick={() => (layersOpen = !layersOpen)}
 			>
 				<Icon name={currentLayer.icon} size={21} />
-			</button>
-			{#if layersOpen}
-				<div
-					class="glass-panel pop-in flex origin-top-right flex-col gap-0.5 rounded-2xl p-1.5"
-					role="group"
-					aria-label={m.map_layers()}
-				>
-					{#each layerOptions as option (option.id)}
-						<button
-							type="button"
-							class="seg-btn justify-start rounded-xl"
-							aria-pressed={layer === option.id}
-							onclick={() => setLayer(option.id)}
-						>
-							<Icon name={option.icon} />
-							{option.label()}
-						</button>
-					{/each}
-				</div>
-			{/if}
-		</div>
-
-		<!-- The wrapper carries the breakpoint: .seg sets its own display, which would win over `hidden`. -->
-		<div
-			class="absolute top-[max(0.5rem,env(safe-area-inset-top))] right-[7.25rem] z-[1000] hidden lg:block"
-		>
-			<div class="seg" role="group" aria-label={m.map_layers()}>
+			</summary>
+			<div
+				class="dropdown-content mt-2 flex origin-top-right flex-col gap-0.5 rounded-2xl border border-white/10 bg-base-100/90 p-1.5 shadow-xl"
+				role="group"
+				aria-label={m.map_layers()}
+			>
 				{#each layerOptions as option (option.id)}
 					<button
 						type="button"
-						class="seg-btn"
+						class="btn btn-sm justify-start rounded-xl {layer === option.id
+							? 'btn-primary'
+							: 'btn-ghost'}"
+						aria-pressed={layer === option.id}
+						onclick={() => setLayer(option.id)}
+					>
+						<Icon name={option.icon} />
+						{option.label()}
+					</button>
+				{/each}
+			</div>
+		</details>
+		<!-- The wrapper carries the breakpoint so the join can keep its own display. -->
+		<div
+			class="absolute top-[max(0.5rem,env(safe-area-inset-top))] right-4 z-[1000] hidden lg:block"
+		>
+			<div
+				class="join rounded-full border border-white/8 bg-base-100/90 p-1 shadow-xl"
+				role="group"
+				aria-label={m.map_layers()}
+			>
+				{#each layerOptions as option (option.id)}
+					<button
+						type="button"
+						class="btn join-item btn-sm {layer === option.id ? 'btn-primary' : 'btn-ghost'}"
 						aria-pressed={layer === option.id}
 						onclick={() => setLayer(option.id)}
 					>
@@ -643,7 +646,7 @@
 
 	{#if notice}
 		<div
-			class="glass-panel rise-in absolute inset-x-3 bottom-[5.75rem] z-[1000] flex items-start gap-3 rounded-2xl p-3.5 sm:inset-x-auto sm:left-4 sm:max-w-sm"
+			class="rise-in absolute inset-x-3 bottom-[5.75rem] z-[1000] flex items-start gap-3 rounded-2xl border border-white/10 bg-base-100/90 p-3.5 shadow-xl sm:inset-x-auto sm:left-4 sm:max-w-sm"
 			role="status"
 		>
 			<Icon name="info" class="mt-0.5 shrink-0 text-primary" />
@@ -657,7 +660,7 @@
 			</div>
 			<button
 				type="button"
-				class="icon-btn h-8 w-8 shrink-0 border-0 bg-transparent text-base-content/60"
+				class="btn btn-circle btn-ghost btn-sm h-8 w-8 min-h-8 shrink-0 text-base-content/60"
 				onclick={() => (notice = null)}
 				aria-label={m.close()}
 			>
@@ -668,7 +671,7 @@
 
 	{#if activeCollection}
 		<div
-			class="glass-panel pointer-events-auto absolute inset-x-3 bottom-[5.9rem] z-[1000] mx-auto flex max-w-sm items-center gap-2 rounded-xl px-3 py-2 sm:right-auto sm:left-4"
+			class="pointer-events-auto absolute inset-x-3 bottom-[5.9rem] z-[1000] mx-auto flex max-w-sm items-center gap-2 rounded-xl border border-white/10 bg-base-100/90 px-3 py-2 shadow-xl sm:right-auto sm:left-4"
 		>
 			<Icon name="sparkle" class="shrink-0 text-primary" size={17} />
 			<span class="min-w-0 flex-1 truncate text-sm font-semibold">
@@ -676,7 +679,7 @@
 			</span>
 			<button
 				type="button"
-				class="icon-btn h-8 w-8 shrink-0 border-0 bg-transparent text-base-content/60"
+				class="btn btn-circle btn-ghost btn-sm h-8 w-8 min-h-8 shrink-0 text-base-content/60"
 				onclick={leaveCollection}
 				aria-label={m.collections_clear()}
 				title={m.collections_clear()}
@@ -694,7 +697,7 @@
 		<div class="pointer-events-auto mx-auto flex max-w-2xl items-center gap-2">
 			<button
 				type="button"
-				class="glass-panel flex h-13 shrink-0 items-center gap-2 rounded-full px-3.5 font-semibold sm:px-4"
+				class="btn h-13 shrink-0 gap-2 rounded-full border border-white/10 bg-base-100/90 px-3.5 font-semibold shadow-xl hover:bg-base-200 sm:px-4"
 				onclick={openList}
 				aria-label={m.map_view_list()}
 				title={m.map_view_list()}
@@ -718,7 +721,7 @@
 			</button>
 			<button
 				type="button"
-				class="glass-panel relative flex h-13 shrink-0 items-center gap-2 rounded-full px-3.5 font-semibold sm:px-4"
+				class="btn relative h-13 shrink-0 gap-2 rounded-full border border-white/10 bg-base-100/90 px-3.5 font-semibold shadow-xl hover:bg-base-200 sm:px-4"
 				onclick={() => {
 					filterOpen = true;
 					trackEvent('filter_sheet_opened', {});
@@ -797,7 +800,8 @@
 					{@const visited = locationMarks.isVisited(location.id)}
 					{@const wishlisted = locationMarks.isWishlisted(location.id)}
 					{@const openState = openingStatus(location.openingHours)}
-					<div class="rise-in row-link" style="animation-delay: {Math.min(index, 8) * 22}ms">
+					<div class="rise-in btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
+						style="animation-delay: {Math.min(index, 8) * 22}ms">
 						<button
 							type="button"
 							class="flex min-w-0 flex-1 items-center gap-3 text-left"
@@ -840,7 +844,7 @@
 							href={directionsUrl(location, origin)}
 							target="_blank"
 							rel="noreferrer"
-							class="icon-btn h-11 w-11 shrink-0 border-0 bg-primary/15 text-primary"
+							class="btn btn-circle btn-sm h-11 w-11 min-h-11 shrink-0 border-0 bg-primary/15 text-primary"
 							aria-label={m.bring_me_there()}
 							title={m.bring_me_there()}
 							onclick={() =>
@@ -866,12 +870,12 @@
 		<div class="space-y-5">
 			{#if resultSource}
 				<div class="flex flex-wrap items-center gap-2">
-					<span class="chip chip-primary">
+					<span class="badge badge-soft badge-primary h-7 gap-1.5 px-2.5">
 						<Icon name="sparkle" class="twinkle" size={15} />
 						{resultSource === 'gps' ? m.nearby_from_gps() : m.nearby_from_map()}
 					</span>
 					{#if resultDistance !== null}
-						<span class="chip">{m.nearby_distance({ km: resultDistance.toFixed(1) })}</span>
+						<span class="badge badge-soft h-7 gap-1.5 px-2.5">{m.nearby_distance({ km: resultDistance.toFixed(1) })}</span>
 					{/if}
 				</div>
 			{/if}

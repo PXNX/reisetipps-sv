@@ -83,7 +83,7 @@
 
 	<div class="flex flex-wrap gap-1.5">
 		{#each location.categories as category, i (category)}
-			<span class="chip">
+			<span class="badge badge-soft h-7 gap-1.5 px-2.5">
 				<Icon
 					name={i === 0 && location.icon ? locationIconName(location) : categoryIcons[category]}
 					size={17}
@@ -119,7 +119,7 @@
 		<p class="mt-1.5 text-base leading-relaxed">{localize(location.tip)}</p>
 	</div>
 
-	<dl class="surface divide-y divide-white/8 overflow-hidden">
+	<dl class="rounded-box divide-y divide-white/8 overflow-hidden border border-white/8 bg-base-200/50">
 		<div class="flex flex-wrap items-baseline justify-between gap-1 px-4 py-3">
 			<dt class="text-sm text-base-content/65">{m.nearest_station()}</dt>
 			<dd class="text-base font-semibold">{location.nearestStation}</dd>
@@ -129,7 +129,7 @@
 				<dt class="text-sm text-base-content/65">{m.opening_hours()}</dt>
 				<dd class="flex flex-wrap items-center justify-end gap-2 text-base font-semibold">
 					{#if openState !== 'unknown'}
-						<span class="chip {openState === 'open' ? 'chip-success' : ''}">
+						<span class="badge badge-soft h-7 gap-1.5 px-2.5 {openState === 'open' ? 'badge-success' : ''}">
 							<span
 								class="h-2 w-2 rounded-full {openState === 'open'
 									? 'bg-success'
@@ -150,10 +150,10 @@
 			href={transitUrl(location, origin)}
 			target="_blank"
 			rel="noreferrer"
-			class="row-link"
+			class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
 			onclick={() => openLink('transit')}
 		>
-			<span class="icon-tile"><Icon name="transit" size={20} /></span>
+			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="transit" size={20} /></span>
 			<span class="min-w-0 flex-1">
 				<span class="block font-semibold">{m.transit_action()}</span>
 				<span class="block text-sm text-base-content/60">
@@ -166,10 +166,10 @@
 			href={googleMapsUrl(location)}
 			target="_blank"
 			rel="noreferrer"
-			class="row-link"
+			class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
 			onclick={() => openLink('maps')}
 		>
-			<span class="icon-tile"><Icon name="map" size={20} /></span>
+			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="map" size={20} /></span>
 			<span class="min-w-0 flex-1">
 				<span class="block font-semibold">{m.link_maps()}</span>
 				<span class="block text-sm text-base-content/60">{m.link_maps_desc()}</span>
@@ -180,10 +180,10 @@
 			href={hikingMapUrl(location)}
 			target="_blank"
 			rel="noreferrer"
-			class="row-link"
+			class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
 			onclick={() => openLink('hiking')}
 		>
-			<span class="icon-tile"><Icon name="walk" size={20} /></span>
+			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="walk" size={20} /></span>
 			<span class="min-w-0 flex-1">
 				<span class="block font-semibold">{m.link_hiking()}</span>
 				<span class="block text-sm text-base-content/60">{m.link_hiking_desc()}</span>
@@ -194,10 +194,10 @@
 			href={cyclingMapUrl(location)}
 			target="_blank"
 			rel="noreferrer"
-			class="row-link"
+			class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
 			onclick={() => openLink('cycling')}
 		>
-			<span class="icon-tile"><Icon name="bike" size={20} /></span>
+			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="bike" size={20} /></span>
 			<span class="min-w-0 flex-1">
 				<span class="block font-semibold">{m.link_cycling()}</span>
 				<span class="block text-sm text-base-content/60">{m.link_cycling_desc()}</span>
@@ -210,10 +210,10 @@
 				href={location.url}
 				target="_blank"
 				rel="noreferrer"
-				class="row-link"
+				class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
 				onclick={() => openLink('website')}
 			>
-				<span class="icon-tile"><Icon name="globe" size={20} /></span>
+				<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="globe" size={20} /></span>
 				<span class="min-w-0 flex-1 font-semibold">{m.more_info()}</span>
 				<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
 			</a>
@@ -222,14 +222,13 @@
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 	<div class="space-y-3 border-t border-white/8 pt-5">
-		<button type="button" class="row-link" onclick={onpostcard}>
-			<span class="icon-tile"><Icon name="image" size={20} /></span>
+		<button type="button" class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal" onclick={onpostcard}>
+			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="image" size={20} /></span>
 			<span class="min-w-0 flex-1 font-semibold">{m.postcard_action()}</span>
 			<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
 		</button>
 		<button
-			class="btn w-full gap-2 btn-lg {inTour ? 'btn-soft' : 'btn-primary'}"
-			class:tour-added={inTour}
+			class="btn w-full gap-2 btn-lg {inTour ? 'btn-soft text-primary' : 'btn-primary'}"
 			onclick={toggleTour}
 			aria-pressed={inTour}
 		>
@@ -238,8 +237,7 @@
 		</button>
 		<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
 			<button
-				class="toggle-mark toggle-visited btn gap-2"
-				class:is-on={visited}
+				class="btn gap-2 {visited ? 'btn-soft border-success/40 text-success' : 'btn-soft'}"
 				onclick={toggleVisited}
 				aria-pressed={visited}
 			>
@@ -247,8 +245,7 @@
 				{visited ? m.unmark_visited() : m.mark_visited()}
 			</button>
 			<button
-				class="toggle-mark toggle-wishlist wishlist-toggle btn gap-2"
-				class:is-on={wishlisted}
+				class="wishlist-toggle btn gap-2 {wishlisted ? 'btn-soft border-secondary/40 text-secondary' : 'btn-soft'}"
 				onclick={toggleWishlist}
 				aria-pressed={wishlisted}
 			>
@@ -259,41 +256,3 @@
 	</div>
 </div>
 
-<style>
-	.tip {
-		border: 1px solid color-mix(in oklab, var(--color-secondary) 24%, transparent);
-		border-left: 3px solid var(--color-secondary);
-		border-radius: var(--radius-field);
-		background: color-mix(in oklab, var(--color-secondary) 8%, transparent);
-		padding: 0.9rem 1rem;
-	}
-
-	.btn.btn-soft.tour-added {
-		--btn-bg: color-mix(in oklab, var(--color-primary) 14%, transparent);
-		--btn-border: color-mix(in oklab, var(--color-primary) 32%, transparent);
-		color: var(--color-primary);
-	}
-
-	/* The two bookmark toggles stay quiet until they are actually on. */
-	.btn.toggle-mark {
-		--btn-bg: var(--surface);
-		--btn-border: var(--line);
-		min-height: 3rem;
-	}
-
-	.btn.toggle-mark:hover {
-		--btn-bg: var(--surface-hover);
-	}
-
-	.btn.toggle-mark.is-on.toggle-visited {
-		--btn-bg: color-mix(in oklab, var(--color-success) 14%, transparent);
-		--btn-border: color-mix(in oklab, var(--color-success) 38%, transparent);
-		color: var(--color-success);
-	}
-
-	.btn.toggle-mark.is-on.toggle-wishlist {
-		--btn-bg: color-mix(in oklab, var(--color-secondary) 14%, transparent);
-		--btn-border: color-mix(in oklab, var(--color-secondary) 38%, transparent);
-		color: var(--color-secondary);
-	}
-</style>

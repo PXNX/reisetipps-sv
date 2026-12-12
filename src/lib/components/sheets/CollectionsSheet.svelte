@@ -33,8 +33,16 @@
 				{m.guides_now()}
 			</h3>
 			{#each guides as guide (guide.id)}
-				<button type="button" class="rise-in row-link" onclick={() => select(guide.id)}>
-					<span class="icon-tile h-11 w-11"><Icon name={guide.icon} size={22} /></span>
+				<button
+					type="button"
+					class="rise-in btn h-auto w-full flex-nowrap justify-start gap-3 rounded-field btn-ghost px-3 py-2.5 text-left font-normal"
+					onclick={() => select(guide.id)}
+				>
+					<span
+						class="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+					>
+						<Icon name={guide.icon} size={22} />
+					</span>
 					<span class="min-w-0 flex-1">
 						<span class="block truncate font-semibold">{localize(guide.title)}</span>
 						<span class="block truncate text-sm text-base-content/65">
@@ -55,11 +63,15 @@
 					<li>
 						<button
 							type="button"
-							class="rise-in row-link"
+							class="rise-in btn h-auto w-full flex-nowrap justify-start gap-3 rounded-field btn-ghost px-3 py-2.5 text-left font-normal"
 							style="animation-delay: {Math.min(index, 6) * 45}ms"
 							onclick={() => select(collection.id)}
 						>
-							<span class="icon-tile h-11 w-11"><Icon name={collection.icon} size={22} /></span>
+							<span
+								class="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+							>
+								<Icon name={collection.icon} size={22} />
+							</span>
 							<span class="min-w-0 flex-1">
 								<span class="block truncate font-semibold">{localize(collection.title)}</span>
 								<span class="block truncate text-sm text-base-content/65">

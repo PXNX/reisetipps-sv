@@ -143,7 +143,7 @@
 		<div class="relative flex min-h-0 flex-1 flex-col px-3 pt-3 pb-3 sm:px-6 sm:pt-5">
 			<div class="flex items-center justify-between gap-3">
 				{#if slides.length > 1}
-					<span class="chip border-white/15 bg-black/35 text-white tabular-nums">
+					<span class="badge h-7 border border-white/15 bg-black/35 px-2.5 text-white tabular-nums">
 						{m.gallery_counter({ index: index + 1, total: slides.length })}
 					</span>
 				{:else}
@@ -151,7 +151,7 @@
 				{/if}
 				<button
 					type="button"
-					class="icon-btn border-white/15 bg-black/40 text-white hover:bg-black/60"
+					class="btn btn-circle btn-sm border border-white/15 bg-black/40 text-white hover:bg-black/60"
 					onclick={close}
 					aria-label={m.close()}
 				>
@@ -163,7 +163,7 @@
 				{#if slides.length > 1}
 					<button
 						type="button"
-						class="icon-btn absolute left-0 z-10 border-white/15 bg-black/45 text-white hover:bg-black/65"
+						class="btn btn-circle btn-sm absolute left-0 z-10 border border-white/15 bg-black/45 text-white hover:bg-black/65"
 						onclick={() => show(index - 1)}
 						aria-label={m.gallery_previous()}
 					>
@@ -180,7 +180,7 @@
 				{#if slides.length > 1}
 					<button
 						type="button"
-						class="icon-btn absolute right-0 z-10 border-white/15 bg-black/45 text-white hover:bg-black/65"
+						class="btn btn-circle btn-sm absolute right-0 z-10 border border-white/15 bg-black/45 text-white hover:bg-black/65"
 						onclick={() => show(index + 1)}
 						aria-label={m.gallery_next()}
 					>

@@ -1,0 +1,128 @@
+import type { LocalizedText } from './data/types';
+
+/** One day of reader-facing changes. Dates are the keys and anchors, one entry per day. */
+export interface ChangelogEntry {
+	/** ISO day, e.g. 2026-12-12. */
+	date: string;
+	kind: 'feature' | 'fix' | 'polish';
+	title: LocalizedText;
+	changes: LocalizedText[];
+}
+
+const text = (de: string, en: string): LocalizedText => ({ de, en });
+
+/** Newest first. Add to an existing day instead of creating a second entry for the same date. */
+export const changelog: ChangelogEntry[] = [
+	{
+		date: '2026-12-12',
+		kind: 'feature',
+		title: text('Mehr Platz am Schreibtisch', 'More room at the desk'),
+		changes: [
+			text(
+				'Eine feste Leiste links auf großen Bildschirmen: Navigation, Merkliste und Einstellungen ohne Kopfzeile.',
+				'An anchored rail on large screens: navigation, wishlist and settings without a header row.'
+			),
+			text(
+				'Diese Neuigkeiten-Seite mit Kalender und Filtern nach Tag.',
+				'This news page with a calendar and filtering by day.'
+			),
+			text(
+				'Einheitlichere Bedienelemente aus daisyUI und Tailwind statt eigenem CSS.',
+				'More consistent controls from daisyUI and Tailwind instead of custom CSS.'
+			),
+			text(
+				'Viele neue Tests und Attrappen für Daten, Speicher und Kartenfunktionen.',
+				'Many new tests and mocks for data, storage and map helpers.'
+			),
+			text(
+				'Alle Abhängigkeiten auf dem neuesten Stand, TypeScript bleibt bei 6.0.3; Formatieren und Prüfen laufen jetzt über Bun.',
+				'All dependencies up to date, TypeScript stays at 6.0.3; formatting and linting now run through Bun.'
+			)
+		]
+	},
+	{
+		date: '2026-11-28',
+		kind: 'feature',
+		title: text('Planen, teilen, sammeln', 'Plan, share, collect'),
+		changes: [
+			text(
+				'Die Tour-Planung macht aus einer Route einen teilbaren Tagesplan.',
+				'The tour planner turns a route into a shareable day plan.'
+			),
+			text(
+				'Ein Ortstipp lässt sich als Nachricht entwerfen und weitergeben.',
+				'A place tip can be drafted and passed on as a message.'
+			),
+			text(
+				'Regen- und Saison-Mini-Guides passen die Auswahl an Tag und Wetter an.',
+				'Rainy-day and seasonal mini guides adapt the selection to the day and weather.'
+			),
+			text(
+				'Eine Postkarte als Bild, ein kleines Reisepass-Stempelheft und handverlesene Sammlungen.',
+				'A postcard as a picture, a little passport of stamps and hand-picked collections.'
+			),
+			text(
+				'Die Karte zeigt die Tourlinie, besuchte Orte und nahe Ziele; die Empfehlung bekommt eine kleine Enthüllung.',
+				'The map shows the tour line, visited places and nearby picks; the recommendation gets a small reveal.'
+			),
+			text('Optional: Suche per Spracheingabe.', 'Optional: search by voice.')
+		]
+	},
+	{
+		date: '2026-11-24',
+		kind: 'polish',
+		title: text('Schnelle Karte, kleine Bilder', 'A fast map, small pictures'),
+		changes: [
+			text(
+				'Die Karte füllt den ganzen Bildschirm und schwenkt flüssiger.',
+				'The map fills the whole screen and pans more smoothly.'
+			),
+			text(
+				'Listen laden kleine Vorschaubilder, die Detailseite ein mittleres Foto.',
+				'Lists load small thumbnails, the detail view a medium-sized photo.'
+			)
+		]
+	},
+	{
+		date: '2026-11-17',
+		kind: 'polish',
+		title: text('Ein ruhiger Rahmen', 'A calm frame'),
+		changes: [
+			text(
+				'Ein gemeinsames Design-System für Blätter, Karten und Bedienelemente.',
+				'A shared design system for sheets, cards and controls.'
+			),
+			text(
+				'Datenschutz- und Fehlerseite im selben ruhigen Rahmen wie die App.',
+				'Privacy and error pages in the same calm frame as the app.'
+			)
+		]
+	},
+	{
+		date: '2026-11-14',
+		kind: 'feature',
+		title: text('Erster Ausflug', 'First outing'),
+		changes: [
+			text(
+				'Empfehlungen rund um den Bodensee mit Suche, Filtern und Karte.',
+				'Recommendations around Lake Constance with search, filters and a map.'
+			),
+			text('Zwei Sprachen, Deutsch und Englisch.', 'Two languages, German and English.')
+		]
+	}
+];
+
+export const latestDate = changelog[0]?.date ?? '';
+
+/** Every day that has an entry, for the calendar dots. */
+export function entryDates(entries: ChangelogEntry[] = changelog): Set<string> {
+	return new Set(entries.map((entry) => entry.date));
+}
+
+/** Entries on one ISO day, or all when no day is picked. */
+export function entriesOn(
+	day: string | null,
+	entries: ChangelogEntry[] = changelog
+): ChangelogEntry[] {
+	return day ? entries.filter((entry) => entry.date === day) : entries;
+}

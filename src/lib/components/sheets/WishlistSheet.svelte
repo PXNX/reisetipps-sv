@@ -78,9 +78,9 @@
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="block truncate font-semibold">{localize(location.name)}</span>
-								<span class="block truncate text-sm text-base-content/60"
-									>{location.nearestStation}</span
-								>
+								<span class="block truncate text-sm text-base-content/60">
+									{location.nearestStation}
+								</span>
 							</span>
 							<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
 						</button>
@@ -89,7 +89,7 @@
 							href={directionsUrl(location)}
 							target="_blank"
 							rel="noreferrer"
-							class="icon-btn h-9 w-9 shrink-0 border-0 bg-primary/15 text-primary"
+							class="btn btn-circle h-10 min-h-10 w-10 shrink-0 bg-primary/15 btn-ghost text-primary btn-sm"
 							aria-label={m.bring_me_there()}
 							title={m.bring_me_there()}
 							onclick={() =>
@@ -100,7 +100,7 @@
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 						<button
 							type="button"
-							class="icon-btn h-9 w-9 shrink-0 border-0 bg-transparent text-base-content/50 hover:bg-white/8 hover:text-error"
+							class="btn btn-circle h-10 min-h-10 w-10 shrink-0 btn-ghost text-base-content/50 btn-sm hover:bg-white/8 hover:text-error"
 							aria-label={m.wishlist_remove()}
 							title={m.wishlist_remove()}
 							onclick={() => remove(location)}

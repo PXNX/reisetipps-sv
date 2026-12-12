@@ -8,6 +8,7 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import { currentLocale, localize } from '#lib/i18n';
 	import { tour, tourRouteUrl } from '#lib/stores/tour.svelte';
+	import { shell } from '#lib/stores/shell.svelte';
 	import { filters } from '#lib/stores/filters.svelte';
 	import { shareOrCopy, sharePath } from '#lib/share';
 	import { buildItinerary } from '#lib/itinerary';
@@ -15,7 +16,7 @@
 	import BottomSheet from './BottomSheet.svelte';
 	import Icon from '../ui/Icon.svelte';
 
-	let open = $state(false);
+	const open = $derived(shell.isOpen('tour'));
 	let linkCopied = $state(false);
 	let draft = $state('');
 	let textCopied = $state(false);
@@ -24,7 +25,7 @@
 	const routeUrl = $derived(tourRouteUrl(plan, tour.mode));
 
 	function openPlanner() {
-		open = true;
+		shell.open('tour');
 		trackEvent('tour_opened', { stops: tour.count, mode: tour.mode });
 	}
 
@@ -99,13 +100,15 @@
 	</button>
 {/if}
 
-<BottomSheet {open} onclose={() => (open = false)} title={m.tour_title()}>
+<BottomSheet {open} onclose={() => shell.close()} title={m.tour_title()}>
 	<div class="space-y-5">
 		<p class="text-sm text-base-content/70">{m.tour_stops_count({ count: tour.count })}</p>
 
-		<div class="seg w-full">
+		<div class="join w-full">
 			<button
-				class="seg-btn h-10 flex-1"
+				class="btn join-item h-10 flex-1 btn-sm {tour.mode === 'walk'
+					? 'btn-primary'
+					: 'btn-ghost'}"
 				aria-pressed={tour.mode === 'walk'}
 				onclick={() => tour.setMode('walk')}
 			>
@@ -113,7 +116,9 @@
 				{m.tour_mode_walk()}
 			</button>
 			<button
-				class="seg-btn h-10 flex-1"
+				class="btn join-item h-10 flex-1 btn-sm {tour.mode === 'bike'
+					? 'btn-primary'
+					: 'btn-ghost'}"
 				aria-pressed={tour.mode === 'bike'}
 				onclick={() => tour.setMode('bike')}
 			>
@@ -130,7 +135,9 @@
 		{:else}
 			<ol class="space-y-2">
 				{#each plan as stop, index (stop.id)}
-					<li class="surface flex items-center gap-2 px-2 py-2">
+					<li
+						class="flex items-center gap-2 rounded-box border border-white/8 bg-base-200/50 px-2 py-2"
+					>
 						<span
 							class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary tabular-nums"
 						>
@@ -138,7 +145,7 @@
 						</span>
 						<span class="min-w-0 flex-1 truncate font-medium">{localize(stop.name)}</span>
 						<button
-							class="icon-btn h-9 w-9 border-0 bg-transparent disabled:opacity-30"
+							class="btn btn-circle h-9 min-h-9 w-9 btn-ghost btn-sm disabled:opacity-30"
 							onclick={() => tour.move(stop.id, -1)}
 							disabled={index === 0}
 							aria-label={m.tour_move_up()}
@@ -146,7 +153,7 @@
 							<Icon name="chevron-up" size={18} />
 						</button>
 						<button
-							class="icon-btn h-9 w-9 border-0 bg-transparent disabled:opacity-30"
+							class="btn btn-circle h-9 min-h-9 w-9 btn-ghost btn-sm disabled:opacity-30"
 							onclick={() => tour.move(stop.id, 1)}
 							disabled={index === plan.length - 1}
 							aria-label={m.tour_move_down()}
@@ -154,7 +161,7 @@
 							<Icon name="chevron-down" size={18} />
 						</button>
 						<button
-							class="icon-btn h-9 w-9 border-0 bg-transparent text-base-content/50 hover:text-error"
+							class="btn btn-circle h-9 min-h-9 w-9 btn-ghost text-base-content/50 btn-sm hover:text-error"
 							onclick={() => tour.remove(stop.id)}
 							aria-label={m.tour_remove()}
 						>
@@ -177,7 +184,7 @@
 			</a>
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{#if draft}
-				<div class="surface space-y-3 p-3.5">
+				<div class="space-y-3 rounded-box border border-white/8 bg-base-200/50 p-3.5">
 					<p class="font-semibold">{m.consult_ready()}</p>
 					<textarea
 						class="textarea min-h-48 w-full resize-y font-mono text-sm"

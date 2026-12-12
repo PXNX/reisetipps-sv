@@ -4,7 +4,6 @@
  */
 import { categoryLabel, durationLabel } from '#lib/categories';
 import type { Location } from '#lib/data/types';
-import { localize } from '#lib/i18n';
 
 type Locale = 'de' | 'en';
 

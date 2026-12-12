@@ -20,7 +20,7 @@
 
 <div class="mx-auto w-full max-w-2xl px-4 pt-6 pb-12">
 	<header class="rise-in flex items-start gap-3">
-		<span class="icon-tile h-12 w-12 rounded-2xl"><Icon name="shield" size={24} /></span>
+		<span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/15 text-primary"><Icon name="shield" size={24} /></span>
 		<div>
 			<h1 class="text-2xl leading-tight font-bold">{m.privacy_title()}</h1>
 			<p class="mt-1 text-base leading-relaxed text-base-content/75">{m.privacy_intro()}</p>
@@ -30,7 +30,7 @@
 	<div class="mt-7 space-y-3">
 		{#each sections as section, index (section.heading)}
 			<section
-				class="surface rise-in p-4"
+				class="rise-in rounded-box border border-white/8 bg-base-200/50 p-4"
 				style="animation-delay: {Math.min(index, 7) * 40}ms"
 			>
 				<h2 class="text-sm font-bold tracking-wide text-primary uppercase">

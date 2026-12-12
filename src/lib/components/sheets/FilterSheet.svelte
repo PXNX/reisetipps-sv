@@ -52,7 +52,7 @@
 					{@const selected = filters.categories.includes(category)}
 					<button
 						type="button"
-						class="option"
+						class="btn h-auto min-h-11 justify-start gap-2 {selected ? 'btn-primary' : 'btn-soft'}"
 						aria-pressed={selected}
 						onclick={() => toggleCategory(category)}
 					>
@@ -74,7 +74,10 @@
 				{#each allDurations as duration (duration)}
 					<button
 						type="button"
-						class="option option-center px-2 text-center text-sm"
+						class="btn h-auto min-h-11 justify-center gap-2 text-center text-sm {filters.duration ===
+						duration
+							? 'btn-primary'
+							: 'btn-soft'}"
 						aria-pressed={filters.duration === duration}
 						onclick={() => setDuration(duration)}
 					>
@@ -89,9 +92,13 @@
 				{m.filter_location_label()}
 			</h3>
 			{#if origin}
-				<div class="surface space-y-3 p-3.5">
+				<div class="space-y-3 rounded-box border border-white/8 bg-base-200/50 p-3.5">
 					<p class="flex items-center gap-2 text-sm">
-						<span class="icon-tile h-8 w-8 rounded-lg"><Icon name="location" size={17} /></span>
+						<span
+							class="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary"
+						>
+							<Icon name="location" size={17} />
+						</span>
 						<span class="font-semibold">{m.location_set()}</span>
 						<span class="ml-auto text-xs text-base-content/55 tabular-nums">
 							{origin[0].toFixed(2)}, {origin[1].toFixed(2)}
@@ -132,43 +139,3 @@
 		</div>
 	</div>
 </BottomSheet>
-
-<style>
-	.option {
-		display: flex;
-		align-items: center;
-		gap: 0.55rem;
-		min-height: 2.9rem;
-		padding: 0.5rem 0.7rem;
-		border: 1px solid var(--line);
-		border-radius: 0.9rem;
-		background: var(--surface);
-		font-size: 0.95rem;
-		font-weight: 600;
-		text-align: left;
-		transition:
-			background-color 180ms ease-out,
-			border-color 180ms ease-out,
-			color 180ms ease-out,
-			transform 160ms var(--ease-out-soft);
-	}
-
-	.option:hover {
-		background: var(--surface-hover);
-		border-color: var(--line-strong);
-	}
-
-	.option:active {
-		transform: scale(0.97);
-	}
-
-	.option[aria-pressed='true'] {
-		border-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
-		background: color-mix(in oklab, var(--color-primary) 14%, transparent);
-		color: var(--color-primary);
-	}
-
-	.option-center {
-		justify-content: center;
-	}
-</style>

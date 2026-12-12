@@ -222,5 +222,19 @@
 	"consult_copy": "Text kopieren",
 	"consult_copied": "Kopiert",
 	"consult_share": "Teilen",
-	"consult_again": "Zurück zur Route"
+	"consult_again": "Zurück zur Route",
+	"changelog_title": "Neuigkeiten",
+	"changelog_intro": "Was sich am Bodensee Guide geändert hat – nach Tag oder Art gefiltert.",
+	"changelog_open": "Neuigkeiten",
+	"changelog_empty": "An diesem Tag gibt es nichts Neues.",
+	"changelog_kind_label": "Art",
+	"changelog_kind_all": "Alles",
+	"changelog_kind_feature": "Neu",
+	"changelog_kind_fix": "Korrektur",
+	"changelog_kind_polish": "Feinschliff",
+	"changelog_latest": "Aktuell",
+	"calendar_previous_month": "Voriger Monat",
+	"calendar_next_month": "Nächster Monat",
+	"calendar_show_all": "Alle Tage zeigen",
+	"settings_changelog": "Neuigkeiten"
 }

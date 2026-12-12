@@ -56,12 +56,7 @@ export async function renderPostcard(
 	const url = location.image
 		? mediumPhoto(location.image.url)
 		: placeholderImage(location.categories);
-	let image: HTMLImageElement | null = null;
-	try {
-		image = await loadImage(url);
-	} catch {
-		image = null;
-	}
+	const image: HTMLImageElement | null = await loadImage(url).catch(() => null);
 
 	if (image) {
 		// Cover-crop the photo into the top band.

@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import { deLocalizeUrl, localizeHref } from '#lib/paraglide/runtime';
 	import * as m from '#lib/paraglide/messages.js';
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import bodenseeLogo from '#lib/assets/bodensee-logo.svg';
 	import GreetingSheet from '#lib/components/sheets/GreetingSheet.svelte';
 	import InstallHint from '#lib/components/sheets/InstallHint.svelte';
 	import ServiceWorker from '#lib/components/sheets/ServiceWorker.svelte';
@@ -13,107 +15,210 @@
 	import TourPlanner from '#lib/components/sheets/TourPlanner.svelte';
 	import WishlistSheet from '#lib/components/sheets/WishlistSheet.svelte';
 	import { locationMarks } from '#lib/stores/locationMarks.svelte';
+	import { tour } from '#lib/stores/tour.svelte';
+	import { shell } from '#lib/stores/shell.svelte';
 	import { trackEvent } from '#lib/telemetry';
 	import Icon from '#lib/components/ui/Icon.svelte';
 
 	let { children } = $props();
 
+	const path = $derived(deLocalizeUrl(page.url).pathname);
 	/** On the map the header floats above the full-screen canvas instead of taking a row. */
-	const onMap = $derived(deLocalizeUrl(page.url).pathname === '/');
-
-	let wishlistOpen = $state(false);
-	let settingsOpen = $state(false);
-	let passportOpen = $state(false);
-	let suggestOpen = $state(false);
+	const onMap = $derived(path === '/');
 
 	function openWishlist() {
-		wishlistOpen = true;
+		shell.open('wishlist');
 		trackEvent('wishlist_sheet_opened', { count: locationMarks.wishlist.size });
+	}
+
+	function openSettings() {
+		shell.open('settings');
+		trackEvent('settings_opened', {});
+	}
+
+	function openTour() {
+		shell.open('tour');
+		trackEvent('tour_opened', { stops: tour.count, mode: tour.mode });
 	}
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -- internal links go through Paraglide's localized hrefs -->
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
-<div class="flex min-h-dvh flex-col bg-base-100 text-base-content">
-	<header
-		class="flex items-center gap-2 px-3 py-2 {onMap
-			? 'pointer-events-none absolute inset-x-0 top-0 z-[900]'
-			: 'sticky top-0 z-[900] border-b border-white/8 bg-base-100/85 backdrop-blur-md'}"
-		style="padding-top: max(0.5rem, env(safe-area-inset-top))"
+<div class="flex min-h-dvh bg-base-100 text-base-content">
+	<!-- Desktop rail: everything the floating header holds on phones, anchored left so the
+	     content keeps the full height of the window. -->
+	<aside
+		class="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-3 border-r border-white/8 bg-base-200/40 p-3 lg:flex"
 	>
-		{#if onMap}
-			<span class="sr-only">{m.app_name()}</span>
-		{:else}
-			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- localized internal link -->
-			<a
-				href={localizeHref('/')}
-				class="btn -ml-1 h-11 gap-2 btn-ghost px-2.5 text-base-content/85"
-				aria-label={m.nav_map()}
-			>
-				<Icon name="arrow-left" size={18} />
-				<span>{m.nav_map()}</span>
-			</a>
-		{/if}
+		<a
+			href={localizeHref(resolve('/'))}
+			class="flex items-center gap-2 rounded-box px-2 py-2 text-lg font-bold tracking-tight"
+		>
+			<img src={bodenseeLogo} alt="" class="h-9 w-auto" />
+			<span class="min-w-0 truncate">{m.app_name()}</span>
+		</a>
 
-		<div class="pointer-events-auto ml-auto flex items-center gap-2">
-			<button
-				type="button"
-				class="icon-btn relative text-secondary"
-				onclick={openWishlist}
-				aria-label="{m.nav_wishlist()}{locationMarks.wishlist.size > 0
-					? ` (${locationMarks.wishlist.size})`
-					: ''}"
-				title={m.nav_wishlist()}
-			>
-				<Icon name={locationMarks.wishlist.size > 0 ? 'star-filled' : 'star'} size={21} />
-				{#if locationMarks.wishlist.size > 0}
-					{#key locationMarks.wishlist.size}
-						<span
-							class="wishlist-count absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1 text-xs font-bold text-secondary-content shadow"
-						>
+		<ul class="menu w-full gap-0.5 p-0">
+			<li>
+				<a href={localizeHref(resolve('/'))} class:menu-active={onMap} aria-current={onMap ? 'page' : undefined}>
+					<Icon name="map" size={19} />
+					{m.nav_map()}
+				</a>
+			</li>
+			<li>
+				<button type="button" onclick={openWishlist}>
+					<Icon name="star" size={19} />
+					{m.nav_wishlist()}
+					{#if locationMarks.wishlist.size > 0}
+						<span class="badge badge-secondary badge-sm ml-auto">
 							{locationMarks.wishlist.size}
 						</span>
-					{/key}
-				{/if}
-			</button>
-			<button
-				type="button"
-				class="icon-btn text-base-content/85 hover:text-base-content"
-				onclick={() => {
-					settingsOpen = true;
-					trackEvent('settings_opened', {});
-				}}
-				aria-label={m.settings_open()}
-				title={m.settings_open()}
-			>
-				<Icon name="settings" size={21} />
-			</button>
-		</div>
-	</header>
+					{/if}
+				</button>
+			</li>
+			<li>
+				<button type="button" onclick={openTour}>
+					<Icon name={tour.mode === 'bike' ? 'bike' : 'walk'} size={19} />
+					{m.tour_title()}
+					{#if tour.count > 0}
+						<span class="badge badge-primary badge-sm ml-auto">{tour.count}</span>
+					{/if}
+				</button>
+			</li>
+			<li>
+				<button
+					type="button"
+					onclick={() => {
+						shell.open('passport');
+						trackEvent('passport_opened', {});
+					}}
+				>
+					<Icon name="check-circle" size={19} />
+					{m.passport_title()}
+				</button>
+			</li>
+			<li>
+				<button
+					type="button"
+					onclick={() => {
+						shell.open('suggest');
+						trackEvent('suggest_opened', {});
+					}}
+				>
+					<Icon name="bulb" size={19} />
+					{m.suggest_title()}
+				</button>
+			</li>
+			<li>
+				<button type="button" onclick={openSettings}>
+					<Icon name="settings" size={19} />
+					{m.settings_open()}
+				</button>
+			</li>
+		</ul>
 
-	<main class="flex-1 {onMap ? '' : 'pb-4'}">
-		{@render children()}
-	</main>
+		<div class="mt-auto space-y-1 border-t border-white/8 pt-2">
+			<ul class="menu w-full gap-0.5 p-0">
+				<li>
+					<a
+						href={localizeHref(resolve('/changelog'))}
+						class:menu-active={path === '/changelog'}
+						aria-current={path === '/changelog' ? 'page' : undefined}
+					>
+						<Icon name="sparkle" size={19} />
+						{m.changelog_open()}
+					</a>
+				</li>
+				<li>
+					<a
+						href={localizeHref(resolve('/datenschutz'))}
+						class:menu-active={path === '/datenschutz'}
+						aria-current={path === '/datenschutz' ? 'page' : undefined}
+					>
+						<Icon name="shield" size={19} />
+						{m.privacy_link()}
+					</a>
+				</li>
+			</ul>
+		</div>
+	</aside>
+
+	<div class="flex min-h-dvh min-w-0 flex-1 flex-col">
+		<header
+			class="flex items-center gap-2 px-3 py-2 lg:hidden {onMap
+				? 'pointer-events-none absolute inset-x-0 top-0 z-[900]'
+				: 'sticky top-0 z-[900] border-b border-white/8 bg-base-100/85 backdrop-blur-md'}"
+			style="padding-top: max(0.5rem, env(safe-area-inset-top))"
+		>
+			{#if onMap}
+				<span class="sr-only">{m.app_name()}</span>
+			{:else}
+								<a
+					href={localizeHref(resolve('/'))}
+					class="btn -ml-1 h-11 gap-2 btn-ghost px-2.5 text-base-content/85"
+					aria-label={m.nav_map()}
+				>
+					<Icon name="arrow-left" size={18} />
+					<span>{m.nav_map()}</span>
+				</a>
+			{/if}
+
+			<div class="pointer-events-auto ml-auto flex items-center gap-2">
+				<button
+					type="button"
+					class="btn btn-circle btn-ghost relative border border-white/8 bg-base-100/80 text-secondary"
+					onclick={openWishlist}
+					aria-label="{m.nav_wishlist()}{locationMarks.wishlist.size > 0
+						? ` (${locationMarks.wishlist.size})`
+						: ''}"
+					title={m.nav_wishlist()}
+				>
+					<Icon name={locationMarks.wishlist.size > 0 ? 'star-filled' : 'star'} size={21} />
+					{#if locationMarks.wishlist.size > 0}
+						{#key locationMarks.wishlist.size}
+							<span
+								class="wishlist-count absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1 text-xs font-bold text-secondary-content shadow"
+							>
+								{locationMarks.wishlist.size}
+							</span>
+						{/key}
+					{/if}
+				</button>
+				<button
+					type="button"
+					class="btn btn-circle btn-ghost border border-white/8 bg-base-100/80 text-base-content/85 hover:text-base-content"
+					onclick={openSettings}
+					aria-label={m.settings_open()}
+					title={m.settings_open()}
+				>
+					<Icon name="settings" size={21} />
+				</button>
+			</div>
+		</header>
+
+		<main class="min-w-0 flex-1 {onMap ? '' : 'pb-4'}">
+			{@render children()}
+		</main>
+	</div>
 
 	<GreetingSheet />
 	<InstallHint />
 	<ServiceWorker />
 	<TourPlanner />
-	<WishlistSheet open={wishlistOpen} onclose={() => (wishlistOpen = false)} />
+	<WishlistSheet open={shell.isOpen('wishlist')} onclose={() => shell.close()} />
 	<SettingsSheet
-		open={settingsOpen}
-		onclose={() => (settingsOpen = false)}
+		open={shell.isOpen('settings')}
+		onclose={() => shell.close()}
 		onopenPassport={() => {
-			settingsOpen = false;
-			passportOpen = true;
+			shell.open('passport');
 			trackEvent('passport_opened', {});
 		}}
 		onopenSuggest={() => {
-			settingsOpen = false;
-			suggestOpen = true;
+			shell.open('suggest');
 			trackEvent('suggest_opened', {});
 		}}
 	/>
-	<PassportSheet open={passportOpen} onclose={() => (passportOpen = false)} />
-	<SuggestSheet open={suggestOpen} onclose={() => (suggestOpen = false)} />
+	<PassportSheet open={shell.isOpen('passport')} onclose={() => shell.close()} />
+	<SuggestSheet open={shell.isOpen('suggest')} onclose={() => shell.close()} />
 </div>

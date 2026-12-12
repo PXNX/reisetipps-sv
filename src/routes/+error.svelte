@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser, dev } from '$app/env';
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import { localizeHref } from '#lib/paraglide/runtime';
 	import { trackEvent } from '#lib/telemetry';
 	import Icon from '#lib/components/ui/Icon.svelte';
@@ -20,6 +21,8 @@
 		if (browser) trackEvent('error_page_shown', { status });
 	});
 </script>
+
+<!-- eslint-disable svelte/no-navigation-without-resolve -- internal links go through Paraglide's localized hrefs -->
 
 <svelte:head>
 	<title>{isMissing ? m.error_404_title() : m.error_generic_title()} · {m.app_name()}</title>
@@ -44,13 +47,12 @@
 			{isMissing ? m.error_404_body() : m.error_generic_body()}
 		</p>
 		{#if debugMessage}
-			<p class="surface mt-5 p-3 text-left text-sm text-base-content/70">{debugMessage}</p>
+			<p class="mt-5 rounded-box border border-white/8 bg-base-200/50 p-3 text-left text-sm text-base-content/70">{debugMessage}</p>
 		{/if}
 		<div class="mt-7 grid gap-2.5">
-			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- localized internal link -->
-			<a
+						<a
 				class="btn gap-2 btn-lg btn-primary"
-				href={localizeHref('/')}
+				href={localizeHref(resolve('/'))}
 				onclick={() => trackEvent('error_home_clicked', { status })}
 			>
 				<Icon name="map" size={20} />

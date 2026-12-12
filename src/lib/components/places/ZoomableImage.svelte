@@ -105,7 +105,7 @@
 	<img
 		{src}
 		{alt}
-		loading="lazy"
+		loading="lazy" decoding="async"
 		class="w-full rounded-[1.15rem] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] {className}"
 	/>
 	<span

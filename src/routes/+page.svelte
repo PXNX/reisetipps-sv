@@ -135,6 +135,17 @@
 		};
 	});
 
+	// Warm the map chunk once the page is idle: first paint stays light, the map opens instantly.
+	$effect(() => {
+		if (!browser) return;
+		const preload = () => void import('#lib/components/map/LeafletMap.svelte');
+		const idle = window.requestIdleCallback?.(preload) ?? window.setTimeout(preload, 1200);
+		return () => {
+			window.cancelIdleCallback?.(idle);
+			clearTimeout(idle);
+		};
+	});
+
 	// A shared link restores its filters, tour and open place once. After that the reader's own
 	// choices win, so navigating inside the app never overwrites them again.
 	let restoredFromLink = false;
@@ -495,7 +506,7 @@
 										src={thumbnail(location)}
 										alt=""
 										class="h-11 w-11 shrink-0 rounded-lg object-cover ring-1 ring-white/10"
-										loading="lazy"
+										loading="lazy" decoding="async"
 									/>
 									<span class="min-w-0 flex-1">
 										<span class="block truncate font-semibold">{localize(location.name)}</span>
@@ -814,7 +825,7 @@
 								src={thumbnail(location)}
 								alt=""
 								class="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-white/10"
-								loading="lazy"
+								loading="lazy" decoding="async"
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="flex items-center gap-1.5">

@@ -74,7 +74,7 @@
 								src={thumbnail(location)}
 								alt=""
 								class="h-12 w-12 shrink-0 rounded-lg object-cover ring-1 ring-white/10"
-								loading="lazy"
+								loading="lazy" decoding="async"
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="block truncate font-semibold">{localize(location.name)}</span>

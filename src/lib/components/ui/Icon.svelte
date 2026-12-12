@@ -16,6 +16,20 @@
 	let { name, class: className = '', size = 20 }: Props = $props();
 
 	const icon = $derived(iconData[fluentNames[name] ?? name] ?? iconData['info-20-regular']);
+
+	/**
+	 * Paint the SVG body after hydration. Rendering it through {@html} would compare the raw
+	 * string against the browser-normalised server markup and warn on every icon; an action sets
+	 * the same trusted, local markup once the DOM is ready instead.
+	 */
+	function paint(node: SVGElement, body: string) {
+		node.innerHTML = body;
+		return {
+			update(next: string) {
+				node.innerHTML = next;
+			}
+		};
+	}
 </script>
 
 {#if icon}
@@ -27,8 +41,6 @@
 		class={className}
 		aria-hidden="true"
 		focusable="false"
-	>
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -- markup comes from local icon data, never user input -->
-		{@html icon.body}
-	</svg>
+		use:paint={icon.body}
+	></svg>
 {/if}

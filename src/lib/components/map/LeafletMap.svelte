@@ -53,7 +53,7 @@
 		center: HOME,
 		zoom: HOME_ZOOM,
 		zoomControl: false,
-		attributionControl: false,
+		attributionControl: true,
 		// A lighter, longer glide after a flick so panning feels quick rather than heavy.
 		inertiaDeceleration: 2200,
 		easeLinearity: 0.3,
@@ -83,20 +83,22 @@
 	{#if browser}
 		<LMap options={mapOptions} bind:instance={map} onmoveend={reportMove}>
 			<!-- Touch screens pinch to zoom; the buttons only show for a mouse (see the CSS below).
-			     Map credits live in Settings, so the map itself stays free of overlays. -->
+			     The tile credit stays visible on the map, as the tile licences require. -->
 			<ControlZoom options={{ position: 'bottomleft' }} />
 			{#key layer}
 				<TileLayer
 					url={tiles[layer].url}
 					options={{
+						attribution: tiles[layer].attribution,
 						maxZoom: tiles[layer].maxZoom,
 						crossOrigin: tiles[layer].cors ? 'anonymous' : undefined,
 						// Load tiles while dragging (Leaflet waits for the finger to lift on phones by
-						// default, which leaves grey gaps) and keep a wider ring of tiles around the
-						// view, so panning back never reloads what was just on screen.
+						// default, which leaves grey gaps) and keep the default ring of tiles around
+						// the view: the service worker makes re-fetches cheap, so a wider ring only
+						// costs memory.
 						updateWhenIdle: false,
 						updateWhenZooming: false,
-						keepBuffer: 4
+						keepBuffer: 2
 					}}
 				/>
 			{/key}
@@ -243,7 +245,8 @@
 		--pin-color: #f3b3cd;
 	}
 
-	/* A place within roughly 12 km quietly breathes, so nearby options are easy to spot. */
+	/* A place within roughly 12 km quietly breathes, so nearby options are easy to spot.
+	   Opacity is composited; animating the ring's box-shadow would repaint every near pin. */
 	:global(.map-pin-near > div) {
 		animation:
 			pin-drop 300ms cubic-bezier(0.34, 1.5, 0.5, 1) backwards,
@@ -318,6 +321,25 @@
 		left: 0.75rem;
 	}
 
+	/* Tile credits must stay visible, but quietly: one small line just above the thumb bar. */
+	:global(.leaflet-bottom.leaflet-right) {
+		bottom: calc(4.4rem + env(safe-area-inset-bottom));
+		right: 0.75rem;
+		pointer-events: none;
+	}
+
+	:global(.leaflet-control-attribution) {
+		background: transparent !important;
+		color: rgb(231 242 248 / 0.55) !important;
+		font-size: 9px !important;
+		line-height: 1.2 !important;
+		padding: 0 2px !important;
+	}
+
+	:global(.leaflet-control-attribution a) {
+		color: inherit !important;
+	}
+
 	@media (pointer: coarse) {
 		:global(.leaflet-control-zoom) {
 			display: none;
@@ -365,14 +387,10 @@
 	@keyframes pin-near {
 		0%,
 		100% {
-			box-shadow:
-				0 3px 8px rgb(0 0 0 / 0.4),
-				0 0 0 2px rgb(6 20 32 / 0.45);
+			opacity: 1;
 		}
 		50% {
-			box-shadow:
-				0 3px 8px rgb(0 0 0 / 0.4),
-				0 0 0 6px color-mix(in oklab, var(--pin-color, #7fd3ea) 28%, transparent);
+			opacity: 0.7;
 		}
 	}
 

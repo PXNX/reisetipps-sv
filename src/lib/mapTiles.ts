@@ -1,6 +1,6 @@
 export type MapLayer = 'standard' | 'topo' | 'transit';
 
-/** Tile sources for the map. The credits are shown in Settings rather than on the map. */
+/** Tile sources for the map. Each carries the credit its licence requires, shown on the map. */
 export const mapTiles: Record<
 	MapLayer,
 	{

@@ -172,9 +172,9 @@
 				</li>
 				<li>
 					<a
-						href={localizeHref(resolve('/datenschutz'))}
-						class:menu-active={path === '/datenschutz'}
-						aria-current={path === '/datenschutz' ? 'page' : undefined}
+						href={localizeHref(resolve('/privacy'))}
+						class:menu-active={path === '/privacy'}
+						aria-current={path === '/privacy' ? 'page' : undefined}
 					>
 						<Icon name="shield" size={19} />
 						{m.privacy_link()}

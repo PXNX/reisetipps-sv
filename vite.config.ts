@@ -12,7 +12,7 @@ export default defineConfig({
 				// Every page is static HTML. The explicit English entries are needed because the
 				// prerenderer only finds pages by following links, and the language switch lives
 				// in a lazily loaded sheet - without them /en would 404 in production.
-				prerender: { entries: ['*', '/en', '/en/changelog', '/en/datenschutz'] },
+				prerender: { entries: ['*', '/en', '/en/changelog', '/en/privacy'] },
 				// Absolute URLs: the service worker then registers at /sw.js with scope / from every
 				// page, instead of a path relative to the current URL.
 				paths: { relative: false },

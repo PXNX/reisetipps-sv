@@ -13,7 +13,7 @@ Main pieces:
 - one full-screen map screen at `/` (`src/routes/+page.svelte`) with search, filters, bottom sheets,
   tour planner, postcard, passport and suggestion form
 - `src/routes/changelog/+page.svelte` - the reader-facing changelog
-- `src/routes/datenschutz/+page.svelte` - the privacy page
+- `src/routes/privacy/+page.svelte` - the privacy page
 - two languages through Paraglide: German is the base locale at `/`, English under `/en`
 
 ## Concurrent sessions

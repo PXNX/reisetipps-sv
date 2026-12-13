@@ -57,6 +57,26 @@ export const changelog: ChangelogEntry[] = [
 			text(
 				'Nebenseiten laden schneller: die Blätter für Merkliste, Einstellungen und Reisepass kommen erst beim Öffnen dazu.',
 				'Secondary pages load faster: the wishlist, settings and passport sheets are only fetched when opened.'
+			),
+			text(
+				'Mit großer Schrift bleibt alles lesbar - auch auf kleinen Handys: lange Ortsnamen umbrechen jetzt, statt abgeschnitten zu werden.',
+				'Everything stays readable with large text, even on small phones: long place names now wrap instead of being cut off.'
+			),
+			text(
+				'Kleine Knöpfe - Stopps sortieren, Listen- und Merklisten-Aktionen - sind leichter zu treffen.',
+				'Small buttons - reordering stops, list and wishlist actions - are easier to hit.'
+			),
+			text(
+				'Ein Name für die Merkliste an allen Stellen, und der Filter-Knopf zeigt, wie viele Orte er übrig lässt.',
+				'One name for the wishlist everywhere, and the filter button now says how many places it leaves.'
+			),
+			text(
+				'Kartenpunkte lassen sich leichter antippen, und der Kartenknopf zeigt, welche Ansicht gerade aktiv ist.',
+				'Map pins are easier to tap, and the map button shows which layer is active.'
+			),
+			text(
+				'Teilen-Knöpfe tragen jetzt ein Teilen-Symbol statt eines Pfeils.',
+				'Share buttons now use a share icon instead of an arrow.'
 			)
 		]
 	},

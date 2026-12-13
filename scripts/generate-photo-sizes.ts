@@ -1,11 +1,11 @@
+/// <reference types="bun" />
 /**
  * Writes smaller copies of every place photo next to the originals:
- * - static/images/thumbs/…webp  (144 px square, for list rows and search results)
+ * - static/images/thumbs/…webp  (144 px, for list rows and search results)
  * - static/images/medium/…webp  (900 px wide, for the photo at the top of a place)
  * The originals stay for the full-screen gallery. Run after adding photos:
  *   bun scripts/generate-photo-sizes.ts
  */
-import sharp, { type Sharp } from 'sharp';
 import { mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 
@@ -21,19 +21,22 @@ function* walk(dir: string): Generator<string> {
 
 interface TargetSize {
 	dir: string;
-	apply: (image: Sharp) => Sharp;
+	apply: (image: Bun.Image, size: { width: number; height: number }) => Bun.Image;
 	quality: number;
 }
 
 const sizes: TargetSize[] = [
 	{
+		// Lists show the photo in a square with object-cover, so keeping the aspect ratio is fine
+		// and avoids a stretched picture.
 		dir: 'static/images/thumbs',
-		apply: (img) => img.resize(144, 144, { fit: 'cover' }),
+		apply: (img) => img.resize(144, 144, { fit: 'inside' }),
 		quality: 72
 	},
 	{
+		// Never enlarge a small original.
 		dir: 'static/images/medium',
-		apply: (img) => img.resize({ width: 900, withoutEnlargement: true }),
+		apply: (img, size) => (size.width > 900 ? img.resize(900) : img),
 		quality: 74
 	}
 ];
@@ -41,11 +44,12 @@ const sizes: TargetSize[] = [
 let written = 0;
 for (const file of walk(source)) {
 	const rel = relative(source, file).replace(/\.[^.]+$/, '.webp');
+	const size = await new Bun.Image(file).metadata();
 	for (const { dir, apply, quality } of sizes) {
 		const out = join(dir, rel);
 		if (existsSync(out) && statSync(out).mtimeMs >= statSync(file).mtimeMs) continue;
 		mkdirSync(dirname(out), { recursive: true });
-		await apply(sharp(file).rotate()).webp({ quality }).toFile(out);
+		await apply(new Bun.Image(file), size).webp({ quality }).write(out);
 		written++;
 	}
 }

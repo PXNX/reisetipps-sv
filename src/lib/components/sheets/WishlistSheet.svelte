@@ -9,6 +9,7 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import { localize } from '#lib/i18n';
 	import { locationMarks } from '#lib/stores/locationMarks.svelte';
+	import { focusRequest } from '#lib/stores/focusRequest.svelte';
 	import { trackEvent } from '#lib/telemetry';
 	import { locations } from '#lib/data/locations';
 	import { directionsUrl, type Location } from '#lib/data/types';
@@ -29,6 +30,9 @@
 	function showOnMap(location: Location) {
 		onclose();
 		trackEvent('wishlist_place_opened', { place: location.id });
+		// The map may already be mounted under this sheet: the request store opens the place
+		// there, while the URL keeps the view shareable and restorable on a fresh load.
+		focusRequest.request(location.id);
 		goto(localizeHref(`/?focus=${location.id}`));
 	}
 

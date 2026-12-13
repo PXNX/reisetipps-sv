@@ -17,7 +17,7 @@
 	import Icon from '../ui/Icon.svelte';
 
 	const open = $derived(shell.isOpen('tour'));
-	let linkCopied = $state(false);
+	let linkResult = $state<'shared' | 'copied' | 'failed' | null>(null);
 	let draft = $state('');
 	let textCopied = $state(false);
 
@@ -39,9 +39,9 @@
 		});
 		const url = new URL(path, page.url.origin).href;
 		const result = await shareOrCopy(url, m.app_name(), m.share_hint());
-		linkCopied = result !== 'failed';
+		linkResult = result;
 		trackEvent('tour_shared', { result, stops: tour.count });
-		setTimeout(() => (linkCopied = false), 2600);
+		setTimeout(() => (linkResult = null), 2600);
 	}
 
 	/** A self-serve "mini consult": the whole plan as text, with the route link attached. */
@@ -204,9 +204,20 @@
 				</div>
 			{:else}
 				<p class="text-base-content/60 text-center text-sm">{m.tour_open_hint()}</p>
-				<button class="btn btn-soft w-full gap-2" onclick={sharePlan} aria-live="polite">
-					<Icon name={linkCopied ? 'check' : 'arrow-right'} size={19} />
-					{linkCopied ? m.share_copied() : m.share_plan()}
+				<button class="btn btn-soft w-full gap-2" onclick={sharePlan}>
+					<Icon
+						name={linkResult === 'copied' || linkResult === 'shared' ? 'check' : 'arrow-right'}
+						size={19}
+					/>
+					<span aria-live="polite">
+						{linkResult === 'copied'
+							? m.share_copied()
+							: linkResult === 'shared'
+								? m.share_shared()
+								: linkResult === 'failed'
+									? m.share_failed()
+									: m.share_plan()}
+					</span>
 				</button>
 				<button class="btn btn-soft w-full gap-2" onclick={preparePlan}>
 					<Icon name="text" size={19} />

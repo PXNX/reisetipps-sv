@@ -51,8 +51,7 @@
 			<div class="grid grid-cols-2 gap-2">
 				<button
 					type="button"
-					class="btn h-auto min-h-11 flex-col justify-center gap-0.5 gap-2 py-3 {textSize.value ===
-					'normal'
+					class="btn h-auto min-h-11 flex-col justify-center gap-2 py-3 {textSize.value === 'normal'
 						? 'btn-primary'
 						: 'btn-soft'}"
 					aria-pressed={textSize.value === 'normal'}
@@ -66,8 +65,7 @@
 				</button>
 				<button
 					type="button"
-					class="btn h-auto min-h-11 flex-col justify-center gap-0.5 gap-2 py-3 {textSize.value ===
-					'large'
+					class="btn h-auto min-h-11 flex-col justify-center gap-2 py-3 {textSize.value === 'large'
 						? 'btn-primary'
 						: 'btn-soft'}"
 					aria-pressed={textSize.value === 'large'}
@@ -95,10 +93,11 @@
 				{#each locales as locale (locale)}
 					<a
 						href={localizeHref(page.url.pathname, { locale })}
+						data-sveltekit-reload
 						class="btn join-item btn-sm h-10 flex-1 {currentLocale() === locale
 							? 'btn-primary'
 							: 'btn-ghost'}"
-						aria-current={currentLocale() === locale}
+						aria-current={currentLocale() === locale ? 'true' : undefined}
 						onclick={() => {
 							try {
 								localStorage.setItem(LOCALE_CHOICE_KEY, '1');

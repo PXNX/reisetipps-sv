@@ -30,10 +30,17 @@
 	let open = $state(false);
 	let index = $state(0);
 	let dialog = $state<HTMLDivElement | null>(null);
+	let previousFocus: HTMLElement | null = null;
 
 	// Keyboard and screen-reader focus belongs inside the overlay while it is open.
 	$effect(() => {
 		if (open) dialog?.focus();
+	});
+
+	// The slides can change under an open lightbox (another place selected). Keep the
+	// index valid instead of reading past the end of the list.
+	$effect(() => {
+		if (index >= slides.length) index = Math.max(0, slides.length - 1);
 	});
 
 	function show(next: number) {
@@ -41,12 +48,16 @@
 	}
 
 	function openGallery() {
+		index = 0;
+		previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 		open = true;
 		trackEvent('gallery_opened', { photos: slides.length });
 	}
 
 	function close() {
 		open = false;
+		previousFocus?.focus({ preventScroll: true });
+		previousFocus = null;
 	}
 
 	function onKeydown(event: KeyboardEvent) {

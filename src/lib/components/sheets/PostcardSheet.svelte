@@ -20,6 +20,16 @@
 	let preview = $state('');
 	let busy = $state(false);
 
+	// A reopened sheet must not show the previous place's note or picture.
+	let lastPlace = $state<string | null>(null);
+	$effect(() => {
+		const key = open && location ? location.id : null;
+		if (key === lastPlace) return;
+		lastPlace = key;
+		note = '';
+		preview = '';
+	});
+
 	$effect(() => {
 		if (!open || !location) return;
 		const current = location;

@@ -15,6 +15,7 @@
 	import { tour } from '#lib/stores/tour.svelte';
 	import { locationMarks } from '#lib/stores/locationMarks.svelte';
 	import { filters } from '#lib/stores/filters.svelte';
+	import { focusRequest } from '#lib/stores/focusRequest.svelte';
 	import { trackEvent } from '#lib/telemetry';
 	import { thumbnail } from '#lib/photos';
 	import BottomSheet from '#lib/components/sheets/BottomSheet.svelte';
@@ -62,7 +63,7 @@
 	let shown = $state<string[]>([]);
 	let resultDistance = $state<number | null>(null);
 	let resultSource = $state<'gps' | 'map' | null>(null);
-	let linkCopied = $state(false);
+	let shareResult = $state<'shared' | 'copied' | 'failed' | null>(null);
 
 	// The Web Speech API is not in the TypeScript DOM types yet, so describe just the part we use.
 	interface SpeechRecognitionLike {
@@ -135,17 +136,6 @@
 		};
 	});
 
-	// Warm the map chunk once the page is idle: first paint stays light, the map opens instantly.
-	$effect(() => {
-		if (!browser) return;
-		const preload = () => void import('#lib/components/map/LeafletMap.svelte');
-		const idle = window.requestIdleCallback?.(preload) ?? window.setTimeout(preload, 1200);
-		return () => {
-			window.cancelIdleCallback?.(idle);
-			clearTimeout(idle);
-		};
-	});
-
 	// A shared link restores its filters, tour and open place once. After that the reader's own
 	// choices win, so navigating inside the app never overwrites them again.
 	let restoredFromLink = false;
@@ -163,6 +153,18 @@
 			selected = locations.find((location) => location.id === id) ?? null;
 			focusId = id;
 		}
+	});
+
+	// A wishlist entry (or another sheet) can ask the already-mounted map to open a place:
+	// a URL change alone would not re-run the one-shot restore above.
+	$effect(() => {
+		const token = focusRequest.token;
+		const id = focusRequest.id;
+		if (token === 0 || !id) return;
+		const location = locations.find((entry) => entry.id === id);
+		if (!location) return;
+		selected = location;
+		focusId = id;
 	});
 
 	/** The reveal hands over to the details sheet; a tap can skip the short animation. */
@@ -211,9 +213,9 @@
 		});
 		const url = new URL(path, page.url.origin).href;
 		const result = await shareOrCopy(url, m.app_name(), m.share_hint());
-		linkCopied = result !== 'failed';
+		shareResult = result;
 		trackEvent('view_shared', { result, places: shownLocations.length });
-		setTimeout(() => (linkCopied = false), 2600);
+		setTimeout(() => (shareResult = null), 2600);
 	}
 
 	/** Places on the map: filters, search and visited state applied, nearest first when located. */
@@ -654,50 +656,56 @@
 		</div>
 	{/if}
 
-	{#if notice}
-		<div
-			class="rise-in bg-base-100/90 absolute inset-x-3 bottom-[5.75rem] z-[1000] flex items-start gap-3 rounded-2xl border border-white/10 p-3.5 shadow-xl sm:inset-x-auto sm:left-4 sm:max-w-sm"
-			role="status"
-		>
-			<Icon name="info" class="text-primary mt-0.5 shrink-0" />
-			<div class="min-w-0 flex-1 space-y-2">
-				<p class="text-sm leading-snug">
-					{notice === 'fallback' ? m.nearby_fallback() : m.empty_body()}
-				</p>
-				{#if notice === 'no-matches'}
-					<button class="btn btn-soft btn-sm" onclick={showAll}>{m.empty_action_all()}</button>
-				{/if}
+	<!-- Floating notices stack in one column so the collection banner, the notice and its
+	     close button never overlap each other. -->
+	<div
+		class="pointer-events-none absolute inset-x-3 bottom-[5.75rem] z-[1000] flex flex-col gap-2 sm:right-auto sm:left-4 sm:w-full sm:max-w-sm"
+	>
+		{#if notice}
+			<div
+				class="rise-in bg-base-100/90 pointer-events-auto flex items-start gap-3 rounded-2xl border border-white/10 p-3.5 shadow-xl"
+				role="status"
+			>
+				<Icon name="info" class="text-primary mt-0.5 shrink-0" />
+				<div class="min-w-0 flex-1 space-y-2">
+					<p class="text-sm leading-snug">
+						{notice === 'fallback' ? m.nearby_fallback() : m.empty_body()}
+					</p>
+					{#if notice === 'no-matches'}
+						<button class="btn btn-soft btn-sm" onclick={showAll}>{m.empty_action_all()}</button>
+					{/if}
+				</div>
+				<button
+					type="button"
+					class="btn btn-circle btn-ghost btn-sm text-base-content/60 h-8 min-h-8 w-8 shrink-0"
+					onclick={() => (notice = null)}
+					aria-label={m.close()}
+				>
+					<Icon name="close" size={16} />
+				</button>
 			</div>
-			<button
-				type="button"
-				class="btn btn-circle btn-ghost btn-sm text-base-content/60 h-8 min-h-8 w-8 shrink-0"
-				onclick={() => (notice = null)}
-				aria-label={m.close()}
-			>
-				<Icon name="close" size={16} />
-			</button>
-		</div>
-	{/if}
+		{/if}
 
-	{#if activeCollection}
-		<div
-			class="bg-base-100/90 pointer-events-auto absolute inset-x-3 bottom-[5.9rem] z-[1000] mx-auto flex max-w-sm items-center gap-2 rounded-xl border border-white/10 px-3 py-2 shadow-xl sm:right-auto sm:left-4"
-		>
-			<Icon name="sparkle" class="text-primary shrink-0" size={17} />
-			<span class="min-w-0 flex-1 truncate text-sm font-semibold">
-				{m.collections_active({ name: localize(activeCollection.title) })}
-			</span>
-			<button
-				type="button"
-				class="btn btn-circle btn-ghost btn-sm text-base-content/60 h-8 min-h-8 w-8 shrink-0"
-				onclick={leaveCollection}
-				aria-label={m.collections_clear()}
-				title={m.collections_clear()}
+		{#if activeCollection}
+			<div
+				class="bg-base-100/90 pointer-events-auto mx-auto flex w-full max-w-sm items-center gap-2 rounded-xl border border-white/10 px-3 py-2 shadow-xl sm:mx-0"
 			>
-				<Icon name="close" size={16} />
-			</button>
-		</div>
-	{/if}
+				<Icon name="sparkle" class="text-primary shrink-0" size={17} />
+				<span class="min-w-0 flex-1 truncate text-sm font-semibold">
+					{m.collections_active({ name: localize(activeCollection.title) })}
+				</span>
+				<button
+					type="button"
+					class="btn btn-circle btn-ghost btn-sm text-base-content/60 h-8 min-h-8 w-8 shrink-0"
+					onclick={leaveCollection}
+					aria-label={m.collections_clear()}
+					title={m.collections_clear()}
+				>
+					<Icon name="close" size={16} />
+				</button>
+			</div>
+		{/if}
+	</div>
 
 	<!-- Thumb bar. The side buttons keep their size; only the recommendation grows. -->
 	<div
@@ -778,12 +786,24 @@
 			<div class="ml-auto flex items-center gap-2">
 				<button
 					type="button"
-					class="btn btn-sm gap-2 {linkCopied ? 'btn-soft' : 'btn-ghost'}"
+					class="btn btn-sm gap-2 {shareResult === 'copied' || shareResult === 'shared'
+						? 'btn-soft'
+						: 'btn-ghost'}"
 					onclick={shareView}
-					aria-live="polite"
 				>
-					<Icon name={linkCopied ? 'check' : 'arrow-right'} size={18} />
-					{linkCopied ? m.share_copied() : m.share_view()}
+					<Icon
+						name={shareResult === 'copied' || shareResult === 'shared' ? 'check' : 'arrow-right'}
+						size={18}
+					/>
+					<span aria-live="polite">
+						{shareResult === 'copied'
+							? m.share_copied()
+							: shareResult === 'shared'
+								? m.share_shared()
+								: shareResult === 'failed'
+									? m.share_failed()
+									: m.share_view()}
+					</span>
 				</button>
 				<button
 					type="button"

@@ -77,6 +77,14 @@ export const changelog: ChangelogEntry[] = [
 			text(
 				'Teilen-Knöpfe tragen jetzt ein Teilen-Symbol statt eines Pfeils.',
 				'Share buttons now use a share icon instead of an arrow.'
+			),
+			text(
+				'Bilder erscheinen nicht mehr aus dem Nichts: Während sie laden, pulsiert das Symbol des Orts im Rahmen, danach blendet das Foto ein - in Listen, auf der Empfehlungskarte, oben im Ort und in der großen Bildansicht.',
+				'Photos no longer pop in from nothing: while they load, the place icon pulses in the frame, then the picture fades in - in lists, on the reveal card, at the top of a place and in the photo view.'
+			),
+			text(
+				'Escape schließt bei offener Bildansicht nur diese - der Ort bleibt dahinter stehen.',
+				'Escape closes only the photo view when it is open - the place stays behind it.'
 			)
 		]
 	},

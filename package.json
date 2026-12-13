@@ -12,7 +12,7 @@
 		"check:watch": "bun --smol x svelte-kit sync && bun --smol x svelte-check --tsconfig ./tsconfig.json --watch",
 		"fmt": "bun --smol fmt --no-script",
 		"fmt:check": "bun --smol fmt --check --no-script",
-		"i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide",
+		"i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy url baseLocale",
 		"test:unit": "bun --smol x vitest",
 		"test": "bun --smol run test:unit -- --run",
 		"lint": "bun --smol lint --no-script --ignore-pattern 'src/lib/paraglide/**'",

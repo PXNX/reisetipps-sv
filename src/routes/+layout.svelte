@@ -5,7 +5,7 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
-	import bodenseeLogo from '#lib/assets/bodensee-logo.svg';
+	import bodenseeLogo from '#lib/assets/bodensee-logo.webp';
 	import GreetingSheet from '#lib/components/sheets/GreetingSheet.svelte';
 	import InstallHint from '#lib/components/sheets/InstallHint.svelte';
 	import ServiceWorker from '#lib/components/sheets/ServiceWorker.svelte';

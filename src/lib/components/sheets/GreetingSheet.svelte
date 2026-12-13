@@ -6,7 +6,7 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import BottomSheet from './BottomSheet.svelte';
 	import Icon from '../ui/Icon.svelte';
-	import bodenseeLogo from '#lib/assets/bodensee-logo.svg';
+	import bodenseeLogo from '#lib/assets/bodensee-logo.webp';
 
 	const SEEN_KEY = 'greeting-seen';
 	let open = $state(false);

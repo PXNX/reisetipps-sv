@@ -77,6 +77,7 @@
 			alt={imageAlt}
 			attribution={location.image?.attribution}
 			gallery={photos}
+			icon={locationIconName(location)}
 			class="h-52 sm:h-64"
 		/>
 	</figure>

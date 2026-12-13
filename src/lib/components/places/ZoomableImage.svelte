@@ -2,6 +2,7 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import { trackEvent } from '#lib/telemetry';
 	import Icon from '../ui/Icon.svelte';
+	import LoadingImage from '../ui/LoadingImage.svelte';
 
 	interface Slide {
 		src: string;
@@ -21,9 +22,18 @@
 		gallery?: Slide[];
 		/** Classes applied to the thumbnail image, e.g. height and object-fit. */
 		class?: string;
+		/** Icon shown while the thumbnail loads, usually the location's category icon. */
+		icon?: string;
 	}
 
-	let { src, alt, attribution, gallery = [], class: className = '' }: Props = $props();
+	let {
+		src,
+		alt,
+		attribution,
+		gallery = [],
+		class: className = '',
+		icon = 'compass'
+	}: Props = $props();
 
 	const slides: Slide[] = $derived(gallery.length ? gallery : [{ src, alt, attribution }]);
 
@@ -31,6 +41,15 @@
 	let index = $state(0);
 	let dialog = $state<HTMLDivElement | null>(null);
 	let previousFocus: HTMLElement | null = null;
+	/** The enlarged photo fades in once it arrives; its icon waits in the middle until then. */
+	let slideLoaded = $state(false);
+	let slideFailed = $state(false);
+
+	$effect(() => {
+		void index;
+		slideLoaded = false;
+		slideFailed = false;
+	});
 
 	// Keyboard and screen-reader focus belongs inside the overlay while it is open.
 	$effect(() => {
@@ -113,12 +132,13 @@
 	onclick={openGallery}
 	aria-label={alt}
 >
-	<img
+	<LoadingImage
 		{src}
 		{alt}
-		loading="lazy"
-		decoding="async"
-		class="w-full rounded-[1.15rem] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] {className}"
+		{icon}
+		iconSize={40}
+		class="w-full rounded-[1.15rem] {className}"
+		imgClass="rounded-[1.15rem] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
 	/>
 	<span
 		class="pointer-events-none absolute inset-0 rounded-[1.15rem] bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-90"
@@ -182,11 +202,26 @@
 						<Icon name="chevron-left" size={22} />
 					</button>
 				{/if}
+				{#if !slideLoaded}
+					<span
+						class="pointer-events-none absolute inset-0 grid place-items-center"
+						aria-hidden="true"
+					>
+						<span class="text-white/55 {slideFailed ? '' : 'image-pulse'}">
+							<Icon name={icon} size={44} />
+						</span>
+					</span>
+				{/if}
 				{#key index}
 					<img
 						src={slides[index].src}
 						alt={slides[index].alt}
-						class="gallery-fade max-h-[68dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl ring-1 ring-white/10"
+						class="gallery-fade max-h-[68dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl ring-1 ring-white/10 transition-opacity duration-300 {slideLoaded &&
+						!slideFailed
+							? 'opacity-100'
+							: 'opacity-0'}"
+						onload={() => (slideLoaded = true)}
+						onerror={() => (slideFailed = true)}
 					/>
 				{/key}
 				{#if slides.length > 1}

@@ -14,7 +14,9 @@
 	import { locations } from '#lib/data/locations';
 	import { directionsUrl, type Location } from '#lib/data/types';
 	import Icon from '../ui/Icon.svelte';
+	import LoadingImage from '../ui/LoadingImage.svelte';
 	import { thumbnail } from '#lib/photos';
+	import { locationIconName } from '#lib/icons';
 	import BottomSheet from './BottomSheet.svelte';
 
 	interface Props {
@@ -73,12 +75,11 @@
 							class="flex min-w-0 flex-1 shrink basis-40 items-center gap-3 rounded-lg py-0.5 text-left"
 							onclick={() => showOnMap(location)}
 						>
-							<img
+							<LoadingImage
 								src={thumbnail(location)}
-								alt=""
-								class="h-12 w-12 shrink-0 rounded-lg object-cover ring-1 ring-white/10"
-								loading="lazy"
-								decoding="async"
+								icon={locationIconName(location)}
+								iconSize={22}
+								class="h-12 w-12 rounded-lg ring-1 ring-white/10"
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="line-clamp-2 leading-tight font-semibold"

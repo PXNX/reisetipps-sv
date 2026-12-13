@@ -6,8 +6,10 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import { localize } from '#lib/i18n';
 	import { categoryLabel } from '#lib/categories';
+	import { locationIconName } from '#lib/icons';
 	import { mediumPhoto, thumbnail } from '#lib/photos';
 	import Icon from '../ui/Icon.svelte';
+	import LoadingImage from '../ui/LoadingImage.svelte';
 	import type { Location } from '#lib/data/types';
 
 	interface Props {
@@ -33,10 +35,13 @@
 		class="reveal-card rise-in bg-base-100/90 relative w-full max-w-sm overflow-hidden rounded-[1.6rem] border border-white/10 p-2 shadow-2xl"
 	>
 		<button type="button" class="block w-full text-left" onclick={oncontinue}>
-			<img
+			<LoadingImage
 				src={photo}
 				alt={localize(location.name)}
-				class="h-52 w-full rounded-[1.15rem] object-cover sm:h-60"
+				icon={locationIconName(location)}
+				iconSize={44}
+				loading="eager"
+				class="h-52 w-full rounded-[1.15rem] sm:h-60"
 			/>
 			<div class="px-3 pt-4 pb-3">
 				<p class="text-primary flex items-center gap-1.5 text-xs font-bold tracking-wide uppercase">

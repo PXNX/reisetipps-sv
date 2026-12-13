@@ -5,7 +5,8 @@
 	import { locations } from '#lib/data/locations';
 	import { directionsUrl, type Category, type Location } from '#lib/data/types';
 	import { categoryLabel } from '#lib/categories';
-	import { categoryIcons } from '#lib/icons';
+	import { categoryIcons, locationIconName } from '#lib/icons';
+	import LoadingImage from '#lib/components/ui/LoadingImage.svelte';
 	import { currentLocale, localize } from '#lib/i18n';
 	import { findMatches } from '#lib/recommend';
 	import { matchesQuery } from '#lib/search';
@@ -513,12 +514,11 @@
 									class="flex min-w-0 flex-1 items-center gap-3 text-left"
 									onclick={() => onselect(location)}
 								>
-									<img
+									<LoadingImage
 										src={thumbnail(location)}
-										alt=""
-										class="h-11 w-11 shrink-0 rounded-lg object-cover ring-1 ring-white/10"
-										loading="lazy"
-										decoding="async"
+										icon={locationIconName(location)}
+										iconSize={20}
+										class="h-11 w-11 rounded-lg ring-1 ring-white/10"
 									/>
 									<span class="min-w-0 flex-1">
 										<span class="line-clamp-2 block leading-tight font-semibold">
@@ -856,12 +856,11 @@
 								onselect(location);
 							}}
 						>
-							<img
+							<LoadingImage
 								src={thumbnail(location)}
-								alt=""
-								class="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-white/10"
-								loading="lazy"
-								decoding="async"
+								icon={locationIconName(location)}
+								iconSize={22}
+								class="h-12 w-12 rounded-xl ring-1 ring-white/10"
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="flex items-center gap-1.5">

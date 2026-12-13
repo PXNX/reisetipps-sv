@@ -97,6 +97,10 @@ export const changelog: ChangelogEntry[] = [
 			text(
 				'Merkliste, Einstellungen und Reisepass werden im Hintergrund geladen, während die Karte still ist - der erste Tipp öffnet sofort.',
 				'Wishlist, settings and passport are fetched in the background while the map is idle - the first tap opens immediately.'
+			),
+			text(
+				'Die Datenschutz-Seite liegt jetzt unter /privacy - die Adresse ist englisch wie der Rest der App.',
+				'The privacy page now lives at /privacy - the URL is English like the rest of the app.'
 			)
 		]
 	},

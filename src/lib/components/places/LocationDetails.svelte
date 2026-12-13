@@ -14,7 +14,7 @@
 	import { locationMarks } from '#lib/stores/locationMarks.svelte';
 	import { tour } from '#lib/stores/tour.svelte';
 	import { placeholderImage } from '#lib/placeholderImage';
-	import { mediumPhoto } from '#lib/photos';
+	import { largePhoto, mediumPhoto } from '#lib/photos';
 	import { openingStatus } from '#lib/openingHours';
 	import { trackEvent } from '#lib/telemetry';
 	import ZoomableImage from './ZoomableImage.svelte';
@@ -63,7 +63,7 @@
 	/** Photos for the swipeable gallery, up to three. */
 	const photos = $derived(
 		(location.images ?? (location.image ? [location.image] : [])).map((photo) => ({
-			src: photo.url,
+			src: largePhoto(photo.url),
 			alt: localize(photo.alt),
 			attribution: photo.attribution
 		}))

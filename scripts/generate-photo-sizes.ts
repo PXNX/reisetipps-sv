@@ -3,7 +3,8 @@
  * Writes smaller copies of every place photo next to the originals:
  * - static/images/thumbs/…webp  (144 px, for list rows and search results)
  * - static/images/medium/…webp  (900 px wide, for the photo at the top of a place)
- * The originals stay for the full-screen gallery. Run after adding photos:
+ * - static/images/large/…webp   (1600 px wide, for the full-screen gallery)
+ * The originals stay for downloads and postcards. Run after adding photos:
  *   bun scripts/generate-photo-sizes.ts
  */
 import { mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -38,6 +39,13 @@ const sizes: TargetSize[] = [
 		dir: 'static/images/medium',
 		apply: (img, size) => (size.width > 900 ? img.resize(900) : img),
 		quality: 74
+	},
+	{
+		// The lightbox fills the screen; 1600 px stays crisp on a phone and halves the
+		// megabytes the original costs.
+		dir: 'static/images/large',
+		apply: (img, size) => (size.width > 1600 ? img.resize(1600) : img),
+		quality: 76
 	}
 ];
 

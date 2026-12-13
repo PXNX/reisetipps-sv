@@ -48,11 +48,17 @@ export default defineConfig({
 					globPatterns: ['**/*.{js,css,svg,png,webp,woff2}'],
 					// Thumbnails are tiny and precached for offline lists; the larger photos are cached
 					// once a place has been opened instead of all being downloaded on install.
-					globIgnores: ['**/images/medium/**', '**/images/locations/**'],
+					globIgnores: [
+						'**/images/medium/**',
+						'**/images/large/**',
+						'**/images/locations/**',
+						'**/icon.svg'
+					],
 					runtimeCaching: [
 						{
 							urlPattern: ({ url }) =>
 								url.pathname.startsWith('/images/medium/') ||
+								url.pathname.startsWith('/images/large/') ||
 								url.pathname.startsWith('/images/locations/'),
 							handler: 'CacheFirst',
 							options: {

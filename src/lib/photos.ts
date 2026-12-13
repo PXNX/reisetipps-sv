@@ -4,7 +4,7 @@ import { placeholderImage } from './placeholderImage';
 const ORIGINALS = '/images/locations/';
 
 /** Smaller copy of a bundled photo (see scripts/generate-photo-sizes.ts); other URLs pass through. */
-function resized(url: string, size: 'thumbs' | 'medium'): string {
+function resized(url: string, size: 'thumbs' | 'medium' | 'large'): string {
 	if (!url.startsWith(ORIGINALS)) return url;
 	return `/images/${size}/${url.slice(ORIGINALS.length).replace(/\.[^./]+$/, '.webp')}`;
 }
@@ -16,7 +16,12 @@ export function thumbnail(location: { image?: { url: string }; categories: Categ
 		: placeholderImage(location.categories);
 }
 
-/** A screen-sized photo for the top of a place; the gallery still opens the original. */
+/** A screen-sized photo for the top of a place. */
 export function mediumPhoto(url: string): string {
 	return resized(url, 'medium');
+}
+
+/** A lightbox-sized photo for the gallery; the original stays for downloads and postcards. */
+export function largePhoto(url: string): string {
+	return resized(url, 'large');
 }

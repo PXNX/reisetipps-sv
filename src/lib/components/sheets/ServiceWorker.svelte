@@ -14,7 +14,7 @@
 	import BottomSheet from './BottomSheet.svelte';
 	import Icon from '../ui/Icon.svelte';
 
-	const { needRefresh, updateServiceWorker } = useRegisterSW({ immediate: true });
+	const { needRefresh, updateServiceWorker } = useRegisterSW({ immediate: false });
 
 	let open = $state(false);
 	let updating = $state(false);

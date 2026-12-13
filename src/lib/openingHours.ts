@@ -18,16 +18,23 @@ const dayIndex: Record<string, number> = {
 	su: 6
 };
 const dayPattern = 'mo|di|mi|do|fr|sa|so|su';
+const segmentDays = new RegExp(
+	`(${dayPattern})(?:\\s*(?:[–\\-/&]|\\sund\\s|bis)\\s*(${dayPattern}))?`,
+	'g'
+);
+const segmentTimes = /(\d{1,2})(?::(\d{2}))?\s*(?:uhr\s*)?[–\-–]\s*(\d{1,2})(?::(\d{2}))?/g;
 
 /** Berlin time, not the reader's device time — the places are all in the same region. */
+const berlinClock = new Intl.DateTimeFormat('en-GB', {
+	timeZone: 'Europe/Berlin',
+	weekday: 'short',
+	hour: '2-digit',
+	minute: '2-digit',
+	hour12: false
+});
+
 function berlinNow(now: Date): { day: number; minutes: number } {
-	const parts = new Intl.DateTimeFormat('en-GB', {
-		timeZone: 'Europe/Berlin',
-		weekday: 'short',
-		hour: '2-digit',
-		minute: '2-digit',
-		hour12: false
-	}).formatToParts(now);
+	const parts = berlinClock.formatToParts(now);
 	const value = (type: string) => parts.find((part) => part.type === type)?.value ?? '';
 	const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 	return {
@@ -38,11 +45,7 @@ function berlinNow(now: Date): { day: number; minutes: number } {
 
 function daysIn(segment: string): Set<number> {
 	const days = new Set<number>();
-	const regex = new RegExp(
-		`(${dayPattern})(?:\\s*(?:[–\\-/&]|\\sund\\s|bis)\\s*(${dayPattern}))?`,
-		'g'
-	);
-	for (const match of segment.matchAll(regex)) {
+	for (const match of segment.matchAll(segmentDays)) {
 		const from = dayIndex[match[1]];
 		const to = match[2] ? dayIndex[match[2]] : from;
 		if ((from + 7 - to) % 7 === 0 && from !== to) {
@@ -61,8 +64,7 @@ function daysIn(segment: string): Set<number> {
 
 function timeRanges(segment: string): [number, number][] {
 	const ranges: [number, number][] = [];
-	const regex = /(\d{1,2})(?::(\d{2}))?\s*(?:uhr\s*)?[–\-–]\s*(\d{1,2})(?::(\d{2}))?/g;
-	for (const match of segment.matchAll(regex)) {
+	for (const match of segment.matchAll(segmentTimes)) {
 		const start = Number(match[1]) * 60 + Number(match[2] ?? 0);
 		const end = Number(match[3]) * 60 + Number(match[4] ?? 0);
 		if (start >= 0 && end <= 24 * 60 && end > start) ranges.push([start, end]);

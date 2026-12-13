@@ -9,11 +9,8 @@
 	import GreetingSheet from '#lib/components/sheets/GreetingSheet.svelte';
 	import InstallHint from '#lib/components/sheets/InstallHint.svelte';
 	import ServiceWorker from '#lib/components/sheets/ServiceWorker.svelte';
-	import SettingsSheet from '#lib/components/sheets/SettingsSheet.svelte';
-	import PassportSheet from '#lib/components/sheets/PassportSheet.svelte';
 	import SuggestSheet from '#lib/components/sheets/SuggestSheet.svelte';
 	import TourPlanner from '#lib/components/sheets/TourPlanner.svelte';
-	import WishlistSheet from '#lib/components/sheets/WishlistSheet.svelte';
 	import { locationMarks } from '#lib/stores/locationMarks.svelte';
 	import { tour } from '#lib/stores/tour.svelte';
 	import { shell } from '#lib/stores/shell.svelte';
@@ -21,6 +18,31 @@
 	import Icon from '#lib/components/ui/Icon.svelte';
 
 	let { children } = $props();
+
+	// These three sheets read the whole locations dataset, which every other page would then
+	// download too. Import them the first time one is opened; once shown they stay mounted so
+	// their close animation can finish. The promises are cached and not reactive, so an
+	// unrelated update never re-runs the await block.
+	type WishlistModule = typeof import('#lib/components/sheets/WishlistSheet.svelte');
+	type SettingsModule = typeof import('#lib/components/sheets/SettingsSheet.svelte');
+	type PassportModule = typeof import('#lib/components/sheets/PassportSheet.svelte');
+	let wishlistLoad: Promise<WishlistModule> | null = null;
+	let settingsLoad: Promise<SettingsModule> | null = null;
+	let passportLoad: Promise<PassportModule> | null = null;
+	function loadWishlist() {
+		return (wishlistLoad ??= import('#lib/components/sheets/WishlistSheet.svelte'));
+	}
+	function loadSettings() {
+		return (settingsLoad ??= import('#lib/components/sheets/SettingsSheet.svelte'));
+	}
+	function loadPassport() {
+		return (passportLoad ??= import('#lib/components/sheets/PassportSheet.svelte'));
+	}
+	let shown = $state({ wishlist: false, settings: false, passport: false });
+	$effect(() => {
+		const active = shell.active;
+		if (active && active in shown) shown[active as keyof typeof shown] = true;
+	});
 
 	const path = $derived(deLocalizeUrl(page.url).pathname);
 	/** On the map the header floats above the full-screen canvas instead of taking a row. */
@@ -209,19 +231,31 @@
 	<InstallHint />
 	<ServiceWorker />
 	<TourPlanner />
-	<WishlistSheet open={shell.isOpen('wishlist')} onclose={() => shell.close()} />
-	<SettingsSheet
-		open={shell.isOpen('settings')}
-		onclose={() => shell.close()}
-		onopenPassport={() => {
-			shell.open('passport');
-			trackEvent('passport_opened', {});
-		}}
-		onopenSuggest={() => {
-			shell.open('suggest');
-			trackEvent('suggest_opened', {});
-		}}
-	/>
-	<PassportSheet open={shell.isOpen('passport')} onclose={() => shell.close()} />
+	{#if shown.wishlist}
+		{#await loadWishlist() then { default: WishlistSheet }}
+			<WishlistSheet open={shell.isOpen('wishlist')} onclose={() => shell.close()} />
+		{/await}
+	{/if}
+	{#if shown.settings}
+		{#await loadSettings() then { default: SettingsSheet }}
+			<SettingsSheet
+				open={shell.isOpen('settings')}
+				onclose={() => shell.close()}
+				onopenPassport={() => {
+					shell.open('passport');
+					trackEvent('passport_opened', {});
+				}}
+				onopenSuggest={() => {
+					shell.open('suggest');
+					trackEvent('suggest_opened', {});
+				}}
+			/>
+		{/await}
+	{/if}
+	{#if shown.passport}
+		{#await loadPassport() then { default: PassportSheet }}
+			<PassportSheet open={shell.isOpen('passport')} onclose={() => shell.close()} />
+		{/await}
+	{/if}
 	<SuggestSheet open={shell.isOpen('suggest')} onclose={() => shell.close()} />
 </div>

@@ -17,16 +17,16 @@ Other useful commands:
 ```sh
 bun run check        # Svelte + TypeScript diagnostics
 bun lint             # Bun's built-in lint for JS/TS
-bun fmt              # Bun's built-in formatter (uses the Prettier config)
-bun run lint:strict  # Prettier + ESLint, including .svelte files
+bun fmt              # Bun's built-in formatter (also formats .svelte files)
+bun run fmt:check    # fail if anything is not formatted
 bun run test         # Vitest unit tests
 bun run build        # production build into build/
-bun run ci           # check + lint + test + build in one go
+bun run ci           # check + lint + format check + test + build in one go
 bun run i18n:compile # Regenerate messages after editing messages/*.json
 ```
 
-`bun run lint` is intentionally not a package script, so `bun lint` and `bun fmt` use Bun's
-built-in tools. The stricter Prettier/ESLint pair remains available as `lint:strict`.
+Formatting and linting use Bun's built-in tools, configured in `bunfig.toml`; there is no ESLint
+or Prettier setup.
 
 ## Project layout
 

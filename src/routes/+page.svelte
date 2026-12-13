@@ -397,7 +397,7 @@
 <svelte:head><title>{m.app_name()}</title></svelte:head>
 <svelte:window onpointerdown={onWindowPointerDown} />
 
-<div class="relative h-dvh w-full overflow-hidden bg-base-200">
+<div class="bg-base-200 relative h-dvh w-full overflow-hidden">
 	<div class="absolute inset-0">
 		{#await import('#lib/components/map/LeafletMap.svelte')}
 			<div class="flex h-full items-center justify-center">
@@ -422,12 +422,12 @@
 		class="pointer-events-none absolute top-[max(0.5rem,env(safe-area-inset-top))] right-[7.25rem] left-3 z-[1000] sm:right-auto sm:left-4 sm:w-[26rem] lg:right-4"
 	>
 		<div
-			class="pointer-events-auto flex h-11 items-center gap-1 rounded-full border border-white/10 bg-base-100/90 pr-1 pl-3.5 shadow-xl transition-shadow duration-200 focus-within:border-primary/60 focus-within:ring-3 focus-within:ring-primary/20"
+			class="bg-base-100/90 focus-within:border-primary/60 focus-within:ring-primary/20 pointer-events-auto flex h-11 items-center gap-1 rounded-full border border-white/10 pr-1 pl-3.5 shadow-xl transition-shadow duration-200 focus-within:ring-3"
 		>
-			<Icon name="search" class="shrink-0 text-base-content/55" />
+			<Icon name="search" class="text-base-content/55 shrink-0" />
 			<input
 				type="search"
-				class="h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-base outline-none placeholder:text-base-content/45 focus:outline-none"
+				class="placeholder:text-base-content/45 h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-base outline-none focus:outline-none"
 				bind:value={query}
 				onkeydown={onSearchKeydown}
 				placeholder={m.map_search_placeholder()}
@@ -437,7 +437,7 @@
 			{#if voiceSupported}
 				<button
 					type="button"
-					class="btn btn-circle btn-ghost btn-sm h-9 w-9 min-h-9 {listening
+					class="btn btn-circle btn-ghost btn-sm h-9 min-h-9 w-9 {listening
 						? 'mic-pulse text-primary'
 						: 'text-base-content/60'}"
 					onclick={toggleVoice}
@@ -451,7 +451,7 @@
 			{#if query}
 				<button
 					type="button"
-					class="btn btn-circle btn-ghost btn-sm h-9 w-9 min-h-9"
+					class="btn btn-circle btn-ghost btn-sm h-9 min-h-9 w-9"
 					onclick={() => (query = '')}
 					aria-label={m.map_clear_search()}
 					title={m.map_clear_search()}
@@ -463,7 +463,7 @@
 
 		{#if voiceError}
 			<p
-				class="pointer-events-auto mt-2 rounded-xl border border-white/10 bg-base-100/90 px-3 py-2 text-sm text-error shadow-xl"
+				class="bg-base-100/90 text-error pointer-events-auto mt-2 rounded-xl border border-white/10 px-3 py-2 text-sm shadow-xl"
 				role="alert"
 			>
 				{m.voice_error()}
@@ -472,11 +472,11 @@
 
 		{#if query.trim()}
 			<div
-				class="pointer-events-auto mt-2 overflow-hidden rounded-[1.15rem] border border-white/10 bg-base-100/90 p-1.5 shadow-xl"
+				class="bg-base-100/90 pointer-events-auto mt-2 overflow-hidden rounded-[1.15rem] border border-white/10 p-1.5 shadow-xl"
 				role="listbox"
 				aria-label={m.map_search_placeholder()}
 			>
-				<p class="px-2.5 py-1.5 text-xs font-semibold tracking-wide text-base-content/55 uppercase">
+				<p class="text-base-content/55 px-2.5 py-1.5 text-xs font-semibold tracking-wide uppercase">
 					{m.map_count({ count: shownLocations.length })}
 				</p>
 				<div class="scroll-slim max-h-[48dvh] overflow-y-auto">
@@ -506,23 +506,23 @@
 										src={thumbnail(location)}
 										alt=""
 										class="h-11 w-11 shrink-0 rounded-lg object-cover ring-1 ring-white/10"
-										loading="lazy" decoding="async"
+										loading="lazy"
+										decoding="async"
 									/>
 									<span class="min-w-0 flex-1">
 										<span class="block truncate font-semibold">{localize(location.name)}</span>
-										<span class="block truncate text-sm text-base-content/65">
+										<span class="text-base-content/65 block truncate text-sm">
 											{location.nearestStation} · {categoryLabel(
 												location.categories[0] ?? 'nature'
 											)}
 										</span>
 									</span>
 								</button>
-								<!-- eslint-disable svelte/no-navigation-without-resolve -- external walking directions -->
 								<a
 									href={directionsUrl(location, origin)}
 									target="_blank"
 									rel="noreferrer"
-									class="btn btn-circle btn-sm h-10 w-10 min-h-10 shrink-0 border-0 bg-primary/15 text-primary"
+									class="btn btn-circle btn-sm bg-primary/15 text-primary h-10 min-h-10 w-10 shrink-0 border-0"
 									aria-label={m.bring_me_there()}
 									title={m.bring_me_there()}
 									onclick={() =>
@@ -530,7 +530,6 @@
 								>
 									<Icon name="navigation" size={18} />
 								</a>
-								<!-- eslint-enable svelte/no-navigation-without-resolve -->
 							</div>
 						{/each}
 					{/if}
@@ -574,7 +573,7 @@
 				{#if filters.active}
 					<button
 						type="button"
-						class="btn btn-sm h-11 shrink-0 rounded-full px-3.5 text-[0.95rem] btn-soft"
+						class="btn btn-sm btn-soft h-11 shrink-0 rounded-full px-3.5 text-[0.95rem]"
 						onclick={() => filters.reset()}
 					>
 						<Icon name="close" size={16} />
@@ -583,7 +582,7 @@
 				{/if}
 				<button
 					type="button"
-					class="btn btn-sm h-11 shrink-0 rounded-full px-3.5 text-[0.95rem] btn-soft"
+					class="btn btn-sm btn-soft h-11 shrink-0 rounded-full px-3.5 text-[0.95rem]"
 					onclick={() => {
 						filterOpen = true;
 						trackEvent('filter_sheet_opened', {});
@@ -605,14 +604,14 @@
 			class="dropdown dropdown-end absolute top-[calc(max(0.5rem,env(safe-area-inset-top))+3.25rem)] right-3 z-[1000] lg:hidden"
 		>
 			<summary
-				class="btn btn-circle btn-ghost border border-white/8 bg-base-100/90 text-base-content/85 shadow-xl"
+				class="btn btn-circle btn-ghost bg-base-100/90 text-base-content/85 border border-white/8 shadow-xl"
 				aria-label="{m.map_layers()}: {currentLayer.label()}"
 				title={m.map_layers()}
 			>
 				<Icon name={currentLayer.icon} size={21} />
 			</summary>
 			<div
-				class="dropdown-content mt-2 flex origin-top-right flex-col gap-0.5 rounded-2xl border border-white/10 bg-base-100/90 p-1.5 shadow-xl"
+				class="dropdown-content bg-base-100/90 mt-2 flex origin-top-right flex-col gap-0.5 rounded-2xl border border-white/10 p-1.5 shadow-xl"
 				role="group"
 				aria-label={m.map_layers()}
 			>
@@ -636,7 +635,7 @@
 			class="absolute top-[max(0.5rem,env(safe-area-inset-top))] right-4 z-[1000] hidden lg:block"
 		>
 			<div
-				class="join rounded-full border border-white/8 bg-base-100/90 p-1 shadow-xl"
+				class="join bg-base-100/90 rounded-full border border-white/8 p-1 shadow-xl"
 				role="group"
 				aria-label={m.map_layers()}
 			>
@@ -657,10 +656,10 @@
 
 	{#if notice}
 		<div
-			class="rise-in absolute inset-x-3 bottom-[5.75rem] z-[1000] flex items-start gap-3 rounded-2xl border border-white/10 bg-base-100/90 p-3.5 shadow-xl sm:inset-x-auto sm:left-4 sm:max-w-sm"
+			class="rise-in bg-base-100/90 absolute inset-x-3 bottom-[5.75rem] z-[1000] flex items-start gap-3 rounded-2xl border border-white/10 p-3.5 shadow-xl sm:inset-x-auto sm:left-4 sm:max-w-sm"
 			role="status"
 		>
-			<Icon name="info" class="mt-0.5 shrink-0 text-primary" />
+			<Icon name="info" class="text-primary mt-0.5 shrink-0" />
 			<div class="min-w-0 flex-1 space-y-2">
 				<p class="text-sm leading-snug">
 					{notice === 'fallback' ? m.nearby_fallback() : m.empty_body()}
@@ -671,7 +670,7 @@
 			</div>
 			<button
 				type="button"
-				class="btn btn-circle btn-ghost btn-sm h-8 w-8 min-h-8 shrink-0 text-base-content/60"
+				class="btn btn-circle btn-ghost btn-sm text-base-content/60 h-8 min-h-8 w-8 shrink-0"
 				onclick={() => (notice = null)}
 				aria-label={m.close()}
 			>
@@ -682,15 +681,15 @@
 
 	{#if activeCollection}
 		<div
-			class="pointer-events-auto absolute inset-x-3 bottom-[5.9rem] z-[1000] mx-auto flex max-w-sm items-center gap-2 rounded-xl border border-white/10 bg-base-100/90 px-3 py-2 shadow-xl sm:right-auto sm:left-4"
+			class="bg-base-100/90 pointer-events-auto absolute inset-x-3 bottom-[5.9rem] z-[1000] mx-auto flex max-w-sm items-center gap-2 rounded-xl border border-white/10 px-3 py-2 shadow-xl sm:right-auto sm:left-4"
 		>
-			<Icon name="sparkle" class="shrink-0 text-primary" size={17} />
+			<Icon name="sparkle" class="text-primary shrink-0" size={17} />
 			<span class="min-w-0 flex-1 truncate text-sm font-semibold">
 				{m.collections_active({ name: localize(activeCollection.title) })}
 			</span>
 			<button
 				type="button"
-				class="btn btn-circle btn-ghost btn-sm h-8 w-8 min-h-8 shrink-0 text-base-content/60"
+				class="btn btn-circle btn-ghost btn-sm text-base-content/60 h-8 min-h-8 w-8 shrink-0"
 				onclick={leaveCollection}
 				aria-label={m.collections_clear()}
 				title={m.collections_clear()}
@@ -708,7 +707,7 @@
 		<div class="pointer-events-auto mx-auto flex max-w-2xl items-center gap-2">
 			<button
 				type="button"
-				class="btn h-13 shrink-0 gap-2 rounded-full border border-white/10 bg-base-100/90 px-3.5 font-semibold shadow-xl hover:bg-base-200 sm:px-4"
+				class="btn bg-base-100/90 hover:bg-base-200 h-13 shrink-0 gap-2 rounded-full border border-white/10 px-3.5 font-semibold shadow-xl sm:px-4"
 				onclick={openList}
 				aria-label={m.map_view_list()}
 				title={m.map_view_list()}
@@ -718,7 +717,7 @@
 			</button>
 			<button
 				type="button"
-				class="btn min-w-0 flex-1 gap-2 border-0 btn-primary"
+				class="btn btn-primary min-w-0 flex-1 gap-2 border-0"
 				style="height: 3.25rem"
 				onclick={recommendNearby}
 				disabled={locating}
@@ -732,7 +731,7 @@
 			</button>
 			<button
 				type="button"
-				class="btn relative h-13 shrink-0 gap-2 rounded-full border border-white/10 bg-base-100/90 px-3.5 font-semibold shadow-xl hover:bg-base-200 sm:px-4"
+				class="btn bg-base-100/90 hover:bg-base-200 relative h-13 shrink-0 gap-2 rounded-full border border-white/10 px-3.5 font-semibold shadow-xl sm:px-4"
 				onclick={() => {
 					filterOpen = true;
 					trackEvent('filter_sheet_opened', {});
@@ -744,7 +743,7 @@
 				<span class="hidden sm:inline">{m.filter_title()}</span>
 				{#if activeFilterCount > 0}
 					<span
-						class="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1 text-xs font-bold text-secondary-content shadow"
+						class="bg-secondary text-secondary-content absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold shadow"
 					>
 						{activeFilterCount}
 					</span>
@@ -775,11 +774,11 @@
 <BottomSheet open={listOpen} onclose={() => (listOpen = false)} title={m.map_title()}>
 	<div class="space-y-4">
 		<div class="flex flex-wrap items-center justify-between gap-2">
-			<p class="text-sm text-base-content/70">{m.map_count({ count: shownLocations.length })}</p>
+			<p class="text-base-content/70 text-sm">{m.map_count({ count: shownLocations.length })}</p>
 			<div class="ml-auto flex items-center gap-2">
 				<button
 					type="button"
-					class="btn gap-2 btn-sm {linkCopied ? 'btn-soft' : 'btn-ghost'}"
+					class="btn btn-sm gap-2 {linkCopied ? 'btn-soft' : 'btn-ghost'}"
 					onclick={shareView}
 					aria-live="polite"
 				>
@@ -788,7 +787,7 @@
 				</button>
 				<button
 					type="button"
-					class="btn gap-2 btn-sm {hideVisited ? 'btn-soft' : 'btn-ghost'}"
+					class="btn btn-sm gap-2 {hideVisited ? 'btn-soft' : 'btn-ghost'}"
 					aria-pressed={hideVisited}
 					onclick={toggleHideVisited}
 				>
@@ -811,8 +810,10 @@
 					{@const visited = locationMarks.isVisited(location.id)}
 					{@const wishlisted = locationMarks.isWishlisted(location.id)}
 					{@const openState = openingStatus(location.openingHours)}
-					<div class="rise-in btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
-						style="animation-delay: {Math.min(index, 8) * 22}ms">
+					<div
+						class="rise-in btn btn-ghost rounded-field h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
+						style="animation-delay: {Math.min(index, 8) * 22}ms"
+					>
 						<button
 							type="button"
 							class="flex min-w-0 flex-1 items-center gap-3 text-left"
@@ -825,23 +826,24 @@
 								src={thumbnail(location)}
 								alt=""
 								class="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-white/10"
-								loading="lazy" decoding="async"
+								loading="lazy"
+								decoding="async"
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="flex items-center gap-1.5">
 									<span class="truncate font-semibold">{localize(location.name)}</span>
 									{#if wishlisted}<Icon
 											name="star-filled"
-											class="shrink-0 text-secondary"
+											class="text-secondary shrink-0"
 											size={14}
 										/>{/if}
 									{#if visited}<Icon
 											name="check-circle"
-											class="shrink-0 text-success"
+											class="text-success shrink-0"
 											size={14}
 										/>{/if}
 								</span>
-								<span class="block truncate text-sm text-base-content/65">
+								<span class="text-base-content/65 block truncate text-sm">
 									{location.nearestStation}{origin
 										? ` · ${Math.round(haversineDistanceKm(origin, location.coordinates))} km`
 										: ''}{openState !== 'unknown'
@@ -850,12 +852,11 @@
 								</span>
 							</span>
 						</button>
-						<!-- eslint-disable svelte/no-navigation-without-resolve -- external walking directions -->
 						<a
 							href={directionsUrl(location, origin)}
 							target="_blank"
 							rel="noreferrer"
-							class="btn btn-circle btn-sm h-11 w-11 min-h-11 shrink-0 border-0 bg-primary/15 text-primary"
+							class="btn btn-circle btn-sm bg-primary/15 text-primary h-11 min-h-11 w-11 shrink-0 border-0"
 							aria-label={m.bring_me_there()}
 							title={m.bring_me_there()}
 							onclick={() =>
@@ -863,7 +864,6 @@
 						>
 							<Icon name="navigation" size={19} />
 						</a>
-						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					</div>
 				{/each}
 			</div>
@@ -886,7 +886,9 @@
 						{resultSource === 'gps' ? m.nearby_from_gps() : m.nearby_from_map()}
 					</span>
 					{#if resultDistance !== null}
-						<span class="badge badge-soft h-7 gap-1.5 px-2.5">{m.nearby_distance({ km: resultDistance.toFixed(1) })}</span>
+						<span class="badge badge-soft h-7 gap-1.5 px-2.5"
+							>{m.nearby_distance({ km: resultDistance.toFixed(1) })}</span
+						>
 					{/if}
 				</div>
 			{/if}
@@ -899,11 +901,11 @@
 				}}
 			/>
 			<div class="grid gap-2 sm:grid-cols-2">
-				<button class="btn gap-2 btn-soft" onclick={recommendNearby} disabled={locating}>
+				<button class="btn btn-soft gap-2" onclick={recommendNearby} disabled={locating}>
 					<Icon name="refresh" size={18} />
 					{m.nearby_another()}
 				</button>
-				<button class="btn gap-2 btn-ghost" onclick={close}>
+				<button class="btn btn-ghost gap-2" onclick={close}>
 					<Icon name="map" size={18} />
 					{m.show_on_map()}
 				</button>

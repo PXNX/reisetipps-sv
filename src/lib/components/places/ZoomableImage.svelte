@@ -105,7 +105,8 @@
 	<img
 		{src}
 		{alt}
-		loading="lazy" decoding="async"
+		loading="lazy"
+		decoding="async"
 		class="w-full rounded-[1.15rem] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] {className}"
 	/>
 	<span
@@ -191,12 +192,16 @@
 
 			<div class="flex flex-col items-center gap-2.5 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
 				{#if slides.length > 1}
-					<div class="flex items-center gap-1.5" role="tablist" aria-label={m.gallery_count({ count: slides.length })}>
+					<div
+						class="flex items-center gap-1.5"
+						role="tablist"
+						aria-label={m.gallery_count({ count: slides.length })}
+					>
 						{#each slides as slide, i (slide.src)}
 							<button
 								type="button"
 								class="h-2 rounded-full transition-all duration-200 {i === index
-									? 'w-6 bg-primary'
+									? 'bg-primary w-6'
 									: 'w-2 bg-white/35 hover:bg-white/60'}"
 								onclick={() => (index = i)}
 								aria-label={m.gallery_counter({ index: i + 1, total: slides.length })}

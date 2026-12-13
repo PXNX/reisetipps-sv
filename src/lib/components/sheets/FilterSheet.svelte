@@ -41,10 +41,10 @@
 
 <BottomSheet {open} {onclose} title={m.filter_title()}>
 	<div class="space-y-6">
-		<p class="text-sm leading-relaxed text-base-content/70">{m.filter_hint()}</p>
+		<p class="text-base-content/70 text-sm leading-relaxed">{m.filter_hint()}</p>
 
 		<section>
-			<h3 class="mb-2.5 text-sm font-bold tracking-wide text-base-content/80 uppercase">
+			<h3 class="text-base-content/80 mb-2.5 text-sm font-bold tracking-wide uppercase">
 				{m.filter_categories_label()}
 			</h3>
 			<div class="grid grid-cols-2 gap-2">
@@ -67,7 +67,7 @@
 		</section>
 
 		<section>
-			<h3 class="mb-2.5 text-sm font-bold tracking-wide text-base-content/80 uppercase">
+			<h3 class="text-base-content/80 mb-2.5 text-sm font-bold tracking-wide uppercase">
 				{m.filter_duration_label()}
 			</h3>
 			<div class="grid grid-cols-3 gap-2">
@@ -88,29 +88,29 @@
 		</section>
 
 		<section>
-			<h3 class="mb-2.5 text-sm font-bold tracking-wide text-base-content/80 uppercase">
+			<h3 class="text-base-content/80 mb-2.5 text-sm font-bold tracking-wide uppercase">
 				{m.filter_location_label()}
 			</h3>
 			{#if origin}
-				<div class="space-y-3 rounded-box border border-white/8 bg-base-200/50 p-3.5">
+				<div class="rounded-box bg-base-200/50 space-y-3 border border-white/8 p-3.5">
 					<p class="flex items-center gap-2 text-sm">
 						<span
-							class="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary"
+							class="bg-primary/15 text-primary grid size-8 shrink-0 place-items-center rounded-lg"
 						>
 							<Icon name="location" size={17} />
 						</span>
 						<span class="font-semibold">{m.location_set()}</span>
-						<span class="ml-auto text-xs text-base-content/55 tabular-nums">
+						<span class="text-base-content/55 ml-auto text-xs tabular-nums">
 							{origin[0].toFixed(2)}, {origin[1].toFixed(2)}
 						</span>
 					</p>
-					<button class="btn w-full gap-2 btn-soft" onclick={onclearLocation}>
+					<button class="btn btn-soft w-full gap-2" onclick={onclearLocation}>
 						<Icon name="close" size={18} />
 						{m.clear_location()}
 					</button>
 				</div>
 			{:else}
-				<button class="btn w-full gap-2 btn-soft" onclick={onuseLocation} disabled={locating}>
+				<button class="btn btn-soft w-full gap-2" onclick={onuseLocation} disabled={locating}>
 					{#if locating}
 						<span class="loading loading-sm loading-spinner"></span>
 					{:else}
@@ -118,9 +118,9 @@
 					{/if}
 					{locating ? m.locating() : m.use_my_location()}
 				</button>
-				<p class="mt-2 text-sm leading-snug text-base-content/60">{m.location_optional_hint()}</p>
+				<p class="text-base-content/60 mt-2 text-sm leading-snug">{m.location_optional_hint()}</p>
 				{#if locationError}
-					<p class="mt-2 flex items-center gap-1.5 text-sm text-error">
+					<p class="text-error mt-2 flex items-center gap-1.5 text-sm">
 						<Icon name="info" size={16} />
 						{m.location_error()}
 					</p>
@@ -129,12 +129,12 @@
 		</section>
 
 		<div class="space-y-2 border-t border-white/8 pt-5">
-			<button class="btn w-full gap-2 btn-lg btn-primary" onclick={onclose}>
+			<button class="btn btn-lg btn-primary w-full gap-2" onclick={onclose}>
 				<Icon name="check" size={20} />
 				{m.filter_apply()}
 			</button>
 			{#if filters.active || origin}
-				<button class="btn w-full btn-ghost" onclick={clear}>{m.reset_filters()}</button>
+				<button class="btn btn-ghost w-full" onclick={clear}>{m.reset_filters()}</button>
 			{/if}
 		</div>
 	</div>

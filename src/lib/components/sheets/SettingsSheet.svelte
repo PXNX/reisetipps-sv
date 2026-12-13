@@ -34,20 +34,18 @@
 	];
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -- internal links go through Paraglide's localized hrefs -->
-
 <BottomSheet {open} {onclose} title={m.settings_title()}>
 	<div class="space-y-7">
 		<section class="space-y-3">
 			<div class="flex items-center gap-2.5">
 				<span
-					class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+					class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
 				>
 					<Icon name="text" size={20} />
 				</span>
 				<div>
 					<h3 class="text-base leading-tight font-semibold">{m.settings_text_size()}</h3>
-					<p class="text-sm text-base-content/60">{m.settings_text_hint()}</p>
+					<p class="text-base-content/60 text-sm">{m.settings_text_hint()}</p>
 				</div>
 			</div>
 			<div class="grid grid-cols-2 gap-2">
@@ -87,7 +85,7 @@
 		<section class="space-y-3">
 			<div class="flex items-center gap-2.5">
 				<span
-					class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+					class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
 				>
 					<Icon name="language" size={20} />
 				</span>
@@ -95,9 +93,9 @@
 			</div>
 			<div class="join w-full">
 				{#each locales as locale (locale)}
-										<a
+					<a
 						href={localizeHref(page.url.pathname, { locale })}
-						class="btn join-item h-10 flex-1 btn-sm {currentLocale() === locale
+						class="btn join-item btn-sm h-10 flex-1 {currentLocale() === locale
 							? 'btn-primary'
 							: 'btn-ghost'}"
 						aria-current={currentLocale() === locale}
@@ -119,40 +117,40 @@
 		<section class="space-y-2 border-t border-white/8 pt-5">
 			<button
 				type="button"
-				class="btn h-auto w-full flex-nowrap justify-start gap-3 rounded-field btn-ghost px-3 py-2.5 text-left font-normal"
+				class="btn rounded-field btn-ghost h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 				onclick={onopenPassport}
 			>
 				<span
-					class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+					class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
 				>
 					<Icon name="check-circle" size={20} />
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="block font-semibold">{m.passport_title()}</span>
-					<span class="block truncate text-sm text-base-content/60">
+					<span class="text-base-content/60 block truncate text-sm">
 						{m.passport_progress({ count: locationMarks.visited.size, total: locations.length })}
 					</span>
 				</span>
-				<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+				<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 			</button>
 
 			<button
 				type="button"
-				class="btn h-auto w-full flex-nowrap justify-start gap-3 rounded-field btn-ghost px-3 py-2.5 text-left font-normal"
+				class="btn rounded-field btn-ghost h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 				onclick={onopenSuggest}
 			>
 				<span
-					class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+					class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
 				>
 					<Icon name="bulb" size={20} />
 				</span>
 				<span class="min-w-0 flex-1 font-semibold">{m.suggest_title()}</span>
-				<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+				<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 			</button>
 
 			<button
 				type="button"
-				class="btn h-auto w-full flex-nowrap justify-start gap-3 rounded-field btn-ghost px-3 py-2.5 text-left font-normal"
+				class="btn rounded-field btn-ghost h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 				onclick={() => {
 					onclose();
 					installHint.show();
@@ -160,50 +158,50 @@
 				}}
 			>
 				<span
-					class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+					class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
 				>
 					<Icon name="download" size={20} />
 				</span>
 				<span class="min-w-0 flex-1 font-semibold">{m.settings_install()}</span>
-				<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+				<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 			</button>
 
-						<a
+			<a
 				href={localizeHref(resolve('/datenschutz'))}
-				class="btn h-auto w-full flex-nowrap justify-start gap-3 rounded-field btn-ghost px-3 py-2.5 text-left font-normal"
+				class="btn rounded-field btn-ghost h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 			>
 				<span
-					class="grid size-10 shrink-0 place-items-center rounded-xl bg-white/6 text-base-content/80"
+					class="text-base-content/80 grid size-10 shrink-0 place-items-center rounded-xl bg-white/6"
 				>
 					<Icon name="shield" size={20} />
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="block font-semibold">{m.privacy_link()}</span>
-					<span class="block truncate text-sm text-base-content/60">{m.settings_about()}</span>
+					<span class="text-base-content/60 block truncate text-sm">{m.settings_about()}</span>
 				</span>
-				<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+				<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 			</a>
 
-						<a
+			<a
 				href={localizeHref(resolve('/changelog'))}
-				class="btn h-auto w-full flex-nowrap justify-start gap-3 rounded-field btn-ghost px-3 py-2.5 text-left font-normal"
+				class="btn rounded-field btn-ghost h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 			>
 				<span
-					class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+					class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
 				>
 					<Icon name="sparkle" size={20} />
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="block font-semibold">{m.settings_changelog()}</span>
-					<span class="block truncate text-sm text-base-content/60">{m.changelog_intro()}</span>
+					<span class="text-base-content/60 block truncate text-sm">{m.changelog_intro()}</span>
 				</span>
-				<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+				<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 			</a>
 		</section>
 
 		<!-- Credits for the map tiles and artwork live here, so the map itself stays uncluttered. -->
-		<section class="space-y-2 text-sm text-base-content/60">
-			<h3 class="text-xs font-semibold tracking-wide text-base-content/70 uppercase">
+		<section class="text-base-content/60 space-y-2 text-sm">
+			<h3 class="text-base-content/70 text-xs font-semibold tracking-wide uppercase">
 				{m.settings_credits()}
 			</h3>
 			<p>{m.settings_credits_map()}: {mapCredits.join(', ')}</p>

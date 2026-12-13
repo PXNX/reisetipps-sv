@@ -93,43 +93,47 @@
 		{/each}
 	</div>
 
-	<!-- eslint-disable svelte/no-navigation-without-resolve -- external walking directions -->
 	<div>
 		<a
 			href={directionsUrl(location, origin)}
 			target="_blank"
 			rel="noreferrer"
-			class="btn w-full gap-2 btn-lg btn-primary"
+			class="btn btn-lg btn-primary w-full gap-2"
 			onclick={() => openLink('directions')}
 		>
 			<Icon name="navigation" size={21} />
 			{m.bring_me_there()}
 		</a>
-		<p class="mt-1.5 text-center text-xs text-base-content/60">{m.directions_hint()}</p>
+		<p class="text-base-content/60 mt-1.5 text-center text-xs">{m.directions_hint()}</p>
 	</div>
-	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
-	<p class="text-base leading-relaxed text-base-content/90">{localize(location.description)}</p>
+	<p class="text-base-content/90 text-base leading-relaxed">{localize(location.description)}</p>
 
 	<div class="tip">
-		<div class="flex items-center gap-2 text-secondary">
+		<div class="text-secondary flex items-center gap-2">
 			<Icon name="bulb" size={18} />
 			<span class="text-xs font-bold tracking-wide uppercase">{m.personal_tip()}</span>
 		</div>
 		<p class="mt-1.5 text-base leading-relaxed">{localize(location.tip)}</p>
 	</div>
 
-	<dl class="rounded-box divide-y divide-white/8 overflow-hidden border border-white/8 bg-base-200/50">
+	<dl
+		class="rounded-box bg-base-200/50 divide-y divide-white/8 overflow-hidden border border-white/8"
+	>
 		<div class="flex flex-wrap items-baseline justify-between gap-1 px-4 py-3">
-			<dt class="text-sm text-base-content/65">{m.nearest_station()}</dt>
+			<dt class="text-base-content/65 text-sm">{m.nearest_station()}</dt>
 			<dd class="text-base font-semibold">{location.nearestStation}</dd>
 		</div>
 		{#if location.openingHours}
 			<div class="flex flex-wrap items-baseline justify-between gap-1 px-4 py-3">
-				<dt class="text-sm text-base-content/65">{m.opening_hours()}</dt>
+				<dt class="text-base-content/65 text-sm">{m.opening_hours()}</dt>
 				<dd class="flex flex-wrap items-center justify-end gap-2 text-base font-semibold">
 					{#if openState !== 'unknown'}
-						<span class="badge badge-soft h-7 gap-1.5 px-2.5 {openState === 'open' ? 'badge-success' : ''}">
+						<span
+							class="badge badge-soft h-7 gap-1.5 px-2.5 {openState === 'open'
+								? 'badge-success'
+								: ''}"
+						>
 							<span
 								class="h-2 w-2 rounded-full {openState === 'open'
 									? 'bg-success'
@@ -144,65 +148,72 @@
 		{/if}
 	</dl>
 
-	<!-- eslint-disable svelte/no-navigation-without-resolve -- these are external URLs, not SvelteKit routes -->
 	<div class="space-y-2">
 		<a
 			href={transitUrl(location, origin)}
 			target="_blank"
 			rel="noreferrer"
-			class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
+			class="btn btn-ghost rounded-field h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 			onclick={() => openLink('transit')}
 		>
-			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="transit" size={20} /></span>
+			<span class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
+				><Icon name="transit" size={20} /></span
+			>
 			<span class="min-w-0 flex-1">
 				<span class="block font-semibold">{m.transit_action()}</span>
-				<span class="block text-sm text-base-content/60">
+				<span class="text-base-content/60 block text-sm">
 					{origin ? m.transit_from_you() : m.transit_from({ station: location.nearestStation })}
 				</span>
 			</span>
-			<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+			<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 		</a>
 		<a
 			href={googleMapsUrl(location)}
 			target="_blank"
 			rel="noreferrer"
-			class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
+			class="btn btn-ghost rounded-field h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 			onclick={() => openLink('maps')}
 		>
-			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="map" size={20} /></span>
+			<span class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
+				><Icon name="map" size={20} /></span
+			>
 			<span class="min-w-0 flex-1">
 				<span class="block font-semibold">{m.link_maps()}</span>
-				<span class="block text-sm text-base-content/60">{m.link_maps_desc()}</span>
+				<span class="text-base-content/60 block text-sm">{m.link_maps_desc()}</span>
 			</span>
-			<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+			<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 		</a>
 		<a
 			href={hikingMapUrl(location)}
 			target="_blank"
 			rel="noreferrer"
-			class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
+			class="btn btn-ghost rounded-field h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 			onclick={() => openLink('hiking')}
 		>
-			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="walk" size={20} /></span>
+			<span class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
+				><Icon name="walk" size={20} /></span
+			>
 			<span class="min-w-0 flex-1">
 				<span class="block font-semibold">{m.link_hiking()}</span>
-				<span class="block text-sm text-base-content/60">{m.link_hiking_desc()}</span>
+				<span class="text-base-content/60 block text-sm">{m.link_hiking_desc()}</span>
 			</span>
-			<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+			<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 		</a>
 		<a
 			href={cyclingMapUrl(location)}
 			target="_blank"
 			rel="noreferrer"
-			class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
+			class="btn btn-ghost rounded-field h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 			onclick={() => openLink('cycling')}
 		>
-			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="bike" size={20} /></span>
+			<span class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
+				><Icon name="bike" size={20} /></span
+			>
 			<span class="min-w-0 flex-1">
 				<span class="block font-semibold">{m.link_cycling()}</span>
-				<span class="block text-sm text-base-content/60">{m.link_cycling_desc()}</span>
+				<span class="text-base-content/60 block text-sm">{m.link_cycling_desc()}</span>
 			</span>
-			<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+			<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 		</a>
 
 		{#if location.url}
@@ -210,25 +221,32 @@
 				href={location.url}
 				target="_blank"
 				rel="noreferrer"
-				class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal"
+				class="btn btn-ghost rounded-field h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 				onclick={() => openLink('website')}
 			>
-				<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="globe" size={20} /></span>
+				<span class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
+					><Icon name="globe" size={20} /></span
+				>
 				<span class="min-w-0 flex-1 font-semibold">{m.more_info()}</span>
-				<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+				<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 			</a>
 		{/if}
 	</div>
-	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 	<div class="space-y-3 border-t border-white/8 pt-5">
-		<button type="button" class="btn btn-ghost h-auto w-full flex-nowrap justify-start gap-3 rounded-field px-3 py-2.5 text-left font-normal" onclick={onpostcard}>
-			<span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><Icon name="image" size={20} /></span>
+		<button
+			type="button"
+			class="btn btn-ghost rounded-field h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
+			onclick={onpostcard}
+		>
+			<span class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
+				><Icon name="image" size={20} /></span
+			>
 			<span class="min-w-0 flex-1 font-semibold">{m.postcard_action()}</span>
-			<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+			<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 		</button>
 		<button
-			class="btn w-full gap-2 btn-lg {inTour ? 'btn-soft text-primary' : 'btn-primary'}"
+			class="btn btn-lg w-full gap-2 {inTour ? 'btn-soft text-primary' : 'btn-primary'}"
 			onclick={toggleTour}
 			aria-pressed={inTour}
 		>
@@ -245,7 +263,9 @@
 				{visited ? m.unmark_visited() : m.mark_visited()}
 			</button>
 			<button
-				class="wishlist-toggle btn gap-2 {wishlisted ? 'btn-soft border-secondary/40 text-secondary' : 'btn-soft'}"
+				class="wishlist-toggle btn gap-2 {wishlisted
+					? 'btn-soft border-secondary/40 text-secondary'
+					: 'btn-soft'}"
 				onclick={toggleWishlist}
 				aria-pressed={wishlisted}
 			>
@@ -255,4 +275,3 @@
 		</div>
 	</div>
 </div>
-

@@ -18,7 +18,12 @@
 		initial?: string;
 	}
 
-	let { marked = new Set<string>(), selected = null, onselect = () => {}, initial }: Props = $props();
+	let {
+		marked = new Set<string>(),
+		selected = null,
+		onselect = () => {},
+		initial
+	}: Props = $props();
 
 	function iso(date: Date): string {
 		const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -86,7 +91,7 @@
 	}
 </script>
 
-<div class="card border border-white/8 bg-base-200/50">
+<div class="card bg-base-200/50 border border-white/8">
 	<div class="card-body gap-3 p-3">
 		<div class="flex items-center justify-between">
 			<button
@@ -108,7 +113,9 @@
 			</button>
 		</div>
 
-		<div class="text-center text-[0.65rem] font-semibold tracking-wide text-base-content/50 uppercase">
+		<div
+			class="text-base-content/50 text-center text-[0.65rem] font-semibold tracking-wide uppercase"
+		>
 			{#each weekdayLabels as label (label)}
 				<span class="inline-block w-[calc(100%/7)]">{label}</span>
 			{/each}

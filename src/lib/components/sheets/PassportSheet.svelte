@@ -28,10 +28,10 @@
 
 <BottomSheet {open} {onclose} title={m.passport_title()}>
 	<div class="space-y-5">
-		<div class="rounded-box border border-white/8 bg-base-200/50 p-4">
+		<div class="rounded-box bg-base-200/50 border border-white/8 p-4">
 			<div class="flex items-center gap-3">
 				<span
-					class="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"
+					class="bg-primary/15 text-primary grid size-11 shrink-0 place-items-center rounded-xl"
 				>
 					<Icon name="check-circle" size={22} />
 				</span>
@@ -39,12 +39,12 @@
 					<p class="font-semibold">
 						{m.passport_progress({ count: stamps.length, total: locations.length })}
 					</p>
-					<p class="text-sm text-base-content/65">{m.passport_hint()}</p>
+					<p class="text-base-content/65 text-sm">{m.passport_hint()}</p>
 				</div>
 			</div>
 			<div class="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
 				<div
-					class="h-full rounded-full bg-primary transition-[width] duration-500"
+					class="bg-primary h-full rounded-full transition-[width] duration-500"
 					style="width: {percent}%"
 				></div>
 			</div>
@@ -56,10 +56,10 @@
 			<ul class="grid grid-cols-3 gap-2 sm:grid-cols-4">
 				{#each stamps as place, index (place.id)}
 					<li
-						class="rise-in flex flex-col items-center gap-1.5 rounded-box border border-white/8 bg-base-200/50 p-2.5 text-center"
+						class="rise-in rounded-box bg-base-200/50 flex flex-col items-center gap-1.5 border border-white/8 p-2.5 text-center"
 						style="animation-delay: {Math.min(index, 12) * 35}ms"
 					>
-						<span class="grid h-10 w-10 place-items-center rounded-full bg-success/15 text-success">
+						<span class="bg-success/15 text-success grid h-10 w-10 place-items-center rounded-full">
 							<Icon name={categoryIcons[place.categories[0] ?? 'nature']} size={20} />
 						</span>
 						<span class="line-clamp-2 text-xs leading-tight">{localize(place.name)}</span>

@@ -25,16 +25,16 @@
 	<span
 		class="grid {compact
 			? 'h-12 w-12'
-			: 'h-16 w-16'} place-items-center rounded-full bg-primary/12 text-primary"
+			: 'h-16 w-16'} bg-primary/12 text-primary place-items-center rounded-full"
 	>
 		<Icon name={icon} size={compact ? 24 : 30} />
 	</span>
 	<div class="max-w-sm">
 		<p class="font-bold {compact ? 'text-base' : 'text-lg'}">{title}</p>
-		<p class="mt-1 text-sm leading-relaxed text-base-content/70">{body}</p>
+		<p class="text-base-content/70 mt-1 text-sm leading-relaxed">{body}</p>
 	</div>
 	{#if actionLabel}
-		<button type="button" class="btn mt-1 gap-2 btn-primary" onclick={onaction}>
+		<button type="button" class="btn btn-primary mt-1 gap-2" onclick={onaction}>
 			<Icon name="refresh" size={18} />
 			{actionLabel}
 		</button>

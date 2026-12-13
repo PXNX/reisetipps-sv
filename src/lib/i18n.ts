@@ -8,8 +8,7 @@ export const LOCALE_CHOICE_KEY = 'locale-choice-made';
 /** Reads the active locale, tracking `page.url` so callers re-run on navigation. */
 export function currentLocale(): Locale {
 	// Reading page.url keeps callers reactive across navigation.
-	// eslint-disable-next-line @typescript-eslint/no-unused-expressions
-	page.url;
+	void page.url;
 	return getLocale();
 }
 

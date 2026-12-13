@@ -25,11 +25,10 @@
 	}
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -->
 <BottomSheet {open} onclose={close} title={m.greeting_heading()}>
 	<div class="flex flex-col gap-5 pt-1">
 		<div class="relative mx-auto grid place-items-center">
-			<span class="absolute h-24 w-40 rounded-full bg-primary/20 blur-3xl" aria-hidden="true"
+			<span class="bg-primary/20 absolute h-24 w-40 rounded-full blur-3xl" aria-hidden="true"
 			></span>
 			<img
 				src={bodenseeLogo}
@@ -38,18 +37,17 @@
 			/>
 		</div>
 
-		<p class="leading-relaxed whitespace-pre-line text-base-content/90">{m.greeting_body()}</p>
+		<p class="text-base-content/90 leading-relaxed whitespace-pre-line">{m.greeting_body()}</p>
 
-		<button class="btn w-full gap-2 btn-lg btn-primary" onclick={close}>
+		<button class="btn btn-lg btn-primary w-full gap-2" onclick={close}>
 			{m.greeting_close()}
 			<Icon name="arrow-right" size={20} />
 		</button>
 
 		<div class="flex justify-center border-t border-white/8 pt-4">
-			<a href={localizeHref('/datenschutz')} class="link text-sm link-primary">
+			<a href={localizeHref('/datenschutz')} class="link link-primary text-sm">
 				{m.privacy_link()}
 			</a>
 		</div>
 	</div>
 </BottomSheet>
-<!-- eslint-enable svelte/no-navigation-without-resolve -->

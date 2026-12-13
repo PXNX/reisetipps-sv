@@ -29,7 +29,6 @@
 	function showOnMap(location: Location) {
 		onclose();
 		trackEvent('wishlist_place_opened', { place: location.id });
-		// eslint-disable-next-line svelte/no-navigation-without-resolve -- localized internal jump
 		goto(localizeHref(`/?focus=${location.id}`));
 	}
 
@@ -43,17 +42,17 @@
 	<div class="space-y-4">
 		{#if entries.length === 0}
 			<div class="flex flex-col items-center gap-3 px-4 py-10 text-center">
-				<span class="grid h-16 w-16 place-items-center rounded-full bg-secondary/12 text-secondary">
+				<span class="bg-secondary/12 text-secondary grid h-16 w-16 place-items-center rounded-full">
 					<Icon name="star" size={30} />
 				</span>
-				<p class="max-w-sm leading-relaxed text-base-content/70">{m.wishlist_empty()}</p>
-				<button class="btn mt-1 gap-2 btn-soft" onclick={onclose}>
+				<p class="text-base-content/70 max-w-sm leading-relaxed">{m.wishlist_empty()}</p>
+				<button class="btn btn-soft mt-1 gap-2" onclick={onclose}>
 					<Icon name="map" size={18} />
 					{m.nav_map()}
 				</button>
 			</div>
 		{:else}
-			<p class="text-sm text-base-content/65">
+			<p class="text-base-content/65 text-sm">
 				{entries.length === 1
 					? m.wishlist_count_one()
 					: m.wishlist_count_other({ count: entries.length })}
@@ -74,22 +73,22 @@
 								src={thumbnail(location)}
 								alt=""
 								class="h-12 w-12 shrink-0 rounded-lg object-cover ring-1 ring-white/10"
-								loading="lazy" decoding="async"
+								loading="lazy"
+								decoding="async"
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="block truncate font-semibold">{localize(location.name)}</span>
-								<span class="block truncate text-sm text-base-content/60">
+								<span class="text-base-content/60 block truncate text-sm">
 									{location.nearestStation}
 								</span>
 							</span>
-							<Icon name="chevron-right" class="shrink-0 text-base-content/35" />
+							<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 						</button>
-						<!-- eslint-disable svelte/no-navigation-without-resolve -- external walking directions -->
 						<a
 							href={directionsUrl(location)}
 							target="_blank"
 							rel="noreferrer"
-							class="btn btn-circle h-10 min-h-10 w-10 shrink-0 bg-primary/15 btn-ghost text-primary btn-sm"
+							class="btn btn-circle bg-primary/15 btn-ghost text-primary btn-sm h-10 min-h-10 w-10 shrink-0"
 							aria-label={m.bring_me_there()}
 							title={m.bring_me_there()}
 							onclick={() =>
@@ -97,10 +96,9 @@
 						>
 							<Icon name="navigation" size={18} />
 						</a>
-						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 						<button
 							type="button"
-							class="btn btn-circle h-10 min-h-10 w-10 shrink-0 btn-ghost text-base-content/50 btn-sm hover:bg-white/8 hover:text-error"
+							class="btn btn-circle btn-ghost text-base-content/50 btn-sm hover:text-error h-10 min-h-10 w-10 shrink-0 hover:bg-white/8"
 							aria-label={m.wishlist_remove()}
 							title={m.wishlist_remove()}
 							onclick={() => remove(location)}

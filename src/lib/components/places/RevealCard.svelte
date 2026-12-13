@@ -30,7 +30,7 @@
 	></button>
 
 	<div
-		class="reveal-card rise-in relative w-full max-w-sm overflow-hidden rounded-[1.6rem] border border-white/10 bg-base-100/90 p-2 shadow-2xl"
+		class="reveal-card rise-in bg-base-100/90 relative w-full max-w-sm overflow-hidden rounded-[1.6rem] border border-white/10 p-2 shadow-2xl"
 	>
 		<button type="button" class="block w-full text-left" onclick={oncontinue}>
 			<img
@@ -39,17 +39,17 @@
 				class="h-52 w-full rounded-[1.15rem] object-cover sm:h-60"
 			/>
 			<div class="px-3 pt-4 pb-3">
-				<p class="flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary uppercase">
+				<p class="text-primary flex items-center gap-1.5 text-xs font-bold tracking-wide uppercase">
 					<Icon name="sparkle" class="twinkle" size={15} />
 					{m.reveal_label()}
 				</p>
 				<h2 class="mt-1.5 text-2xl leading-tight font-bold">{localize(location.name)}</h2>
-				<p class="mt-1 text-sm text-base-content/70">
+				<p class="text-base-content/70 mt-1 text-sm">
 					{location.nearestStation} · {categoryLabel(
 						location.categories[0] ?? 'nature'
 					)}{distanceKm !== null ? ` · ${m.nearby_distance({ km: distanceKm.toFixed(1) })}` : ''}
 				</p>
-				<span class="btn mt-4 flex w-full gap-2 btn-primary">
+				<span class="btn btn-primary mt-4 flex w-full gap-2">
 					{m.reveal_continue()}
 					<Icon name="arrow-right" size={18} />
 				</span>

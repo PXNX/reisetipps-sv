@@ -130,7 +130,6 @@
 							}}
 							style="--pin-delay: {Math.min(index, 24) * 12}ms"
 						>
-							<!-- eslint-disable-next-line svelte/no-at-html-tags -- markup comes from local icon data, never user input -->
 							{@html fluentImg(locationIconName(location), 16)}
 							<!-- No hover tooltip; the name is still announced to screen readers. -->
 							<span class="sr-only">{localize(location.name)}</span>

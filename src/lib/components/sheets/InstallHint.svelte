@@ -82,16 +82,16 @@
 <BottomSheet open={installHint.open} onclose={dismiss} title={m.install_sheet_title()}>
 	<div class="flex flex-col gap-5 pt-1">
 		<div class="flex items-start gap-3.5">
-			<span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/14 text-primary">
+			<span class="bg-primary/14 text-primary grid size-12 shrink-0 place-items-center rounded-2xl">
 				<Icon name="download" size={24} />
 			</span>
-			<p class="pt-1 leading-relaxed text-base-content/80">
+			<p class="text-base-content/80 pt-1 leading-relaxed">
 				{isIos ? m.install_hint_ios() : m.install_hint_body()}
 			</p>
 		</div>
 		{#if !isIos}
 			<button
-				class="btn w-full gap-2 btn-lg btn-primary"
+				class="btn btn-lg btn-primary w-full gap-2"
 				onclick={install}
 				disabled={!deferredPrompt}
 			>
@@ -99,6 +99,6 @@
 				{m.install_action()}
 			</button>
 		{/if}
-		<button class="btn w-full btn-ghost" onclick={dismiss}>{m.update_app_later()}</button>
+		<button class="btn btn-ghost w-full" onclick={dismiss}>{m.update_app_later()}</button>
 	</div>
 </BottomSheet>

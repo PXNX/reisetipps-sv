@@ -42,18 +42,17 @@
 	}
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -- internal links go through Paraglide's localized hrefs -->
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
-<div class="flex min-h-dvh bg-base-100 text-base-content">
+<div class="bg-base-100 text-base-content flex min-h-dvh">
 	<!-- Desktop rail: everything the floating header holds on phones, anchored left so the
 	     content keeps the full height of the window. -->
 	<aside
-		class="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-3 border-r border-white/8 bg-base-200/40 p-3 lg:flex"
+		class="bg-base-200/40 sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-3 border-r border-white/8 p-3 lg:flex"
 	>
 		<a
 			href={localizeHref(resolve('/'))}
-			class="flex items-center gap-2 rounded-box px-2 py-2 text-lg font-bold tracking-tight"
+			class="rounded-box flex items-center gap-2 px-2 py-2 text-lg font-bold tracking-tight"
 		>
 			<img src={bodenseeLogo} alt="" class="h-9 w-auto" />
 			<span class="min-w-0 truncate">{m.app_name()}</span>
@@ -61,7 +60,11 @@
 
 		<ul class="menu w-full gap-0.5 p-0">
 			<li>
-				<a href={localizeHref(resolve('/'))} class:menu-active={onMap} aria-current={onMap ? 'page' : undefined}>
+				<a
+					href={localizeHref(resolve('/'))}
+					class:menu-active={onMap}
+					aria-current={onMap ? 'page' : undefined}
+				>
 					<Icon name="map" size={19} />
 					{m.nav_map()}
 				</a>
@@ -148,15 +151,15 @@
 		<header
 			class="flex items-center gap-2 px-3 py-2 lg:hidden {onMap
 				? 'pointer-events-none absolute inset-x-0 top-0 z-[900]'
-				: 'sticky top-0 z-[900] border-b border-white/8 bg-base-100/85 backdrop-blur-md'}"
+				: 'bg-base-100/85 sticky top-0 z-[900] border-b border-white/8 backdrop-blur-md'}"
 			style="padding-top: max(0.5rem, env(safe-area-inset-top))"
 		>
 			{#if onMap}
 				<span class="sr-only">{m.app_name()}</span>
 			{:else}
-								<a
+				<a
 					href={localizeHref(resolve('/'))}
-					class="btn -ml-1 h-11 gap-2 btn-ghost px-2.5 text-base-content/85"
+					class="btn btn-ghost text-base-content/85 -ml-1 h-11 gap-2 px-2.5"
 					aria-label={m.nav_map()}
 				>
 					<Icon name="arrow-left" size={18} />
@@ -167,7 +170,7 @@
 			<div class="pointer-events-auto ml-auto flex items-center gap-2">
 				<button
 					type="button"
-					class="btn btn-circle btn-ghost relative border border-white/8 bg-base-100/80 text-secondary"
+					class="btn btn-circle btn-ghost bg-base-100/80 text-secondary relative border border-white/8"
 					onclick={openWishlist}
 					aria-label="{m.nav_wishlist()}{locationMarks.wishlist.size > 0
 						? ` (${locationMarks.wishlist.size})`
@@ -178,7 +181,7 @@
 					{#if locationMarks.wishlist.size > 0}
 						{#key locationMarks.wishlist.size}
 							<span
-								class="wishlist-count absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1 text-xs font-bold text-secondary-content shadow"
+								class="wishlist-count bg-secondary text-secondary-content absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold shadow"
 							>
 								{locationMarks.wishlist.size}
 							</span>
@@ -187,7 +190,7 @@
 				</button>
 				<button
 					type="button"
-					class="btn btn-circle btn-ghost border border-white/8 bg-base-100/80 text-base-content/85 hover:text-base-content"
+					class="btn btn-circle btn-ghost bg-base-100/80 text-base-content/85 hover:text-base-content border border-white/8"
 					onclick={openSettings}
 					aria-label={m.settings_open()}
 					title={m.settings_open()}

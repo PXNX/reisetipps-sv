@@ -143,7 +143,7 @@
 
 	<div
 		bind:this={sheet}
-		class="sheet fixed inset-x-0 bottom-0 z-[1100] mx-auto flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[1.6rem] bg-base-200"
+		class="sheet bg-base-200 fixed inset-x-0 bottom-0 z-[1100] mx-auto flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[1.6rem]"
 		style="transform: translateY({translate}%)"
 		role="dialog"
 		aria-modal="true"
@@ -160,7 +160,7 @@
 					onpointerup={onPointerUp}
 					onpointercancel={onPointerUp}
 				>
-					<div class="h-1.5 w-11 rounded-full bg-base-content/30"></div>
+					<div class="bg-base-content/30 h-1.5 w-11 rounded-full"></div>
 				</div>
 			{/if}
 			<div class="flex min-h-11 items-center gap-3 pt-0.5">
@@ -171,13 +171,13 @@
 						<span class="sr-only">{m.close()}</span>
 					{/if}
 					{#if subtitle}
-						<p class="truncate text-sm text-base-content/65">{subtitle}</p>
+						<p class="text-base-content/65 truncate text-sm">{subtitle}</p>
 					{/if}
 				</div>
 				{#if dismissible}
 					<button
 						type="button"
-						class="btn btn-circle btn-ghost h-11 w-11 min-h-11 -mr-1 text-base-content/80 hover:text-base-content"
+						class="btn btn-circle btn-ghost text-base-content/80 hover:text-base-content -mr-1 h-11 min-h-11 w-11"
 						onclick={onclose}
 						aria-label={m.close()}
 					>

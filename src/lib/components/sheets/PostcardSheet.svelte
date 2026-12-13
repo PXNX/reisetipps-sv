@@ -80,7 +80,7 @@
 
 <BottomSheet {open} {onclose} title={m.postcard_title()}>
 	<div class="space-y-4">
-		<p class="text-sm leading-relaxed text-base-content/70">{m.postcard_hint()}</p>
+		<p class="text-base-content/70 text-sm leading-relaxed">{m.postcard_hint()}</p>
 
 		{#if preview}
 			<img
@@ -101,11 +101,11 @@
 		</label>
 
 		<div class="grid gap-2 sm:grid-cols-2">
-			<button class="btn gap-2 btn-primary" onclick={share} disabled={busy || !preview}>
+			<button class="btn btn-primary gap-2" onclick={share} disabled={busy || !preview}>
 				<Icon name="arrow-right" size={19} />
 				{m.postcard_share()}
 			</button>
-			<button class="btn gap-2 btn-soft" onclick={download} disabled={busy || !preview}>
+			<button class="btn btn-soft gap-2" onclick={download} disabled={busy || !preview}>
 				<Icon name="download" size={19} />
 				{m.postcard_save()}
 			</button>

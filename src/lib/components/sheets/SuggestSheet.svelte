@@ -58,7 +58,7 @@
 
 <BottomSheet {open} {onclose} title={m.suggest_title()}>
 	<div class="space-y-5">
-		<p class="text-sm leading-relaxed text-base-content/70">{m.suggest_hint()}</p>
+		<p class="text-base-content/70 text-sm leading-relaxed">{m.suggest_hint()}</p>
 
 		{#if draft}
 			<div class="space-y-3">
@@ -70,16 +70,16 @@
 						value={draft}></textarea>
 				</label>
 				<div class="grid gap-2 sm:grid-cols-2">
-					<button class="btn gap-2 btn-primary" onclick={share}>
+					<button class="btn btn-primary gap-2" onclick={share}>
 						<Icon name="arrow-right" size={19} />
 						{m.suggest_share()}
 					</button>
-					<button class="btn gap-2 btn-soft" onclick={copy} aria-live="polite">
+					<button class="btn btn-soft gap-2" onclick={copy} aria-live="polite">
 						<Icon name={copied ? 'check' : 'text'} size={19} />
 						{copied ? m.suggest_copied() : m.suggest_copy()}
 					</button>
 				</div>
-				<button class="btn w-full btn-ghost" onclick={reset}>{m.suggest_again()}</button>
+				<button class="btn btn-ghost w-full" onclick={reset}>{m.suggest_again()}</button>
 			</div>
 		{:else}
 			<div class="space-y-4">
@@ -122,7 +122,7 @@
 				</label>
 				<button
 					type="button"
-					class="btn w-full gap-2 btn-primary"
+					class="btn btn-primary w-full gap-2"
 					onclick={prepare}
 					disabled={!fields.place.trim()}
 				>

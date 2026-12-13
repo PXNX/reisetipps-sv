@@ -85,7 +85,7 @@
 {#if tour.count > 0}
 	<button
 		type="button"
-		class="pop-in btn fixed right-3 z-[1000] gap-2 rounded-full pr-4 pl-3 shadow-xl btn-primary"
+		class="pop-in btn btn-primary fixed right-3 z-[1000] gap-2 rounded-full pr-4 pl-3 shadow-xl"
 		style="bottom: calc(5.25rem + env(safe-area-inset-bottom))"
 		onclick={openPlanner}
 		aria-label={`${m.tour_title()} (${tour.count})`}
@@ -93,7 +93,7 @@
 		<Icon name={tour.mode === 'bike' ? 'bike' : 'walk'} size={20} />
 		<span>{m.tour_title()}</span>
 		<span
-			class="grid h-6 min-w-6 place-items-center rounded-full bg-primary-content/15 px-1 text-sm font-bold tabular-nums"
+			class="bg-primary-content/15 grid h-6 min-w-6 place-items-center rounded-full px-1 text-sm font-bold tabular-nums"
 		>
 			{tour.count}
 		</span>
@@ -102,11 +102,11 @@
 
 <BottomSheet {open} onclose={() => shell.close()} title={m.tour_title()}>
 	<div class="space-y-5">
-		<p class="text-sm text-base-content/70">{m.tour_stops_count({ count: tour.count })}</p>
+		<p class="text-base-content/70 text-sm">{m.tour_stops_count({ count: tour.count })}</p>
 
 		<div class="join w-full">
 			<button
-				class="btn join-item h-10 flex-1 btn-sm {tour.mode === 'walk'
+				class="btn join-item btn-sm h-10 flex-1 {tour.mode === 'walk'
 					? 'btn-primary'
 					: 'btn-ghost'}"
 				aria-pressed={tour.mode === 'walk'}
@@ -116,7 +116,7 @@
 				{m.tour_mode_walk()}
 			</button>
 			<button
-				class="btn join-item h-10 flex-1 btn-sm {tour.mode === 'bike'
+				class="btn join-item btn-sm h-10 flex-1 {tour.mode === 'bike'
 					? 'btn-primary'
 					: 'btn-ghost'}"
 				aria-pressed={tour.mode === 'bike'}
@@ -128,7 +128,7 @@
 		</div>
 
 		{#if plan.length === 0}
-			<div class="flex flex-col items-center gap-3 py-8 text-center text-base-content/70">
+			<div class="text-base-content/70 flex flex-col items-center gap-3 py-8 text-center">
 				<Icon name="walk" size={36} />
 				<p>{m.tour_empty()}</p>
 			</div>
@@ -136,16 +136,16 @@
 			<ol class="space-y-2">
 				{#each plan as stop, index (stop.id)}
 					<li
-						class="flex items-center gap-2 rounded-box border border-white/8 bg-base-200/50 px-2 py-2"
+						class="rounded-box bg-base-200/50 flex items-center gap-2 border border-white/8 px-2 py-2"
 					>
 						<span
-							class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary tabular-nums"
+							class="bg-primary/15 text-primary grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold tabular-nums"
 						>
 							{index + 1}
 						</span>
 						<span class="min-w-0 flex-1 truncate font-medium">{localize(stop.name)}</span>
 						<button
-							class="btn btn-circle h-9 min-h-9 w-9 btn-ghost btn-sm disabled:opacity-30"
+							class="btn btn-circle btn-ghost btn-sm h-9 min-h-9 w-9 disabled:opacity-30"
 							onclick={() => tour.move(stop.id, -1)}
 							disabled={index === 0}
 							aria-label={m.tour_move_up()}
@@ -153,7 +153,7 @@
 							<Icon name="chevron-up" size={18} />
 						</button>
 						<button
-							class="btn btn-circle h-9 min-h-9 w-9 btn-ghost btn-sm disabled:opacity-30"
+							class="btn btn-circle btn-ghost btn-sm h-9 min-h-9 w-9 disabled:opacity-30"
 							onclick={() => tour.move(stop.id, 1)}
 							disabled={index === plan.length - 1}
 							aria-label={m.tour_move_down()}
@@ -161,7 +161,7 @@
 							<Icon name="chevron-down" size={18} />
 						</button>
 						<button
-							class="btn btn-circle h-9 min-h-9 w-9 btn-ghost text-base-content/50 btn-sm hover:text-error"
+							class="btn btn-circle btn-ghost text-base-content/50 btn-sm hover:text-error h-9 min-h-9 w-9"
 							onclick={() => tour.remove(stop.id)}
 							aria-label={m.tour_remove()}
 						>
@@ -171,51 +171,49 @@
 				{/each}
 			</ol>
 
-			<!-- eslint-disable svelte/no-navigation-without-resolve -- external Google Maps route -->
 			<a
 				href={routeUrl}
 				target="_blank"
 				rel="noreferrer"
-				class="btn w-full gap-2 btn-lg btn-primary"
+				class="btn btn-lg btn-primary w-full gap-2"
 				onclick={() => trackEvent('tour_route_opened', { stops: tour.count, mode: tour.mode })}
 			>
 				<Icon name="navigation" size={20} />
 				{m.tour_open()}
 			</a>
-			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{#if draft}
-				<div class="space-y-3 rounded-box border border-white/8 bg-base-200/50 p-3.5">
+				<div class="rounded-box bg-base-200/50 space-y-3 border border-white/8 p-3.5">
 					<p class="font-semibold">{m.consult_ready()}</p>
 					<textarea
 						class="textarea min-h-48 w-full resize-y font-mono text-sm"
 						readonly
 						value={draft}></textarea>
 					<div class="grid gap-2 sm:grid-cols-2">
-						<button class="btn gap-2 btn-primary" onclick={sharePlanText}>
+						<button class="btn btn-primary gap-2" onclick={sharePlanText}>
 							<Icon name="arrow-right" size={19} />
 							{m.consult_share()}
 						</button>
-						<button class="btn gap-2 btn-soft" onclick={copyPlan} aria-live="polite">
+						<button class="btn btn-soft gap-2" onclick={copyPlan} aria-live="polite">
 							<Icon name={textCopied ? 'check' : 'text'} size={19} />
 							{textCopied ? m.consult_copied() : m.consult_copy()}
 						</button>
 					</div>
-					<button class="btn w-full btn-ghost" onclick={() => (draft = '')}>
+					<button class="btn btn-ghost w-full" onclick={() => (draft = '')}>
 						{m.consult_again()}
 					</button>
 				</div>
 			{:else}
-				<p class="text-center text-sm text-base-content/60">{m.tour_open_hint()}</p>
-				<button class="btn w-full gap-2 btn-soft" onclick={sharePlan} aria-live="polite">
+				<p class="text-base-content/60 text-center text-sm">{m.tour_open_hint()}</p>
+				<button class="btn btn-soft w-full gap-2" onclick={sharePlan} aria-live="polite">
 					<Icon name={linkCopied ? 'check' : 'arrow-right'} size={19} />
 					{linkCopied ? m.share_copied() : m.share_plan()}
 				</button>
-				<button class="btn w-full gap-2 btn-soft" onclick={preparePlan}>
+				<button class="btn btn-soft w-full gap-2" onclick={preparePlan}>
 					<Icon name="text" size={19} />
 					{m.consult_action()}
 				</button>
-				<p class="text-center text-xs text-base-content/60">{m.consult_hint()}</p>
-				<button class="btn w-full gap-2 btn-ghost" onclick={() => tour.clear()}>
+				<p class="text-base-content/60 text-center text-xs">{m.consult_hint()}</p>
+				<button class="btn btn-ghost w-full gap-2" onclick={() => tour.clear()}>
 					<Icon name="remove" size={18} />
 					{m.tour_clear()}
 				</button>

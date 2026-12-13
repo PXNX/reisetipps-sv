@@ -73,10 +73,10 @@ chore(deps): Bump dependencies and pin TypeScript 6.0.3
 
 ## Formatting and linting
 
-Use `bun fmt` to format and `bun lint` to lint. Both are Bun's built-in tools (configured in
-`bunfig.toml` and `eslint.config.ts`) and the package scripts run them with `--smol` to keep memory
-use low. `bun run lint:strict` runs Prettier + ESLint, including `.svelte` files, when you need the
-stricter pass.
+Use `bun fmt` to format and `bun lint` to lint. Both are Bun's built-in tools, configured in
+`bunfig.toml`, and the package scripts (`bun run fmt`, `bun run fmt:check`, `bun run lint`,
+`bun run lint:fix`) run them with `--smol` to keep memory use low. `bun fmt` formats `.svelte` files
+too; `bun lint` covers JavaScript and TypeScript only. There is no ESLint or Prettier setup anymore.
 
 ## Changelog
 
@@ -110,6 +110,9 @@ Commands (all Bun):
 
 ```sh
 bun run check        # svelte-kit sync + svelte-check
+bun run fmt          # format with Bun's built-in formatter
+bun run fmt:check    # fail if anything is not formatted
+bun run lint         # Bun's built-in linter
 bun run test         # Vitest unit tests
 bun run build        # production build into build/
 bun run i18n:compile # regenerate paraglide after editing messages/*.json

@@ -166,7 +166,7 @@
 			</button>
 
 			<a
-				href={localizeHref(resolve('/datenschutz'))}
+				href={localizeHref(resolve('/privacy'))}
 				class="btn rounded-field btn-ghost h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 			>
 				<span

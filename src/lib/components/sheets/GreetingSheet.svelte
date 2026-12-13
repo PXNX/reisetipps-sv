@@ -45,7 +45,7 @@
 		</button>
 
 		<div class="flex justify-center border-t border-white/8 pt-4">
-			<a href={localizeHref('/datenschutz')} class="link link-primary text-sm">
+			<a href={localizeHref('/privacy')} class="link link-primary text-sm">
 				{m.privacy_link()}
 			</a>
 		</div>

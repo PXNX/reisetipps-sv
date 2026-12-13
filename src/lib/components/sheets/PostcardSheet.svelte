@@ -112,7 +112,7 @@
 
 		<div class="grid gap-2 sm:grid-cols-2">
 			<button class="btn btn-primary gap-2" onclick={share} disabled={busy || !preview}>
-				<Icon name="arrow-right" size={19} />
+				<Icon name="share" size={19} />
 				{m.postcard_share()}
 			</button>
 			<button class="btn btn-soft gap-2" onclick={download} disabled={busy || !preview}>

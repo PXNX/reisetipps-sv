@@ -54,9 +54,9 @@
 	"mark_visited": "Als besucht markieren",
 	"unmark_visited": "Nicht mehr besucht",
 	"visited_badge": "Besucht",
-	"mark_wishlist": "Da will ich hin",
+	"mark_wishlist": "Zur Merkliste",
 	"unmark_wishlist": "Von der Merkliste entfernen",
-	"wishlist_badge": "Will ich hin",
+	"wishlist_badge": "Gemerkt",
 	"image_credit": "Foto",
 	"privacy_link": "Datenschutz",
 	"privacy_title": "Datenschutz",
@@ -98,7 +98,7 @@
 	"tour_open_hint": "Öffnet die Route in Google Maps.",
 	"tour_clear": "Tour leeren",
 	"nav_wishlist": "Merkliste",
-	"wishlist_title": "Da will ich hin",
+	"wishlist_title": "Merkliste",
 	"wishlist_empty": "Noch nichts gemerkt. Tippe auf ★ bei einem Ort und er landet hier.",
 	"wishlist_count_one": "1 Ort",
 	"wishlist_count_other": "{count} Orte",
@@ -238,5 +238,7 @@
 	"calendar_previous_month": "Voriger Monat",
 	"calendar_next_month": "Nächster Monat",
 	"calendar_show_all": "Alle Tage zeigen",
-	"settings_changelog": "Neuigkeiten"
+	"settings_changelog": "Neuigkeiten",
+	"collections_section": "Sammlungen",
+	"filter_show_results": "{count} Orte anzeigen"
 }

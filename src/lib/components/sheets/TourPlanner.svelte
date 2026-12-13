@@ -106,9 +106,7 @@
 
 		<div class="join w-full">
 			<button
-				class="btn join-item btn-sm h-10 flex-1 {tour.mode === 'walk'
-					? 'btn-primary'
-					: 'btn-ghost'}"
+				class="btn join-item h-11 flex-1 {tour.mode === 'walk' ? 'btn-primary' : 'btn-ghost'}"
 				aria-pressed={tour.mode === 'walk'}
 				onclick={() => tour.setMode('walk')}
 			>
@@ -116,9 +114,7 @@
 				{m.tour_mode_walk()}
 			</button>
 			<button
-				class="btn join-item btn-sm h-10 flex-1 {tour.mode === 'bike'
-					? 'btn-primary'
-					: 'btn-ghost'}"
+				class="btn join-item h-11 flex-1 {tour.mode === 'bike' ? 'btn-primary' : 'btn-ghost'}"
 				aria-pressed={tour.mode === 'bike'}
 				onclick={() => tour.setMode('bike')}
 			>
@@ -136,37 +132,41 @@
 			<ol class="space-y-2">
 				{#each plan as stop, index (stop.id)}
 					<li
-						class="rounded-box bg-base-200/50 flex items-center gap-2 border border-white/8 px-2 py-2"
+						class="rounded-box bg-base-200/50 flex flex-wrap items-center gap-2 border border-white/8 px-2 py-2"
 					>
 						<span
 							class="bg-primary/15 text-primary grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold tabular-nums"
 						>
 							{index + 1}
 						</span>
-						<span class="min-w-0 flex-1 truncate font-medium">{localize(stop.name)}</span>
-						<button
-							class="btn btn-circle btn-ghost btn-sm h-9 min-h-9 w-9 disabled:opacity-30"
-							onclick={() => tour.move(stop.id, -1)}
-							disabled={index === 0}
-							aria-label={m.tour_move_up()}
-						>
-							<Icon name="chevron-up" size={18} />
-						</button>
-						<button
-							class="btn btn-circle btn-ghost btn-sm h-9 min-h-9 w-9 disabled:opacity-30"
-							onclick={() => tour.move(stop.id, 1)}
-							disabled={index === plan.length - 1}
-							aria-label={m.tour_move_down()}
-						>
-							<Icon name="chevron-down" size={18} />
-						</button>
-						<button
-							class="btn btn-circle btn-ghost text-base-content/50 btn-sm hover:text-error h-9 min-h-9 w-9"
-							onclick={() => tour.remove(stop.id)}
-							aria-label={m.tour_remove()}
-						>
-							<Icon name="close" size={18} />
-						</button>
+						<span class="min-w-0 flex-1 shrink basis-28 truncate font-medium">
+							{localize(stop.name)}
+						</span>
+						<div class="ml-auto flex items-center gap-0.5">
+							<button
+								class="btn btn-circle btn-ghost h-11 min-h-11 w-11 disabled:opacity-30"
+								onclick={() => tour.move(stop.id, -1)}
+								disabled={index === 0}
+								aria-label={m.tour_move_up()}
+							>
+								<Icon name="chevron-up" size={18} />
+							</button>
+							<button
+								class="btn btn-circle btn-ghost h-11 min-h-11 w-11 disabled:opacity-30"
+								onclick={() => tour.move(stop.id, 1)}
+								disabled={index === plan.length - 1}
+								aria-label={m.tour_move_down()}
+							>
+								<Icon name="chevron-down" size={18} />
+							</button>
+							<button
+								class="btn btn-circle btn-ghost text-base-content/50 hover:text-error h-11 min-h-11 w-11"
+								onclick={() => tour.remove(stop.id)}
+								aria-label={m.tour_remove()}
+							>
+								<Icon name="close" size={18} />
+							</button>
+						</div>
 					</li>
 				{/each}
 			</ol>
@@ -206,7 +206,7 @@
 				<p class="text-base-content/60 text-center text-sm">{m.tour_open_hint()}</p>
 				<button class="btn btn-soft w-full gap-2" onclick={sharePlan}>
 					<Icon
-						name={linkResult === 'copied' || linkResult === 'shared' ? 'check' : 'arrow-right'}
+						name={linkResult === 'copied' || linkResult === 'shared' ? 'check' : 'share'}
 						size={19}
 					/>
 					<span aria-live="polite">

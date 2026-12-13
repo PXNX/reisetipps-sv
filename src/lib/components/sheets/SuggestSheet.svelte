@@ -71,7 +71,7 @@
 				</label>
 				<div class="grid gap-2 sm:grid-cols-2">
 					<button class="btn btn-primary gap-2" onclick={share}>
-						<Icon name="arrow-right" size={19} />
+						<Icon name="share" size={19} />
 						{m.suggest_share()}
 					</button>
 					<button class="btn btn-soft gap-2" onclick={copy} aria-live="polite">

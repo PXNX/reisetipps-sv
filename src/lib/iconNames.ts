@@ -29,6 +29,7 @@ export const fluentNames: Record<string, string> = {
 	add: 'add-20-regular',
 	remove: 'delete-20-regular',
 	download: 'arrow-download-20-regular',
+	share: 'share-20-regular',
 	refresh: 'arrow-clockwise-20-regular',
 	language: 'local-language-20-regular',
 	text: 'text-paragraph-20-regular',

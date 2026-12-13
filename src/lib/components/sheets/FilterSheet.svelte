@@ -17,10 +17,20 @@
 		locationError: boolean;
 		onuseLocation: () => void;
 		onclearLocation: () => void;
+		/** How many places the current choices leave on the map, shown on the done button. */
+		resultCount: number;
 	}
 
-	let { open, onclose, origin, locating, locationError, onuseLocation, onclearLocation }: Props =
-		$props();
+	let {
+		open,
+		onclose,
+		origin,
+		locating,
+		locationError,
+		onuseLocation,
+		onclearLocation,
+		resultCount
+	}: Props = $props();
 
 	function toggleCategory(category: Category) {
 		filters.toggleCategory(category);
@@ -44,7 +54,7 @@
 		<p class="text-base-content/70 text-sm leading-relaxed">{m.filter_hint()}</p>
 
 		<section>
-			<h3 class="text-base-content/80 mb-2.5 text-sm font-bold tracking-wide uppercase">
+			<h3 class="text-base-content/60 mb-2.5 text-xs font-semibold tracking-wide uppercase">
 				{m.filter_categories_label()}
 			</h3>
 			<div class="grid grid-cols-2 gap-2">
@@ -57,7 +67,9 @@
 						onclick={() => toggleCategory(category)}
 					>
 						<Icon name={categoryIcons[category]} size={19} class="shrink-0" />
-						<span class="min-w-0 flex-1 truncate leading-tight">{categoryLabel(category)}</span>
+						<span class="min-w-0 flex-1 text-left leading-tight whitespace-normal">
+							{categoryLabel(category)}
+						</span>
 						{#if selected}
 							<Icon name="check" size={17} class="pop-in shrink-0" />
 						{/if}
@@ -67,7 +79,7 @@
 		</section>
 
 		<section>
-			<h3 class="text-base-content/80 mb-2.5 text-sm font-bold tracking-wide uppercase">
+			<h3 class="text-base-content/60 mb-2.5 text-xs font-semibold tracking-wide uppercase">
 				{m.filter_duration_label()}
 			</h3>
 			<div class="grid grid-cols-3 gap-2">
@@ -88,7 +100,7 @@
 		</section>
 
 		<section>
-			<h3 class="text-base-content/80 mb-2.5 text-sm font-bold tracking-wide uppercase">
+			<h3 class="text-base-content/60 mb-2.5 text-xs font-semibold tracking-wide uppercase">
 				{m.filter_location_label()}
 			</h3>
 			{#if origin}
@@ -131,7 +143,7 @@
 		<div class="space-y-2 border-t border-white/8 pt-5">
 			<button class="btn btn-lg btn-primary w-full gap-2" onclick={onclose}>
 				<Icon name="check" size={20} />
-				{m.filter_apply()}
+				{resultCount > 0 ? m.filter_show_results({ count: resultCount }) : m.filter_apply()}
 			</button>
 			{#if filters.active || origin}
 				<button class="btn btn-ghost w-full" onclick={clear}>{m.reset_filters()}</button>

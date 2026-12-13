@@ -29,7 +29,7 @@
 	<div class="space-y-4">
 		<p class="text-base-content/70 text-sm leading-relaxed">{m.collections_hint()}</p>
 		<section class="space-y-2">
-			<h3 class="text-primary text-xs font-semibold tracking-wide uppercase">
+			<h3 class="text-base-content/60 text-xs font-semibold tracking-wide uppercase">
 				{m.guides_now()}
 			</h3>
 			{#each guides as guide (guide.id)}
@@ -39,13 +39,15 @@
 					onclick={() => select(guide.id)}
 				>
 					<span
-						class="bg-primary/15 text-primary grid size-11 shrink-0 place-items-center rounded-xl"
+						class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
 					>
 						<Icon name={guide.icon} size={22} />
 					</span>
 					<span class="min-w-0 flex-1">
-						<span class="block truncate font-semibold">{localize(guide.title)}</span>
-						<span class="text-base-content/65 block truncate text-sm">
+						<span class="line-clamp-2 block leading-tight font-semibold">
+							{localize(guide.title)}
+						</span>
+						<span class="text-base-content/65 line-clamp-2 block text-sm leading-snug">
 							{localize(guide.subtitle)}
 						</span>
 					</span>
@@ -55,8 +57,8 @@
 		</section>
 
 		<section class="space-y-2 border-t border-white/8 pt-4">
-			<h3 class="text-base-content/70 text-xs font-semibold tracking-wide uppercase">
-				{m.collections_title()}
+			<h3 class="text-base-content/60 text-xs font-semibold tracking-wide uppercase">
+				{m.collections_section()}
 			</h3>
 			<ul class="space-y-2">
 				{#each collections as collection, index (collection.id)}
@@ -68,13 +70,15 @@
 							onclick={() => select(collection.id)}
 						>
 							<span
-								class="bg-primary/15 text-primary grid size-11 shrink-0 place-items-center rounded-xl"
+								class="bg-primary/15 text-primary grid size-10 shrink-0 place-items-center rounded-xl"
 							>
 								<Icon name={collection.icon} size={22} />
 							</span>
 							<span class="min-w-0 flex-1">
-								<span class="block truncate font-semibold">{localize(collection.title)}</span>
-								<span class="text-base-content/65 block truncate text-sm">
+								<span class="line-clamp-2 block leading-tight font-semibold">
+									{localize(collection.title)}
+								</span>
+								<span class="text-base-content/65 line-clamp-2 block text-sm leading-snug">
 									{localize(collection.subtitle)} · {collection.placeIds.length}
 								</span>
 							</span>

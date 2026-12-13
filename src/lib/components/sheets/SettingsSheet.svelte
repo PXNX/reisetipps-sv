@@ -94,7 +94,7 @@
 					<a
 						href={localizeHref(page.url.pathname, { locale })}
 						data-sveltekit-reload
-						class="btn join-item btn-sm h-10 flex-1 {currentLocale() === locale
+						class="btn join-item h-11 flex-1 {currentLocale() === locale
 							? 'btn-primary'
 							: 'btn-ghost'}"
 						aria-current={currentLocale() === locale ? 'true' : undefined}
@@ -126,7 +126,7 @@
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="block font-semibold">{m.passport_title()}</span>
-					<span class="text-base-content/60 block truncate text-sm">
+					<span class="text-base-content/60 line-clamp-2 block text-sm leading-snug">
 						{m.passport_progress({ count: locationMarks.visited.size, total: locations.length })}
 					</span>
 				</span>
@@ -176,7 +176,9 @@
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="block font-semibold">{m.privacy_link()}</span>
-					<span class="text-base-content/60 block truncate text-sm">{m.settings_about()}</span>
+					<span class="text-base-content/60 line-clamp-2 block text-sm leading-snug">
+						{m.settings_about()}
+					</span>
 				</span>
 				<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 			</a>
@@ -192,7 +194,9 @@
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="block font-semibold">{m.settings_changelog()}</span>
-					<span class="text-base-content/60 block truncate text-sm">{m.changelog_intro()}</span>
+					<span class="text-base-content/60 line-clamp-2 block text-sm leading-snug">
+						{m.changelog_intro()}
+					</span>
 				</span>
 				<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 			</a>
@@ -200,7 +204,7 @@
 
 		<!-- Credits for the map tiles and artwork live here, so the map itself stays uncluttered. -->
 		<section class="text-base-content/60 space-y-2 text-sm">
-			<h3 class="text-base-content/70 text-xs font-semibold tracking-wide uppercase">
+			<h3 class="text-base-content/60 text-xs font-semibold tracking-wide uppercase">
 				{m.settings_credits()}
 			</h3>
 			<p>{m.settings_credits_map()}: {mapCredits.join(', ')}</p>

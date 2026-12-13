@@ -448,7 +448,7 @@
 			{#if voiceSupported}
 				<button
 					type="button"
-					class="btn btn-circle btn-ghost btn-sm h-9 min-h-9 w-9 {listening
+					class="btn btn-circle btn-ghost h-10 min-h-10 w-10 {listening
 						? 'mic-pulse text-primary'
 						: 'text-base-content/60'}"
 					onclick={toggleVoice}
@@ -462,7 +462,7 @@
 			{#if query}
 				<button
 					type="button"
-					class="btn btn-circle btn-ghost btn-sm h-9 min-h-9 w-9"
+					class="btn btn-circle btn-ghost h-10 min-h-10 w-10"
 					onclick={() => (query = '')}
 					aria-label={m.map_clear_search()}
 					title={m.map_clear_search()}
@@ -521,7 +521,9 @@
 										decoding="async"
 									/>
 									<span class="min-w-0 flex-1">
-										<span class="block truncate font-semibold">{localize(location.name)}</span>
+										<span class="line-clamp-2 block leading-tight font-semibold">
+											{localize(location.name)}
+										</span>
 										<span class="text-base-content/65 block truncate text-sm">
 											{location.nearestStation} · {categoryLabel(
 												location.categories[0] ?? 'nature'
@@ -615,11 +617,12 @@
 			class="dropdown dropdown-end absolute top-[calc(max(0.5rem,env(safe-area-inset-top))+3.25rem)] right-3 z-[1000] lg:hidden"
 		>
 			<summary
-				class="btn btn-circle btn-ghost bg-base-100/90 text-base-content/85 border border-white/8 shadow-xl"
+				class="btn bg-base-100/90 text-base-content/85 h-11 gap-1 rounded-full border border-white/8 px-2.5 text-xs shadow-xl"
 				aria-label="{m.map_layers()}: {currentLayer.label()}"
 				title={m.map_layers()}
 			>
-				<Icon name={currentLayer.icon} size={21} />
+				<Icon name={currentLayer.icon} size={16} />
+				{currentLayer.label()}
 			</summary>
 			<div
 				class="dropdown-content bg-base-100/90 mt-2 flex origin-top-right flex-col gap-0.5 rounded-2xl border border-white/10 p-1.5 shadow-xl"
@@ -730,11 +733,11 @@
 				title={m.map_view_list()}
 			>
 				<Icon name="list" size={20} />
-				<span class="hidden sm:inline">{m.map_view_list()}</span>
+				<span class="hidden min-[400px]:inline">{m.map_view_list()}</span>
 			</button>
 			<button
 				type="button"
-				class="btn btn-primary min-w-0 flex-1 gap-2 border-0"
+				class="btn btn-primary min-w-0 flex-1 gap-1.5 border-0 px-3"
 				style="height: 3.25rem"
 				onclick={recommendNearby}
 				disabled={locating}
@@ -742,7 +745,7 @@
 				{#if locating}
 					<span class="loading loading-sm loading-spinner"></span>
 				{:else}
-					<Icon name="location-filled" size={20} />
+					<Icon name="location-filled" size={18} />
 				{/if}
 				<span class="truncate">{locating ? m.locating() : m.nearby_short()}</span>
 			</button>
@@ -757,7 +760,7 @@
 				title={m.filter_title()}
 			>
 				<Icon name="filter" size={20} />
-				<span class="hidden sm:inline">{m.filter_title()}</span>
+				<span class="hidden min-[400px]:inline">{m.filter_title()}</span>
 				{#if activeFilterCount > 0}
 					<span
 						class="bg-secondary text-secondary-content absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold shadow"
@@ -786,6 +789,7 @@
 	{locationError}
 	onuseLocation={useMyLocation}
 	onclearLocation={clearLocation}
+	resultCount={shownLocations.length}
 />
 
 <BottomSheet open={listOpen} onclose={() => (listOpen = false)} title={m.map_title()}>
@@ -795,13 +799,14 @@
 			<div class="ml-auto flex items-center gap-2">
 				<button
 					type="button"
-					class="btn btn-sm gap-2 {shareResult === 'copied' || shareResult === 'shared'
+					class="btn btn-sm h-10 min-h-10 gap-2 {shareResult === 'copied' ||
+					shareResult === 'shared'
 						? 'btn-soft'
 						: 'btn-ghost'}"
 					onclick={shareView}
 				>
 					<Icon
-						name={shareResult === 'copied' || shareResult === 'shared' ? 'check' : 'arrow-right'}
+						name={shareResult === 'copied' || shareResult === 'shared' ? 'check' : 'share'}
 						size={18}
 					/>
 					<span aria-live="polite">
@@ -816,7 +821,7 @@
 				</button>
 				<button
 					type="button"
-					class="btn btn-sm gap-2 {hideVisited ? 'btn-soft' : 'btn-ghost'}"
+					class="btn btn-sm h-10 min-h-10 gap-2 {hideVisited ? 'btn-soft' : 'btn-ghost'}"
 					aria-pressed={hideVisited}
 					onclick={toggleHideVisited}
 				>
@@ -860,7 +865,9 @@
 							/>
 							<span class="min-w-0 flex-1">
 								<span class="flex items-center gap-1.5">
-									<span class="truncate font-semibold">{localize(location.name)}</span>
+									<span class="line-clamp-2 leading-tight font-semibold">
+										{localize(location.name)}
+									</span>
 									{#if wishlisted}<Icon
 											name="star-filled"
 											class="text-secondary shrink-0"

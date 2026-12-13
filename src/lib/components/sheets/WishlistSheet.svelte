@@ -65,12 +65,12 @@
 			<ul class="space-y-2">
 				{#each entries as location, index (location.id)}
 					<li
-						class="wishlist-row flex items-center gap-1 rounded-xl border border-white/8 bg-white/4 py-2 pr-1.5 pl-2"
+						class="wishlist-row flex flex-wrap items-center gap-1 rounded-xl border border-white/8 bg-white/4 py-2 pr-1.5 pl-2"
 						style="animation-delay: {Math.min(index, 8) * 45}ms"
 					>
 						<button
 							type="button"
-							class="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-0.5 text-left"
+							class="flex min-w-0 flex-1 shrink basis-40 items-center gap-3 rounded-lg py-0.5 text-left"
 							onclick={() => showOnMap(location)}
 						>
 							<img
@@ -81,34 +81,37 @@
 								decoding="async"
 							/>
 							<span class="min-w-0 flex-1">
-								<span class="block truncate font-semibold">{localize(location.name)}</span>
+								<span class="line-clamp-2 leading-tight font-semibold"
+									>{localize(location.name)}</span
+								>
 								<span class="text-base-content/60 block truncate text-sm">
 									{location.nearestStation}
 								</span>
 							</span>
-							<Icon name="chevron-right" class="text-base-content/35 shrink-0" />
 						</button>
-						<a
-							href={directionsUrl(location)}
-							target="_blank"
-							rel="noreferrer"
-							class="btn btn-circle bg-primary/15 btn-ghost text-primary btn-sm h-10 min-h-10 w-10 shrink-0"
-							aria-label={m.bring_me_there()}
-							title={m.bring_me_there()}
-							onclick={() =>
-								trackEvent('place_link_opened', { kind: 'directions', place: location.id })}
-						>
-							<Icon name="navigation" size={18} />
-						</a>
-						<button
-							type="button"
-							class="btn btn-circle btn-ghost text-base-content/50 btn-sm hover:text-error h-10 min-h-10 w-10 shrink-0 hover:bg-white/8"
-							aria-label={m.wishlist_remove()}
-							title={m.wishlist_remove()}
-							onclick={() => remove(location)}
-						>
-							<Icon name="close" size={18} />
-						</button>
+						<div class="ml-auto flex items-center gap-0.5">
+							<a
+								href={directionsUrl(location)}
+								target="_blank"
+								rel="noreferrer"
+								class="btn btn-circle bg-primary/15 btn-ghost text-primary h-11 min-h-11 w-11 shrink-0"
+								aria-label={m.bring_me_there()}
+								title={m.bring_me_there()}
+								onclick={() =>
+									trackEvent('place_link_opened', { kind: 'directions', place: location.id })}
+							>
+								<Icon name="navigation" size={18} />
+							</a>
+							<button
+								type="button"
+								class="btn btn-circle btn-ghost text-base-content/50 hover:text-error h-11 min-h-11 w-11 shrink-0 hover:bg-white/8"
+								aria-label={m.wishlist_remove()}
+								title={m.wishlist_remove()}
+								onclick={() => remove(location)}
+							>
+								<Icon name="close" size={18} />
+							</button>
+						</div>
 					</li>
 				{/each}
 			</ul>

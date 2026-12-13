@@ -157,6 +157,13 @@
 		border: 0;
 	}
 
+	/* The visible pin is 30 px wide; this invisible ring makes it finger-sized. */
+	:global(.map-pin::before) {
+		content: '';
+		position: absolute;
+		inset: -6px;
+	}
+
 	:global(.map-pin > div) {
 		position: relative;
 		display: flex;

@@ -9,6 +9,10 @@ export default defineConfig({
 		tailwindcss(),
 		withPwa(
 			{
+				// Every page is static HTML. The explicit English entries are needed because the
+				// prerenderer only finds pages by following links, and the language switch lives
+				// in a lazily loaded sheet - without them /en would 404 in production.
+				prerender: { entries: ['*', '/en', '/en/changelog', '/en/datenschutz'] },
 				// Absolute URLs: the service worker then registers at /sw.js with scope / from every
 				// page, instead of a path relative to the current URL.
 				paths: { relative: false },
@@ -45,7 +49,9 @@ export default defineConfig({
 					]
 				},
 				generateSW: {
-					globPatterns: ['**/*.{js,css,svg,png,webp,woff2}'],
+					globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
+					// The prerendered pages are precached too, so an installed app opens instantly and
+					// still opens offline; each clean URL (/en, /changelog) matches its page exactly.
 					// Thumbnails are tiny and precached for offline lists; the larger photos are cached
 					// once a place has been opened instead of all being downloaded on install.
 					globIgnores: [

@@ -101,6 +101,10 @@ export const changelog: ChangelogEntry[] = [
 			text(
 				'Die Datenschutz-Seite liegt jetzt unter /privacy - die Adresse ist englisch wie der Rest der App.',
 				'The privacy page now lives at /privacy - the URL is English like the rest of the app.'
+			),
+			text(
+				'Jeder Ort hat jetzt ein Bild: das eigene Foto, wo es eines gibt, sonst ein Blick auf die Stadt oder Landschaft drumherum. Die Bildnachweise stehen in der großen Ansicht.',
+				'Every place now has an image: its own photo where one exists, otherwise a view of the town or landscape around it. The photo credits are shown in the full view.'
 			)
 		]
 	},

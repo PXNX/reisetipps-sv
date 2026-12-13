@@ -415,6 +415,15 @@
 				{layer}
 				oncenterchange={(center) => (mapCenter = center)}
 			/>
+		{:catch}
+			<!-- A failed chunk fetch must not leave the spinner up forever. -->
+			<div class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
+				<Icon name="info" class="text-primary" size={28} />
+				<p class="text-base-content/75 max-w-sm text-sm leading-relaxed">{m.map_load_failed()}</p>
+				<button type="button" class="btn btn-primary btn-sm" onclick={() => location.reload()}>
+					{m.map_load_retry()}
+				</button>
+			</div>
 		{/await}
 	</div>
 

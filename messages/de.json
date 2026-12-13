@@ -42,6 +42,8 @@
 	"close": "Schließen",
 	"map_title": "Alle Orte",
 	"map_hint": "Auf einen Punkt tippen für Details.",
+	"map_load_failed": "Die Karte konnte nicht geladen werden. Verbindung prüfen und noch einmal versuchen.",
+	"map_load_retry": "Neu laden",
 	"language_label": "Sprache",
 	"intro_body": "Ich empfehle Leuten im Zug regelmäßig Orte am Bodensee. Diese App macht daraus ein Werkzeug: Interessen wählen, Empfehlung bekommen, weiterfahren.",
 	"back_to_recommendation": "Zurück zur Empfehlung",

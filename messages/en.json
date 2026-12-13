@@ -42,6 +42,8 @@
 	"close": "Close",
 	"map_title": "All locations",
 	"map_hint": "Tap a marker for details.",
+	"map_load_failed": "The map could not be loaded. Check your connection and try again.",
+	"map_load_retry": "Reload",
 	"language_label": "Language",
 	"intro_body": "I keep recommending places around Lake Constance to people I meet on the train. This app turns that into a tool: pick your interests, get a recommendation, get back on the train.",
 	"back_to_recommendation": "Back to recommendation",

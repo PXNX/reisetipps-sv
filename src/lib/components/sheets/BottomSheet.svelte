@@ -135,8 +135,10 @@
 
 	function onKeydown(event: KeyboardEvent) {
 		if (event.key === 'Escape') {
-			// Sheets can stack; only the top one should close, not all of them at once.
-			if (open && dismissible && sheetStack.isTop(token)) onclose();
+			// Sheets can stack; only the top one should close, not all of them at once. An overlay
+			// in front of the sheet (the photo lightbox) owns the keyboard while it is open.
+			const ownsFocus = sheet?.contains(document.activeElement) ?? false;
+			if (open && dismissible && ownsFocus && sheetStack.isTop(token)) onclose();
 			return;
 		}
 		if (event.key !== 'Tab' || !sheet) return;

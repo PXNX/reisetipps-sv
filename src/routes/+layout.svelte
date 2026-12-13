@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { browser } from '$app/env';
+	import { onMount } from 'svelte';
 	import { deLocalizeUrl, localizeHref } from '#lib/paraglide/runtime';
 	import * as m from '#lib/paraglide/messages.js';
 	import './layout.css';
@@ -47,6 +49,19 @@
 	const path = $derived(deLocalizeUrl(page.url).pathname);
 	/** On the map the header floats above the full-screen canvas instead of taking a row. */
 	const onMap = $derived(path === '/');
+
+	// Warm the lazily loaded sheets while the browser is idle. Only on the map page: it
+	// already has the places dataset the sheets need, so the first tap opens instantly
+	// without pulling the dataset into the changelog or privacy pages.
+	onMount(() => {
+		if (!browser || !onMap) return;
+		const idle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 1200));
+		idle(() => {
+			loadWishlist();
+			loadSettings();
+			loadPassport();
+		});
+	});
 
 	function openWishlist() {
 		shell.open('wishlist');

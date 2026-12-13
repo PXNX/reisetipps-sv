@@ -519,6 +519,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'open-air-kino-wasserburg',
+		image: {
+			url: '/images/locations/culture/open-air-kino-wasserburg-1.jpg',
+			alt: {
+				de: 'Seeufer in Wasserburg am Bodensee',
+				en: 'Lakeside in Wasserburg on Lake Constance'
+			},
+			attribution: '© --Böhringer, CC BY-SA 2.5, via Wikimedia Commons'
+		},
 		// nudged ~100 m northwest off the Freibad Aquamarin pin so both markers stay clickable
 		coordinates: [47.5669, 9.64],
 		categories: ['culture'],
@@ -546,6 +554,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'open-air-kino-lindau',
+		image: {
+			url: '/images/locations/culture/open-air-kino-lindau-1.jpg',
+			alt: {
+				de: 'Das Strandbad Eichwald bei Lindau',
+				en: 'The Eichwald lido near Lindau'
+			},
+			attribution: '© Wald-Burger8, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		// nudged ~100 m northwest off the Strandbad Eichwald pin so both markers stay clickable
 		coordinates: [47.5494, 9.7166],
 		categories: ['culture'],
@@ -609,6 +625,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'fesslerhof-eichenberg',
+		image: {
+			url: '/images/locations/butcher/fesslerhof-eichenberg-1.jpg',
+			alt: {
+				de: 'Blick von Eichenberg auf den Bodensee',
+				en: 'View from Eichenberg over Lake Constance'
+			},
+			attribution: '© Lizzy Zazyal, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5447, 9.7968],
 		categories: ['butcher', 'culinary'],
 		duration: ['short'],
@@ -634,6 +658,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'alma-kaeslaedele-hoerbranz',
+		image: {
+			url: '/images/locations/cheese/alma-kaeslaedele-hoerbranz-1.jpg',
+			alt: {
+				de: 'Die Pfarrkirche St. Martin in Hörbranz',
+				en: "St Martin's church in Hörbranz"
+			},
+			attribution: '© böhringer friedrich, CC BY-SA 2.5, via Wikimedia Commons'
+		},
 		coordinates: [47.5442, 9.7495],
 		categories: ['cheese', 'culinary'],
 		duration: ['short'],
@@ -815,6 +847,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'streitelsfingen',
+		image: {
+			url: '/images/locations/viewpoint/streitelsfingen-1.png',
+			alt: {
+				de: 'Der Bahnhof Lindau-Reutin',
+				en: 'Lindau-Reutin station'
+			},
+			attribution: '© MAPissimo, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5667, 9.7185],
 		categories: ['viewpoint'],
 		duration: ['short'],
@@ -835,6 +875,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'weissensberger-halde',
+		image: {
+			url: '/images/locations/viewpoint/weissensberger-halde-1.jpg',
+			alt: {
+				de: 'Kapelle auf der Halde in Weißensberg',
+				en: 'Chapel on the Halde in Weißensberg'
+			},
+			attribution: '© Flodur63, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5775, 9.7262],
 		categories: ['viewpoint'],
 		duration: ['short', 'medium'],
@@ -855,6 +903,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'organic-distillery-friedrichshafen',
+		image: {
+			url: '/images/locations/drinks/organic-distillery-friedrichshafen-1.jpg',
+			alt: {
+				de: 'Alte Mühle in Fischbach bei Friedrichshafen',
+				en: 'Old mill in Fischbach near Friedrichshafen'
+			},
+			attribution: '© ANKAWÜ, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.6768, 9.4202],
 		categories: ['drinks', 'culinary'],
 		duration: ['short'],
@@ -877,6 +933,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'obst-und-beerenhof-pfleghaar',
+		image: {
+			url: '/images/locations/culinary/obst-und-beerenhof-pfleghaar-1.jpg',
+			alt: {
+				de: 'Blick auf Markdorf vom Gehrenberg',
+				en: 'View of Markdorf from the Gehrenberg'
+			},
+			attribution: '© Photo: Andreas Praefcke, CC BY 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.6852, 9.3484],
 		categories: ['culinary'],
 		duration: ['short'],
@@ -967,6 +1031,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'kleines-cafe',
+		image: {
+			url: '/images/locations/sweets/kleines-cafe-1.jpg',
+			alt: {
+				de: 'Die Fischergasse auf der Lindauer Insel',
+				en: 'Fischergasse on Lindau island'
+			},
+			attribution: '© Tilman2007, CC BY-SA 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5463, 9.6883],
 		categories: ['sweets', 'culinary'],
 		duration: ['short'],
@@ -990,6 +1062,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'la-dolce-vita-lochau',
+		image: {
+			url: '/images/locations/sweets/la-dolce-vita-lochau-1.jpg',
+			alt: {
+				de: 'Blick über Lochau am Bodensee',
+				en: 'View over Lochau on Lake Constance'
+			},
+			attribution: '© Asurnipal, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.513, 9.754],
 		categories: ['sweets', 'culinary'],
 		duration: ['short'],
@@ -1016,6 +1096,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'metzgerei-giray',
+		image: {
+			url: '/images/locations/butcher/metzgerei-giray-1.jpg',
+			alt: {
+				de: 'Der Stadtplatz in Lindenberg im Allgäu',
+				en: 'The market square in Lindenberg in the Allgäu'
+			},
+			attribution: '© Vincent Berlin, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.6044, 9.8901],
 		categories: ['butcher', 'culinary'],
 		duration: ['short'],
@@ -1041,6 +1129,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'acapulco-friedrichshafen',
+		image: {
+			url: '/images/locations/culinary/acapulco-friedrichshafen-1.jpg',
+			alt: {
+				de: 'Blick in die Innenstadt von Friedrichshafen',
+				en: "View into Friedrichshafen's town centre"
+			},
+			attribution: '© Dguendel, CC BY 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.6501, 9.4674],
 		categories: ['culinary'],
 		duration: ['short', 'medium'],
@@ -1066,6 +1162,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'cafe-hoepker',
+		image: {
+			url: '/images/locations/sweets/cafe-hoepker-1.jpg',
+			alt: {
+				de: 'Das Bahnhofsgebäude in Fischbach bei Friedrichshafen',
+				en: 'The station building in Fischbach near Friedrichshafen'
+			},
+			attribution: '© ANKAWÜ, CC BY-SA 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.6701, 9.4226],
 		categories: ['sweets', 'culinary'],
 		duration: ['short'],
@@ -1092,6 +1196,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'webers-backstube-friedrichshafen',
+		image: {
+			url: '/images/locations/sweets/webers-backstube-friedrichshafen-1.jpg',
+			alt: {
+				de: 'Der Stadtbahnhof in Friedrichshafen',
+				en: "Friedrichshafen's city station"
+			},
+			attribution: '© K. Jähne, CC BY-SA 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.6527, 9.4728],
 		categories: ['sweets', 'culinary'],
 		duration: ['short'],
@@ -1115,6 +1227,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'backhaus-mahl-ueberlingen',
+		image: {
+			url: '/images/locations/sweets/backhaus-mahl-ueberlingen-1.jpg',
+			alt: {
+				de: 'Die Altstadt von Überlingen',
+				en: "Überlingen's old town"
+			},
+			attribution: '© Roman Eisele, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.7654, 9.1638],
 		categories: ['sweets', 'culinary'],
 		duration: ['short'],
@@ -1136,6 +1256,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'winzerfest-nonnenhorn',
+		image: {
+			url: '/images/locations/drinks/winzerfest-nonnenhorn-1.jpg',
+			alt: {
+				de: 'Apfelbäume und Weinberge in Nonnenhorn',
+				en: 'Apple trees and vineyards in Nonnenhorn'
+			},
+			attribution: '© qwesy qwesy, CC BY 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5746, 9.611],
 		categories: ['drinks', 'culinary'],
 		duration: ['medium'],
@@ -1218,6 +1346,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'landmetzgerei-schaedler-oberlangnau',
+		image: {
+			url: '/images/locations/butcher/landmetzgerei-schaedler-oberlangnau-1.jpg',
+			alt: {
+				de: 'Das Torschloss in Tettnang',
+				en: 'The Torschloss in Tettnang'
+			},
+			attribution: '© Helmlechner, CC0, via Wikimedia Commons'
+		},
 		coordinates: [47.6316, 9.6592],
 		categories: ['butcher', 'culinary'],
 		duration: ['short'],
@@ -1276,6 +1412,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'weingut-kress-ueberlingen',
+		image: {
+			url: '/images/locations/drinks/weingut-kress-ueberlingen-1.jpg',
+			alt: {
+				de: 'Weinberg bei Überlingen-Goldbach',
+				en: 'Vineyard near Überlingen-Goldbach'
+			},
+			attribution: '© Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.7606, 9.1871],
 		categories: ['drinks', 'culinary'],
 		duration: ['short'],
@@ -1335,6 +1479,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'schoggiparadies-riehen',
+		image: {
+			url: '/images/locations/sweets/schoggiparadies-riehen-1.jpg',
+			alt: {
+				de: 'Die Dorfkirche St. Martin in Riehen',
+				en: "St Martin's village church in Riehen"
+			},
+			attribution: '© MayaSchmieder, CC BY-SA 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.58381, 7.648673],
 		categories: ['sweets', 'culinary'],
 		duration: ['short'],
@@ -1397,6 +1549,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'gruener-baum-moos',
+		image: {
+			url: '/images/locations/culinary/gruener-baum-moos-1.jpg',
+			alt: {
+				de: 'Blick über die Halbinsel Höri',
+				en: 'View over the Höri peninsula'
+			},
+			attribution: '© Flodur63, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.7261, 8.934],
 		categories: ['culinary'],
 		duration: ['short', 'medium'],
@@ -1422,6 +1582,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'weingut-teresa-deufel',
+		image: {
+			url: '/images/locations/drinks/weingut-teresa-deufel-1.jpg',
+			alt: {
+				de: 'Weinberg am Bodensee bei Hagnau',
+				en: 'Vineyard on Lake Constance near Hagnau'
+			},
+			attribution: '© Gamgee, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5601, 9.6578],
 		categories: ['drinks', 'culinary'],
 		duration: ['short'],
@@ -1539,6 +1707,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'seehalde-birnau',
+		image: {
+			url: '/images/locations/culinary/seehalde-birnau-1.jpg',
+			alt: {
+				de: 'Die Wallfahrtskirche Birnau am Bodensee',
+				en: 'Birnau pilgrimage church on Lake Constance'
+			},
+			attribution: '© Ursula Jaeger, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.7412, 9.223],
 		categories: ['culinary'],
 		duration: ['short', 'medium'],
@@ -1564,6 +1740,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'waldburger-schinken',
+		image: {
+			url: '/images/locations/butcher/waldburger-schinken-1.jpg',
+			alt: {
+				de: 'Bauernhof im Allgäu',
+				en: 'A farm in the Allgäu'
+			},
+			attribution: '© Killarnee, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.7567, 9.7434],
 		categories: ['butcher', 'culinary'],
 		duration: ['short'],
@@ -1734,6 +1918,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'walderlebnispfad-moeggers',
+		image: {
+			url: '/images/locations/nature/walderlebnispfad-moeggers-1.jpg',
+			alt: {
+				de: 'Blick ins Kirchdorf Möggers',
+				en: 'View into Möggers village'
+			},
+			attribution: '© böhringer friedrich, CC BY-SA 2.5, via Wikimedia Commons'
+		},
 		coordinates: [47.5807, 9.8086],
 		categories: ['nature'],
 		duration: ['short', 'medium'],
@@ -1842,6 +2034,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'pizzeria-lindo-lindau',
+		image: {
+			url: '/images/locations/culinary/pizzeria-lindo-lindau-1.jpg',
+			alt: {
+				de: 'Inselhafen und Altstadt von Lindau',
+				en: "Lindau's island harbour and old town"
+			},
+			attribution: '© Roman Eisele, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5473, 9.6843],
 		categories: ['culinary'],
 		duration: ['short'],
@@ -1863,6 +2063,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'la-gondola-nonnenhorn',
+		image: {
+			url: '/images/locations/culinary/la-gondola-nonnenhorn-1.jpg',
+			alt: {
+				de: 'Straße und Kirche in Nonnenhorn',
+				en: 'Street and church in Nonnenhorn'
+			},
+			attribution: '© Pufacz, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5749, 9.6085],
 		categories: ['culinary'],
 		duration: ['short'],
@@ -2127,6 +2335,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'langenargen',
+		image: {
+			url: '/images/locations/culture/langenargen-1.jpg',
+			alt: {
+				de: 'Langenargen aus der Luft',
+				en: 'Aerial view of Langenargen'
+			},
+			attribution: '© Holger Uwe Schmitt, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5877, 9.5908],
 		categories: ['culture', 'nature'],
 		duration: ['short', 'medium'],
@@ -2148,6 +2364,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'open-air-kino-hagnau',
+		image: {
+			url: '/images/locations/culture/open-air-kino-hagnau-1.jpg',
+			alt: {
+				de: 'Hagnau am Bodensee',
+				en: 'Hagnau on Lake Constance'
+			},
+			attribution: '© Artur Terlecki-Semko…, CC BY-SA 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.6725, 9.3267],
 		categories: ['culture'],
 		duration: ['short'],
@@ -2173,6 +2397,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'kommprobier-langenargen',
+		image: {
+			url: '/images/locations/drinks/kommprobier-langenargen-1.jpg',
+			alt: {
+				de: 'Häuser am Bleichweg in Langenargen',
+				en: 'Houses on Bleichweg in Langenargen'
+			},
+			attribution: '© qwesy qwesy, CC BY 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5943, 9.5491],
 		categories: ['drinks', 'culinary'],
 		duration: ['short', 'medium'],
@@ -2231,6 +2463,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'freibad-aquamarin-wasserburg',
+		image: {
+			url: '/images/locations/nature/freibad-aquamarin-wasserburg-1.jpg',
+			alt: {
+				de: 'Seeufer in Wasserburg am Bodensee',
+				en: 'Lakeside in Wasserburg on Lake Constance'
+			},
+			attribution: '© --Böhringer, CC BY-SA 2.5, via Wikimedia Commons'
+		},
 		coordinates: [47.5662, 9.6409],
 		categories: ['nature'],
 		duration: ['short', 'medium'],
@@ -2347,6 +2587,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'gasthaus-zum-rad-aulendorf',
+		image: {
+			url: '/images/locations/culinary/gasthaus-zum-rad-aulendorf-1.jpg',
+			alt: {
+				de: 'Das Schloss in Aulendorf',
+				en: 'Aulendorf Palace'
+			},
+			attribution: '© Benutzer:Ssch, CC BY-SA 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.9527611, 9.6383489],
 		categories: ['culinary'],
 		duration: ['short', 'medium'],
@@ -2372,6 +2620,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'bisongehege-bodenwald',
+		image: {
+			url: '/images/locations/nature/bisongehege-bodenwald-1.jpg',
+			alt: {
+				de: 'Das Hofgut Bodenwald bei Bodman',
+				en: 'Hofgut Bodenwald near Bodman'
+			},
+			attribution: '© Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons'
+		},
 		coordinates: [47.789, 9.0317],
 		categories: ['nature'],
 		duration: ['short', 'medium'],
@@ -2567,6 +2823,14 @@ export const locations: Location[] = [
 	},
 	{
 		id: 'obsthof-weber',
+		image: {
+			url: '/images/locations/culinary/obsthof-weber-1.jpg',
+			alt: {
+				de: 'Altes Bauernhaus in Metzlers, Weißensberg',
+				en: 'Old farmhouse in Metzlers, Weißensberg'
+			},
+			attribution: '© Flodur63, CC BY-SA 4.0, via Wikimedia Commons'
+		},
 		coordinates: [47.5971, 9.7383],
 		categories: ['culinary'],
 		duration: ['short'],

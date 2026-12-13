@@ -2,6 +2,7 @@
 	import { Spring } from 'svelte/motion';
 	import * as m from '#lib/paraglide/messages.js';
 	import { untrack, type Snippet } from 'svelte';
+	import { sheetStack } from '#lib/sheetStack.svelte';
 	import Icon from '../ui/Icon.svelte';
 
 	interface Props {
@@ -38,6 +39,25 @@
 	let lastDragY = 0;
 	let lastDragT = 0;
 	let titleId = $derived(`sheet-title-${Math.random().toString(36).slice(2, 8)}`);
+
+	/** This sheet's place in the open stack: deeper sheets paint above and own Escape. */
+	const token = Symbol('sheet');
+	let depth = $state(0);
+
+	$effect(() => {
+		if (!rendered) return;
+		// Untracked: the stack mutation must not feed back into this effect as a dependency.
+		untrack(() => (depth = sheetStack.push(token)));
+		return () => sheetStack.remove(token);
+	});
+
+	/** Move focus into the sheet on open and hand it back to the trigger on close. */
+	$effect(() => {
+		if (!rendered) return;
+		const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+		untrack(() => sheet?.focus({ preventScroll: true }));
+		return () => previous?.focus({ preventScroll: true });
+	});
 
 	// Only `open` drives this effect. Reading the spring inside it untracked keeps it from
 	// re-running (and re-targeting the spring) on every animation frame.
@@ -114,7 +134,34 @@
 	}
 
 	function onKeydown(event: KeyboardEvent) {
-		if (open && dismissible && event.key === 'Escape') onclose();
+		if (event.key === 'Escape') {
+			// Sheets can stack; only the top one should close, not all of them at once.
+			if (open && dismissible && sheetStack.isTop(token)) onclose();
+			return;
+		}
+		if (event.key !== 'Tab' || !sheet) return;
+		// Keep Tab inside the sheet: it is declared aria-modal, so the page behind it is not
+		// reachable while it is open.
+		const focusables = [
+			...sheet.querySelectorAll<HTMLElement>(
+				'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+			)
+		].filter((element) => element.getClientRects().length > 0);
+		if (focusables.length === 0) {
+			event.preventDefault();
+			sheet.focus();
+			return;
+		}
+		const first = focusables[0];
+		const last = focusables[focusables.length - 1];
+		const active = document.activeElement;
+		if (event.shiftKey && (active === first || active === sheet)) {
+			event.preventDefault();
+			last.focus();
+		} else if (!event.shiftKey && active === last) {
+			event.preventDefault();
+			first.focus();
+		}
 	}
 
 	const translate = $derived.by(() => Math.max(0, Math.min(1, progress.current)) * 100);
@@ -128,7 +175,7 @@
 		<button
 			type="button"
 			class="fixed inset-0 z-[1050] cursor-default bg-[#04101c]/70"
-			style="opacity: {backdropOpacity}"
+			style="opacity: {backdropOpacity}; z-index: {1050 + depth * 10}"
 			onclick={onclose}
 			aria-label={m.close()}
 			tabindex="-1"
@@ -136,15 +183,16 @@
 	{:else}
 		<div
 			class="fixed inset-0 z-[1050] bg-[#04101c]/70"
-			style="opacity: {backdropOpacity}"
+			style="opacity: {backdropOpacity}; z-index: {1050 + depth * 10}"
 			aria-hidden="true"
 		></div>
 	{/if}
 
 	<div
 		bind:this={sheet}
-		class="sheet bg-base-200 fixed inset-x-0 bottom-0 z-[1100] mx-auto flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[1.6rem]"
-		style="transform: translateY({translate}%)"
+		tabindex="-1"
+		class="sheet bg-base-200 fixed inset-x-0 bottom-0 z-[1100] mx-auto flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[1.6rem] outline-none"
+		style="transform: translateY({translate}%); z-index: {1100 + depth * 10}"
 		role="dialog"
 		aria-modal="true"
 		aria-labelledby={title ? titleId : undefined}

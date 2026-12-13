@@ -91,6 +91,12 @@ input[type='search']::-webkit-search-decoration {
 	-webkit-overflow-scrolling: touch;
 }
 
+/* An open sheet is modal: the page behind it must not scroll away under the reader. */
+html:has([role='dialog']),
+body:has([role='dialog']) {
+	overflow: hidden;
+}
+
 /* Clear, high-contrast keyboard focus for readers who use a keyboard or switch. */
 :where(a, button, input, [tabindex]):focus-visible {
 	outline: 3px solid var(--color-primary);

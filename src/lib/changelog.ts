@@ -19,6 +19,10 @@ export const changelog: ChangelogEntry[] = [
 		title: text('Rundere Bedienung', 'Smoother controls'),
 		changes: [
 			text(
+				'Behoben: Die Karte blieb nach dem Laden hängen und Knöpfe reagierten nicht - ein Fehler in der Statistik-Anbindung hatte die Seite eingefroren.',
+				'Fixed: the map stayed stuck after loading and buttons did not respond - a bug in the analytics binding had frozen the page.'
+			),
+			text(
 				'Alle Symbole sind wieder da: Reisepass, Sammlungen, Zurück, Mikrofon, Nähe, Kartenebenen und die Augen der Merkliste.',
 				'Every icon is back: passport, collections, back, microphone, nearby, map layers and the wishlist eyes.'
 			),

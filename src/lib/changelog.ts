@@ -85,6 +85,18 @@ export const changelog: ChangelogEntry[] = [
 			text(
 				'Escape schließt bei offener Bildansicht nur diese - der Ort bleibt dahinter stehen.',
 				'Escape closes only the photo view when it is open - the place stays behind it.'
+			),
+			text(
+				'Auch die englischen Seiten sind jetzt echte statische Seiten: /en und seine Unterseiten liefern kein 404 mehr und öffnen sofort.',
+				'The English pages are now real static pages too: /en and its subpages no longer 404 and open instantly.'
+			),
+			text(
+				'Die installierte App öffnet jetzt auch offline: Seiten und Dateien liegen im Cache und starten ohne Verbindung.',
+				'The installed app now opens offline too: pages and files are cached and start without a connection.'
+			),
+			text(
+				'Merkliste, Einstellungen und Reisepass werden im Hintergrund geladen, während die Karte still ist - der erste Tipp öffnet sofort.',
+				'Wishlist, settings and passport are fetched in the background while the map is idle - the first tap opens immediately.'
 			)
 		]
 	},

@@ -132,8 +132,9 @@ Practical hints:
 When a change needs visual verification, use the in-app preview tools (Code Mode `t3-code-*`
 tools), not Playwright or another browser automation library.
 
-1. Start the dev server in the background: `bun --smol run dev` from the repo root. It prints the
-   local URL (`http://localhost:<port>/`); use that port. A CLI `--port` overrides it.
+1. Reuse a running dev server when there is one; otherwise start it in the background:
+   `bun --smol run dev` from the repo root. This project's dev server runs on
+   `http://localhost:5173/`; a CLI `--port` overrides it.
 2. Open a preview tab: `preview_open({ url: "http://localhost:<port>/", open: true, reuseExistingTab: false })`
    (or `target: { kind: "environment-port", port }`). Keep the returned `tabId`.
 3. After navigation or actions settle, snapshot: `preview_snapshot({ tabId, includeImage: true, save: true })`

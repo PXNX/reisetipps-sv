@@ -14,6 +14,49 @@ const text = (de: string, en: string): LocalizedText => ({ de, en });
 /** Newest first. Add to an existing day instead of creating a second entry for the same date. */
 export const changelog: ChangelogEntry[] = [
 	{
+		date: '2026-12-13',
+		kind: 'fix',
+		title: text('Rundere Bedienung', 'Smoother controls'),
+		changes: [
+			text(
+				'Alle Symbole sind wieder da: Reisepass, Sammlungen, Zurück, Mikrofon, Nähe, Kartenebenen und die Augen der Merkliste.',
+				'Every icon is back: passport, collections, back, microphone, nearby, map layers and the wishlist eyes.'
+			),
+			text(
+				'Eine Postkarte öffnet jetzt über der Ortsansicht statt dahinter.',
+				'A postcard now opens above the place view instead of behind it.'
+			),
+			text(
+				'Escape schließt nur das oberste Blatt, und die Tastatur landet direkt im geöffneten Blatt.',
+				'Escape closes only the topmost sheet, and the keyboard lands directly in the opened sheet.'
+			),
+			text(
+				'Ein Merklisten-Eintrag öffnet den Ort auch dann, wenn die Karte schon sichtbar ist.',
+				'A wishlist entry opens the place even when the map is already visible.'
+			),
+			text(
+				'Die Rückmeldung nach dem Teilen stimmt: kopiert, geteilt oder fehlgeschlagen.',
+				'The feedback after sharing is right: copied, shared or failed.'
+			),
+			text(
+				'Die Kartenquellen stehen wieder klein auf der Karte selbst.',
+				'The map sources are named on the map itself again, small but visible.'
+			),
+			text(
+				'Der Sprachwechsel lädt die Seite neu, damit sofort alles in der neuen Sprache steht.',
+				'Switching the language reloads the page, so everything is in the new language right away.'
+			),
+			text(
+				'Die Bildergalerie zeigt 1600-Pixel-Vorschaubilder statt der schweren Originale - rund ein Zehntel der Daten.',
+				'The photo gallery shows 1600 px previews instead of the heavy originals - about a tenth of the data.'
+			),
+			text(
+				'Nebenseiten laden schneller: die Blätter für Merkliste, Einstellungen und Reisepass kommen erst beim Öffnen dazu.',
+				'Secondary pages load faster: the wishlist, settings and passport sheets are only fetched when opened.'
+			)
+		]
+	},
+	{
 		date: '2026-12-12',
 		kind: 'feature',
 		title: text('Mehr Platz am Schreibtisch', 'More room at the desk'),

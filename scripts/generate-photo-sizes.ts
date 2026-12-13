@@ -3,15 +3,15 @@
  * - static/images/thumbs/…webp  (144 px square, for list rows and search results)
  * - static/images/medium/…webp  (900 px wide, for the photo at the top of a place)
  * The originals stay for the full-screen gallery. Run after adding photos:
- *   bun scripts/generate-photo-sizes.mjs
+ *   bun scripts/generate-photo-sizes.ts
  */
-import sharp from 'sharp';
+import sharp, { type Sharp } from 'sharp';
 import { mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 
 const source = 'static/images/locations';
 
-function* walk(dir) {
+function* walk(dir: string): Generator<string> {
 	for (const name of readdirSync(dir)) {
 		const path = join(dir, name);
 		if (statSync(path).isDirectory()) yield* walk(path);
@@ -19,7 +19,13 @@ function* walk(dir) {
 	}
 }
 
-const sizes = [
+interface TargetSize {
+	dir: string;
+	apply: (image: Sharp) => Sharp;
+	quality: number;
+}
+
+const sizes: TargetSize[] = [
 	{
 		dir: 'static/images/thumbs',
 		apply: (img) => img.resize(144, 144, { fit: 'cover' }),

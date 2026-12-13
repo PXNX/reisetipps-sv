@@ -74,7 +74,7 @@ chore(deps): Bump dependencies and pin TypeScript 6.0.3
 ## Formatting and linting
 
 Use `bun fmt` to format and `bun lint` to lint. Both are Bun's built-in tools (configured in
-`bunfig.toml` and `eslint.config.js`) and the package scripts run them with `--smol` to keep memory
+`bunfig.toml` and `eslint.config.ts`) and the package scripts run them with `--smol` to keep memory
 use low. `bun run lint:strict` runs Prettier + ESLint, including `.svelte` files, when you need the
 stricter pass.
 

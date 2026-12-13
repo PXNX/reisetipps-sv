@@ -3,7 +3,7 @@ import { placeholderImage } from './placeholderImage';
 
 const ORIGINALS = '/images/locations/';
 
-/** Smaller copy of a bundled photo (see scripts/generate-photo-sizes.mjs); other URLs pass through. */
+/** Smaller copy of a bundled photo (see scripts/generate-photo-sizes.ts); other URLs pass through. */
 function resized(url: string, size: 'thumbs' | 'medium'): string {
 	if (!url.startsWith(ORIGINALS)) return url;
 	return `/images/${size}/${url.slice(ORIGINALS.length).replace(/\.[^./]+$/, '.webp')}`;

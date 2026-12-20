@@ -1,6 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"app_name": "Bodensee Guide",
+	"skip_to_content": "Zum Inhalt springen",
 	"greeting_heading": "Servus!",
 	"greeting_body": "Ich reise ziemlich viel mit der Bahn und unterhalte mich dort gerne mit Leuten. Oft kommen wir dann darauf zu sprechen, was man in meiner Heimat so unternehmen kann — deshalb habe ich hier mal übersichtlich ein paar meiner Lieblingsorte gesammelt.\n\nSchönen Urlaub!",
 	"greeting_close": "Los geht's",

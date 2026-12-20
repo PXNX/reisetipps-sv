@@ -82,6 +82,13 @@
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
 <div class="bg-base-100 text-base-content flex min-h-dvh">
+	<!-- First stop for keyboard and switch readers: straight past the rail into the page. -->
+	<a
+		href="#main-content"
+		class="focus:bg-primary focus:text-primary-content sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[2000] focus:rounded-lg focus:px-4 focus:py-2 focus:font-semibold"
+	>
+		{m.skip_to_content()}
+	</a>
 	<!-- Desktop rail: everything the floating header holds on phones, anchored left so the
 	     content keeps the full height of the window. -->
 	<aside
@@ -95,93 +102,95 @@
 			<span class="min-w-0 truncate">{m.app_name()}</span>
 		</a>
 
-		<ul class="menu w-full gap-0.5 p-0">
-			<li>
-				<a
-					href={localizeHref(resolve('/'))}
-					class={{ 'menu-active': onMap }}
-					aria-current={onMap ? 'page' : undefined}
-				>
-					<Icon name="map" size={19} />
-					{m.nav_map()}
-				</a>
-			</li>
-			<li>
-				<button type="button" onclick={openWishlist}>
-					<Icon name="star" size={19} />
-					{m.nav_wishlist()}
-					{#if locationMarks.wishlist.size > 0}
-						<span class="badge badge-secondary badge-sm ml-auto">
-							{locationMarks.wishlist.size}
-						</span>
-					{/if}
-				</button>
-			</li>
-			<li>
-				<button type="button" onclick={openTour}>
-					<Icon name={tour.mode === 'bike' ? 'bike' : 'walk'} size={19} />
-					{m.tour_title()}
-					{#if tour.count > 0}
-						<span class="badge badge-primary badge-sm ml-auto">{tour.count}</span>
-					{/if}
-				</button>
-			</li>
-			<li>
-				<button
-					type="button"
-					onclick={() => {
-						shell.open('passport');
-						trackEvent('passport_opened', {});
-					}}
-				>
-					<Icon name="check-circle" size={19} />
-					{m.passport_title()}
-				</button>
-			</li>
-			<li>
-				<button
-					type="button"
-					onclick={() => {
-						shell.open('suggest');
-						trackEvent('suggest_opened', {});
-					}}
-				>
-					<Icon name="bulb" size={19} />
-					{m.suggest_title()}
-				</button>
-			</li>
-			<li>
-				<button type="button" onclick={openSettings}>
-					<Icon name="settings" size={19} />
-					{m.settings_open()}
-				</button>
-			</li>
-		</ul>
-
-		<div class="mt-auto space-y-1 border-t border-white/8 pt-2">
+		<nav class="flex min-h-0 flex-1 flex-col gap-3">
 			<ul class="menu w-full gap-0.5 p-0">
 				<li>
 					<a
-						href={localizeHref(resolve('/changelog'))}
-						class={{ 'menu-active': path === '/changelog' }}
-						aria-current={path === '/changelog' ? 'page' : undefined}
+						href={localizeHref(resolve('/'))}
+						class={{ 'menu-active': onMap }}
+						aria-current={onMap ? 'page' : undefined}
 					>
-						<Icon name="sparkle" size={19} />
-						{m.changelog_open()}
+						<Icon name="map" size={19} />
+						{m.nav_map()}
 					</a>
 				</li>
 				<li>
-					<a
-						href={localizeHref(resolve('/privacy'))}
-						class={{ 'menu-active': path === '/privacy' }}
-						aria-current={path === '/privacy' ? 'page' : undefined}
+					<button type="button" onclick={openWishlist}>
+						<Icon name="star" size={19} />
+						{m.nav_wishlist()}
+						{#if locationMarks.wishlist.size > 0}
+							<span class="badge badge-secondary badge-sm ml-auto">
+								{locationMarks.wishlist.size}
+							</span>
+						{/if}
+					</button>
+				</li>
+				<li>
+					<button type="button" onclick={openTour}>
+						<Icon name={tour.mode === 'bike' ? 'bike' : 'walk'} size={19} />
+						{m.tour_title()}
+						{#if tour.count > 0}
+							<span class="badge badge-primary badge-sm ml-auto">{tour.count}</span>
+						{/if}
+					</button>
+				</li>
+				<li>
+					<button
+						type="button"
+						onclick={() => {
+							shell.open('passport');
+							trackEvent('passport_opened', {});
+						}}
 					>
-						<Icon name="shield" size={19} />
-						{m.privacy_link()}
-					</a>
+						<Icon name="check-circle" size={19} />
+						{m.passport_title()}
+					</button>
+				</li>
+				<li>
+					<button
+						type="button"
+						onclick={() => {
+							shell.open('suggest');
+							trackEvent('suggest_opened', {});
+						}}
+					>
+						<Icon name="bulb" size={19} />
+						{m.suggest_title()}
+					</button>
+				</li>
+				<li>
+					<button type="button" onclick={openSettings}>
+						<Icon name="settings" size={19} />
+						{m.settings_open()}
+					</button>
 				</li>
 			</ul>
-		</div>
+
+			<div class="mt-auto space-y-1 border-t border-white/8 pt-2">
+				<ul class="menu w-full gap-0.5 p-0">
+					<li>
+						<a
+							href={localizeHref(resolve('/changelog'))}
+							class={{ 'menu-active': path === '/changelog' }}
+							aria-current={path === '/changelog' ? 'page' : undefined}
+						>
+							<Icon name="sparkle" size={19} />
+							{m.changelog_open()}
+						</a>
+					</li>
+					<li>
+						<a
+							href={localizeHref(resolve('/privacy'))}
+							class={{ 'menu-active': path === '/privacy' }}
+							aria-current={path === '/privacy' ? 'page' : undefined}
+						>
+							<Icon name="shield" size={19} />
+							{m.privacy_link()}
+						</a>
+					</li>
+				</ul>
+			</div>
+		</nav>
 	</aside>
 
 	<div class="flex min-h-dvh min-w-0 flex-1 flex-col">
@@ -237,7 +246,7 @@
 			</div>
 		</header>
 
-		<main class="min-w-0 flex-1 {onMap ? '' : 'pb-4'}">
+		<main id="main-content" tabindex="-1" class="min-w-0 flex-1 {onMap ? '' : 'pb-4'}">
 			{@render children()}
 		</main>
 	</div>

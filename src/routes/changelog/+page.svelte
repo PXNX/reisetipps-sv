@@ -186,8 +186,7 @@
 									type="button"
 									class="btn btn-sm h-8 gap-1.5 px-2.5 {active
 										? 'btn-primary'
-										: 'btn-ghost bg-base-300/50'}"
-									class:opacity-40={count === 0}
+										: 'btn-ghost bg-base-300/50'} {count === 0 ? 'opacity-40' : ''}"
 									aria-pressed={active}
 									onclick={() => (kind = option.id)}
 								>

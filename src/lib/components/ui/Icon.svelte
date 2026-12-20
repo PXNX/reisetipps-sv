@@ -19,15 +19,12 @@
 
 	/**
 	 * Paint the SVG body after hydration. Rendering it through {@html} would compare the raw
-	 * string against the browser-normalised server markup and warn on every icon; an action sets
-	 * the same trusted, local markup once the DOM is ready instead.
+	 * string against the browser-normalised server markup and warn on every icon; an attachment
+	 * sets the same trusted, local markup once the DOM is ready instead.
 	 */
-	function paint(node: SVGElement, body: string) {
-		node.innerHTML = body;
-		return {
-			update(next: string) {
-				node.innerHTML = next;
-			}
+	function paint(body: string) {
+		return (node: SVGElement) => {
+			node.innerHTML = body;
 		};
 	}
 </script>
@@ -41,6 +38,6 @@
 		class={className}
 		aria-hidden="true"
 		focusable="false"
-		use:paint={icon.body}
+		{@attach paint(icon.body)}
 	></svg>
 {/if}

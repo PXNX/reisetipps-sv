@@ -67,6 +67,13 @@ h1,
 h2,
 h3 {
 	letter-spacing: -0.015em;
+	/* Short headings look best with evenly filled lines. */
+	text-wrap: balance;
+}
+
+/* Long body copy avoids a lonely last word. */
+p {
+	text-wrap: pretty;
 }
 
 :root {

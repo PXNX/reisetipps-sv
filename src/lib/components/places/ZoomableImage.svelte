@@ -103,11 +103,7 @@
 	 */
 	function portal(node: HTMLElement) {
 		document.body.appendChild(node);
-		return {
-			destroy() {
-				node.remove();
-			}
-		};
+		return () => node.remove();
 	}
 
 	// Horizontal swipe between the slides.
@@ -155,7 +151,7 @@
 
 {#if open}
 	<div
-		use:portal
+		{@attach portal}
 		bind:this={dialog}
 		class="fixed inset-0 z-[1300] flex flex-col outline-none"
 		role="dialog"

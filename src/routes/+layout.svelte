@@ -99,7 +99,7 @@
 			<li>
 				<a
 					href={localizeHref(resolve('/'))}
-					class:menu-active={onMap}
+					class={{ 'menu-active': onMap }}
 					aria-current={onMap ? 'page' : undefined}
 				>
 					<Icon name="map" size={19} />
@@ -163,7 +163,7 @@
 				<li>
 					<a
 						href={localizeHref(resolve('/changelog'))}
-						class:menu-active={path === '/changelog'}
+						class={{ 'menu-active': path === '/changelog' }}
 						aria-current={path === '/changelog' ? 'page' : undefined}
 					>
 						<Icon name="sparkle" size={19} />
@@ -173,7 +173,7 @@
 				<li>
 					<a
 						href={localizeHref(resolve('/privacy'))}
-						class:menu-active={path === '/privacy'}
+						class={{ 'menu-active': path === '/privacy' }}
 						aria-current={path === '/privacy' ? 'page' : undefined}
 					>
 						<Icon name="shield" size={19} />

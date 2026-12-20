@@ -92,9 +92,27 @@ input[type='search']::-webkit-search-decoration {
 
 /* ------------------------------------------------------------- scrolling -- */
 
-.scroll-slim {
+/* Scrollbars follow the theme instead of the browser default: thin, with a
+   soft primary thumb and no track. scrollbar-color/-width are the standard
+   properties, so in forced-colors mode the browser takes over with system
+   colors again and nothing becomes unreadable. They inherit, which also
+   styles the textareas and dropdowns that scroll. */
+:root {
+	--scrollbar-thumb: color-mix(in oklab, var(--color-primary) 32%, transparent);
+}
+
+html {
 	scrollbar-width: thin;
-	scrollbar-color: color-mix(in oklab, var(--color-base-content) 28%, transparent) transparent;
+	scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* Width does not inherit, so inner scrollers opt in again. The color does inherit. */
+.scroll-slim,
+textarea {
+	scrollbar-width: thin;
+}
+
+.scroll-slim {
 	-webkit-overflow-scrolling: touch;
 }
 

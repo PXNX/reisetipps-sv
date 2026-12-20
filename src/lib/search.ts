@@ -49,22 +49,38 @@ for (const group of synonymGroups) {
 	for (const term of group) expansionByTerm.set(term, group);
 }
 
-function editDistance(a: string, b: string): number {
-	if (a === b) return 0;
-	if (Math.abs(a.length - b.length) > 2) return 3;
-	let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+/**
+ * Whether `a` and `b` are at most `allowed` edits apart. Only the diagonal band can pay off within
+ * that budget, and a row whose cheapest cell already exceeds it can never recover, so most tokens
+ * are rejected after a couple of cells instead of a full matrix.
+ */
+function withinEditDistance(a: string, b: string, allowed: number): boolean {
+	if (Math.abs(a.length - b.length) > allowed) return false;
+	const none = allowed + 1;
+	let previous = new Array<number>(b.length + 1).fill(none);
+	for (let j = 0; j <= Math.min(b.length, allowed); j++) previous[j] = j;
 	for (let i = 1; i <= a.length; i++) {
-		const current = [i];
-		for (let j = 1; j <= b.length; j++) {
-			current[j] = Math.min(
+		const current = new Array<number>(b.length + 1).fill(none);
+		let rowMin = none;
+		const from = Math.max(1, i - allowed);
+		const to = Math.min(b.length, i + allowed);
+		if (i <= allowed) {
+			current[0] = i;
+			rowMin = i;
+		}
+		for (let j = from; j <= to; j++) {
+			const value = Math.min(
 				current[j - 1] + 1,
 				previous[j] + 1,
 				previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
 			);
+			current[j] = value;
+			if (value < rowMin) rowMin = value;
 		}
+		if (rowMin > allowed) return false;
 		previous = current;
 	}
-	return previous[b.length];
+	return previous[b.length] <= allowed;
 }
 
 /** Short words must match exactly; longer ones may have one or two letters wrong. */
@@ -72,7 +88,7 @@ function closeEnough(a: string, b: string): boolean {
 	if (a === b) return true;
 	if (a.length >= 3 && b.startsWith(a)) return true;
 	const allowed = a.length >= 6 ? 2 : a.length >= 4 ? 1 : 0;
-	return allowed > 0 && editDistance(a, b) <= allowed;
+	return allowed > 0 && withinEditDistance(a, b, allowed);
 }
 
 const haystackCache = new Map<string, string>();
@@ -116,21 +132,39 @@ function expandedTerms(token: string): string[] {
 	return canonical ? (expansionByTerm.get(canonical) ?? [token]) : [token];
 }
 
+type PreparedQuery = { needle: string; parts: string[][] };
+
+/**
+ * Every location in one pass searches the same query, so the normalised needle and its synonym
+ * expansions are prepared once and reused instead of per location.
+ */
+let prepared: PreparedQuery | null = null;
+function prepareQuery(query: string): PreparedQuery {
+	const needle = normalizeText(query);
+	if (prepared?.needle !== needle) {
+		prepared = {
+			needle,
+			parts: needle
+				.split(' ')
+				.filter(Boolean)
+				.map((part) => expandedTerms(part))
+		};
+	}
+	return prepared;
+}
+
 /** True when the query matches the place directly, through a synonym, or with a small typo. */
 export function matchesQuery(location: Location, query: string, locale: Locale): boolean {
-	const needle = normalizeText(query);
+	const { needle, parts } = prepareQuery(query);
 	if (!needle) return true;
 	const haystack = haystackFor(location, locale);
 	if (haystack.includes(needle)) return true;
 
 	const tokens = tokensFor(haystack);
-	return needle
-		.split(' ')
-		.filter(Boolean)
-		.every((part) => {
-			for (const term of expandedTerms(part)) {
-				if (tokens.some((token) => closeEnough(term, token))) return true;
-			}
-			return false;
-		});
+	return parts.every((terms) => {
+		for (const term of terms) {
+			if (tokens.some((token) => closeEnough(term, token))) return true;
+		}
+		return false;
+	});
 }

@@ -43,6 +43,18 @@
 	const currentLayer = $derived(layerOptions.find((option) => option.id === layer)!);
 	let focusId = $state<string | null>(null);
 	let query = $state('');
+	// The field itself stays immediate; filtering, the dropdown and the map trail it a little so a
+	// fast typist doesn't re-run the whole search (and marker diffing) on every character.
+	let appliedQuery = $state('');
+	$effect(() => {
+		const value = query;
+		if (!value) {
+			appliedQuery = value;
+			return;
+		}
+		const timer = setTimeout(() => (appliedQuery = value), 140);
+		return () => clearTimeout(timer);
+	});
 	let hideVisited = $state(false);
 	let origin = $state<[number, number] | null>(null);
 	let mapCenter = $state<[number, number]>([47.66, 9.35]);
@@ -226,7 +238,7 @@
 			if (hideVisited && locationMarks.isVisited(location.id)) return false;
 			if (cats.length > 0 && !location.categories.some((c) => cats.includes(c))) return false;
 			if (dur && !location.duration.includes(dur)) return false;
-			return matchesQuery(location, query, locale);
+			return matchesQuery(location, appliedQuery, locale);
 		});
 		const from = origin;
 		if (!from) return list;
@@ -235,7 +247,15 @@
 		);
 	});
 
-	const searchResults = $derived(query.trim() ? shownLocations.slice(0, 25) : []);
+	const searchResults = $derived(appliedQuery.trim() ? shownLocations.slice(0, 25) : []);
+
+	/**
+	 * Opening state per place, computed once per mount instead of in every list row on every
+	 * update. `locations` never changes, so this runs once; a fresh sheet recomputes it.
+	 */
+	const openStates = $derived(
+		new Map(locations.map((location) => [location.id, openingStatus(location.openingHours)]))
+	);
 
 	/** Small badge on the filter button, so active filters are never a surprise. */
 	const activeFilterCount = $derived(
@@ -284,8 +304,9 @@
 	}
 
 	function onSearchKeydown(event: KeyboardEvent) {
-		if (event.key === 'Enter' && searchResults.length > 0) {
-			onselect(searchResults[0]);
+		if (event.key === 'Enter') {
+			appliedQuery = query;
+			if (searchResults.length > 0) onselect(searchResults[0]);
 		} else if (event.key === 'Escape') {
 			query = '';
 		}
@@ -389,7 +410,16 @@
 	}
 </script>
 
-<svelte:head><title>{m.app_name()}</title></svelte:head>
+<svelte:head>
+	<title>{m.app_name()}</title>
+	<!-- The map's first tiles are the slowest part of the map: open the connection while the
+	     app bundle is still loading. Only the default layer is preconnected; the others are
+	     merely resolved, as they are chosen later and rarely. Kept on this page only so the
+	     changelog and privacy pages never dial a tile server. -->
+	<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin="anonymous" />
+	<link rel="dns-prefetch" href="https://a.tile.opentopomap.org" />
+	<link rel="dns-prefetch" href="https://tileserver.memomaps.de" />
+</svelte:head>
 <svelte:window onpointerdown={onWindowPointerDown} />
 
 <div class="bg-base-200 relative h-dvh w-full overflow-hidden">
@@ -474,7 +504,7 @@
 			</p>
 		{/if}
 
-		{#if query.trim()}
+		{#if appliedQuery.trim()}
 			<div
 				class="bg-base-100/90 pointer-events-auto mt-2 overflow-hidden rounded-[1.15rem] border border-white/10 p-1.5 shadow-xl"
 				role="listbox"
@@ -793,7 +823,7 @@
 				{#each shownLocations as location, index (location.id)}
 					{@const visited = locationMarks.isVisited(location.id)}
 					{@const wishlisted = locationMarks.isWishlisted(location.id)}
-					{@const openState = openingStatus(location.openingHours)}
+					{@const openState = openStates.get(location.id) ?? 'unknown'}
 					<div
 						class="rise-in btn btn-ghost rounded-field h-auto w-full flex-nowrap justify-start gap-3 px-3 py-2.5 text-left font-normal"
 						style="animation-delay: {Math.min(index, 8) * 22}ms"

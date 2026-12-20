@@ -16,7 +16,7 @@ export const changelog: ChangelogEntry[] = [
 	{
 		date: '2026-12-20',
 		kind: 'feature',
-		title: text('Neuigkeiten zum Stöbern', 'News you can browse'),
+		title: text('Neu und aufgeräumt', 'New and tidy'),
 		changes: [
 			text(
 				'Die Neuigkeiten-Seite lässt sich durchsuchen, nach Art filtern und nach Monaten lesen; lange Einträge klappen auf Wunsch ganz auf.',
@@ -25,6 +25,14 @@ export const changelog: ChangelogEntry[] = [
 			text(
 				'Der Kalender springt nur noch zwischen Monaten, in denen es etwas Neues gibt.',
 				'The calendar now only moves between months that have something new.'
+			),
+			text(
+				'Die Einstellungen sind klarer gegliedert – Anzeige, Entdecken und App-Infos –, mit Fortschrittsbalken im Entdecker-Pass und aufklappbaren Quellenangaben.',
+				'Settings are grouped more clearly – appearance, explore and app info – with a progress bar in the explorer passport and collapsible credits.'
+			),
+			text(
+				'Unter Datenschutz steht jetzt, worum es dort geht; „App installieren“ verschwindet, wenn die App schon installiert ist.',
+				'The privacy row now says what it is about, and “Install app” disappears once the app is installed.'
 			)
 		]
 	},

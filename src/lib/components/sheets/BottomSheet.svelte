@@ -56,7 +56,15 @@
 		if (!rendered) return;
 		const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 		untrack(() => sheet?.focus({ preventScroll: true }));
-		return () => previous?.focus({ preventScroll: true });
+		return () => {
+			// One sheet can replace another (Settings → Passport, Settings → Suggest). The new
+			// sheet already owns focus; pulling it back to the old trigger would leave the
+			// keyboard behind the open dialog.
+			const replaced = [...document.querySelectorAll('[role="dialog"]')].some(
+				(dialog) => dialog !== sheet
+			);
+			if (!replaced) previous?.focus({ preventScroll: true });
+		};
 	});
 
 	// Only `open` drives this effect. Reading the spring inside it untracked keeps it from

@@ -3,7 +3,7 @@ import { canvasToBlob, renderPostcard } from '#lib/postcard';
 import { makeLocation, mockCanvas, mockImage } from '#lib/test/mocks';
 
 describe('postcard renderer', () => {
-	it('draws a 1200x675 card with the place title and note', async () => {
+	it('draws a 1080x1350 card with the place title, stamp and note', async () => {
 		const canvasMock = mockCanvas();
 		const imageMock = mockImage(1600, 1200);
 		try {
@@ -20,11 +20,12 @@ describe('postcard renderer', () => {
 
 			const canvas = await renderPostcard(location, 'de', 'Schöne Grüße vom See');
 
-			expect(canvas.width).toBe(1200);
-			expect(canvas.height).toBe(675);
+			expect(canvas.width).toBe(1080);
+			expect(canvas.height).toBe(1350);
 			expect(canvasMock.texts).toContain('Testhafen am See');
 			expect(canvasMock.texts.some((text) => text.includes('Schöne Grüße'))).toBe(true);
 			expect(canvasMock.texts).toContain('Bodensee Guide');
+			expect(canvasMock.texts).toContain('BODENSEE');
 			expect(canvasMock.calls.some((call) => call.method === 'drawImage')).toBe(true);
 		} finally {
 			imageMock.restore();

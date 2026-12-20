@@ -33,6 +33,10 @@ export const changelog: ChangelogEntry[] = [
 			text(
 				'Unter Datenschutz steht jetzt, worum es dort geht; „App installieren“ verschwindet, wenn die App schon installiert ist.',
 				'The privacy row now says what it is about, and “Install app” disappears once the app is installed.'
+			),
+			text(
+				'Postkarten sehen jetzt wie echte Postkarten aus – Foto im Passepartout, Briefmarke mit Stempel und deine Nachricht in Schreibschrift auf Linien – und liegen immer über der Ortsansicht.',
+				'Postcards now look like real ones – the photo in a matte, a stamp with a postmark and your message in a handwritten style on ruled lines – and always open above the place view.'
 			)
 		]
 	},

@@ -42,12 +42,16 @@
 
 	/** This sheet's place in the open stack: deeper sheets paint above and own Escape. */
 	const token = Symbol('sheet');
-	let depth = $state(0);
+	/**
+	 * Derived, not a snapshot: a sheet below may still be animating out, and its slot must
+	 * vanish from the stack without leaving this sheet at a stale, inflated depth.
+	 */
+	const depth = $derived(Math.max(0, sheetStack.ids.indexOf(token)));
 
 	$effect(() => {
 		if (!rendered) return;
 		// Untracked: the stack mutation must not feed back into this effect as a dependency.
-		untrack(() => (depth = sheetStack.push(token)));
+		untrack(() => sheetStack.push(token));
 		return () => sheetStack.remove(token);
 	});
 

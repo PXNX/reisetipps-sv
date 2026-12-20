@@ -447,50 +447,100 @@ export interface MockCanvas {
 	restore: () => void;
 }
 
-/** A minimal 2D context that records calls, plus a canvas whose toBlob yields a PNG Blob. */
+/** A minimal 2D context that records calls, plus canvases whose toBlob yields a PNG Blob. */
 export function mockCanvas(): MockCanvas {
 	const calls: CanvasCall[] = [];
 	const texts: string[] = [];
 	const record = (method: string, args: unknown[]) => calls.push({ method, args });
 
-	const gradient = {
-		addColorStop: (offset: number, color: string) => record('addColorStop', [offset, color])
-	};
-	const context = {
-		fillStyle: '',
-		font: '',
-		textAlign: 'left',
-		measureText: (text: string) => ({ width: text.length * 20 }) as TextMetrics,
-		fillText: (text: string, x: number, y: number) => {
-			texts.push(text);
-			record('fillText', [text, x, y]);
-		},
-		fillRect: (...args: number[]) => record('fillRect', args),
-		drawImage: (...args: unknown[]) => record('drawImage', args),
-		createLinearGradient: (...args: number[]) => {
-			record('createLinearGradient', args);
-			return gradient;
+	function makeContext(): CanvasRenderingContext2D {
+		const gradient = {
+			addColorStop: (offset: number, color: string) => record('addColorStop', [offset, color])
+		};
+		const context = {
+			fillStyle: '',
+			strokeStyle: '',
+			lineWidth: 1,
+			font: '',
+			textAlign: 'left',
+			textBaseline: 'alphabetic',
+			globalAlpha: 1,
+			globalCompositeOperation: 'source-over',
+			measureText: (text: string) => ({ width: text.length * 20 }) as TextMetrics,
+			fillText: (text: string, x: number, y: number) => {
+				texts.push(text);
+				record('fillText', [text, x, y]);
+			},
+			strokeText: (text: string, x: number, y: number) => record('strokeText', [text, x, y]),
+			fillRect: (...args: number[]) => record('fillRect', args),
+			strokeRect: (...args: number[]) => record('strokeRect', args),
+			clearRect: (...args: number[]) => record('clearRect', args),
+			drawImage: (...args: unknown[]) => record('drawImage', args),
+			createLinearGradient: (...args: number[]) => {
+				record('createLinearGradient', args);
+				return gradient;
+			},
+			createRadialGradient: (...args: number[]) => {
+				record('createRadialGradient', args);
+				return gradient;
+			}
+		} as unknown as CanvasRenderingContext2D;
+		for (const method of [
+			'save',
+			'restore',
+			'beginPath',
+			'closePath',
+			'moveTo',
+			'lineTo',
+			'quadraticCurveTo',
+			'bezierCurveTo',
+			'arc',
+			'arcTo',
+			'ellipse',
+			'rect',
+			'fill',
+			'stroke',
+			'clip',
+			'translate',
+			'rotate',
+			'scale',
+			'setTransform',
+			'setLineDash'
+		]) {
+			(context as unknown as Record<string, unknown>)[method] = (...args: unknown[]) =>
+				record(method, args);
 		}
-	} as unknown as CanvasRenderingContext2D;
+		return context;
+	}
 
-	const canvas = {
-		width: 0,
-		height: 0,
-		getContext: (kind: string) => (kind === '2d' ? context : null),
-		toBlob: (callback: BlobCallback, type?: string) => {
-			callback(new Blob(['postcard'], { type: type ?? 'image/png' }));
-		}
-	} as unknown as HTMLCanvasElement;
+	function makeCanvas(): HTMLCanvasElement {
+		const context = makeContext();
+		return {
+			width: 0,
+			height: 0,
+			getContext: (kind: string) => (kind === '2d' ? context : null),
+			toBlob: (callback: BlobCallback, type?: string) => {
+				callback(new Blob(['postcard'], { type: type ?? 'image/png' }));
+			}
+		} as unknown as HTMLCanvasElement;
+	}
 
+	const canvas = makeCanvas();
 	const documentMock = {
 		createElement: (tag: string) => {
-			if (tag === 'canvas') return canvas;
+			if (tag === 'canvas') return makeCanvas();
 			throw new Error(`mockCanvas does not create <${tag}> elements`);
 		}
 	} as unknown as Document;
 
 	const restore = installGlobal('document', documentMock);
-	return { canvas, context, texts, calls, restore };
+	return {
+		canvas,
+		context: canvas.getContext('2d') as CanvasRenderingContext2D,
+		texts,
+		calls,
+		restore
+	};
 }
 
 // ---------------------------------------------------------------------------

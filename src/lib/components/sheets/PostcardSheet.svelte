@@ -93,15 +93,24 @@
 		<p class="text-base-content/70 text-sm leading-relaxed">{m.postcard_hint()}</p>
 
 		{#if preview}
-			<img
-				src={preview}
-				alt={m.postcard_title()}
-				class="w-full rounded-[1.15rem] border border-white/10 shadow-lg"
-			/>
+			<div
+				class="mx-auto w-full max-w-sm rotate-[-1.2deg] transition-transform duration-300 hover:rotate-0"
+			>
+				<img
+					src={preview}
+					alt={m.postcard_title()}
+					class="w-full rounded-md shadow-2xl ring-1 shadow-black/50 ring-white/10"
+				/>
+			</div>
+		{:else}
+			<div class="skeleton mx-auto aspect-[4/5] w-full max-w-sm rounded-md"></div>
 		{/if}
 
 		<label class="block space-y-1.5">
-			<span class="text-sm font-semibold">{m.postcard_note_label()}</span>
+			<span class="flex items-center justify-between gap-2">
+				<span class="text-sm font-semibold">{m.postcard_note_label()}</span>
+				<span class="text-base-content/45 text-xs tabular-nums">{note.length}/90</span>
+			</span>
 			<textarea
 				class="textarea min-h-20 w-full resize-none"
 				rows="2"

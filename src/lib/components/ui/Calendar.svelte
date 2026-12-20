@@ -86,6 +86,23 @@
 		viewMonth = next.getMonth();
 	}
 
+	/** The months that carry a marked day: navigation stops at the ends instead of drifting. */
+	const bounds = $derived.by(() => {
+		const keys = [...marked].sort();
+		if (keys.length === 0) return null;
+		return { first: keys[0].slice(0, 7), last: keys[keys.length - 1].slice(0, 7) };
+	});
+
+	function monthKey(date: Date): string {
+		return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+	}
+
+	function canMove(months: number): boolean {
+		if (!bounds) return true;
+		const key = monthKey(new Date(viewYear, viewMonth + months, 1));
+		return key >= bounds.first && key <= bounds.last;
+	}
+
 	function choose(day: string) {
 		onselect(selected === day ? null : day);
 	}
@@ -98,6 +115,7 @@
 				type="button"
 				class="btn btn-circle btn-sm btn-ghost"
 				onclick={() => move(-1)}
+				disabled={!canMove(-1)}
 				aria-label={m.calendar_previous_month()}
 			>
 				<Icon name="chevron-left" size={18} />
@@ -107,6 +125,7 @@
 				type="button"
 				class="btn btn-circle btn-sm btn-ghost"
 				onclick={() => move(1)}
+				disabled={!canMove(1)}
 				aria-label={m.calendar_next_month()}
 			>
 				<Icon name="chevron-right" size={18} />

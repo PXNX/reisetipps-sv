@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { changelog, entriesOn, entryDates, latestDate } from './changelog';
+import {
+	changelog,
+	countByKind,
+	countChanges,
+	entriesOn,
+	entryDates,
+	groupByMonth,
+	latestDate,
+	searchEntries
+} from './changelog';
 
 describe('changelog', () => {
 	it('is ordered newest first', () => {
@@ -49,5 +58,43 @@ describe('changelog', () => {
 
 	it('exposes the newest day as the latest date', () => {
 		expect(latestDate).toBe(changelog[0].date);
+	});
+
+	it('counts changes across entries', () => {
+		expect(countChanges()).toBe(changelog.reduce((sum, entry) => sum + entry.changes.length, 0));
+		expect(countChanges([])).toBe(0);
+	});
+
+	it('counts entries per kind', () => {
+		const counts = countByKind();
+		const total = counts.feature + counts.fix + counts.polish;
+		expect(total).toBe(changelog.length);
+		for (const entry of changelog) expect(counts[entry.kind]).toBeGreaterThan(0);
+		expect(countByKind([])).toEqual({ feature: 0, fix: 0, polish: 0 });
+	});
+
+	it('groups entries into months without losing any', () => {
+		const months = groupByMonth();
+		expect(months.flatMap((month) => month.entries)).toEqual(changelog);
+		expect(months.map((month) => month.key)).toEqual([
+			...new Set(changelog.map((entry) => entry.date.slice(0, 7)))
+		]);
+		expect(groupByMonth([])).toEqual([]);
+	});
+
+	it('searches titles and changes, ignoring case and accents', () => {
+		const entries = [
+			{
+				date: '2026-01-01',
+				kind: 'feature' as const,
+				title: { de: 'Käse am See', en: 'Cheese by the lake' },
+				changes: [{ de: 'Die Straße ist neu', en: 'The road is new' }]
+			}
+		];
+		expect(searchEntries('kase', entries)).toEqual(entries);
+		expect(searchEntries('CHEESE', entries)).toEqual(entries);
+		expect(searchEntries('strasse', entries)).toEqual(entries);
+		expect(searchEntries('   ', entries)).toEqual(entries);
+		expect(searchEntries('map', entries)).toEqual([]);
 	});
 });

@@ -14,6 +14,21 @@ const text = (de: string, en: string): LocalizedText => ({ de, en });
 /** Newest first. Add to an existing day instead of creating a second entry for the same date. */
 export const changelog: ChangelogEntry[] = [
 	{
+		date: '2026-12-20',
+		kind: 'feature',
+		title: text('Neuigkeiten zum Stöbern', 'News you can browse'),
+		changes: [
+			text(
+				'Die Neuigkeiten-Seite lässt sich durchsuchen, nach Art filtern und nach Monaten lesen; lange Einträge klappen auf Wunsch ganz auf.',
+				'The news page can be searched, filtered by kind and read month by month; long entries expand when you want all of it.'
+			),
+			text(
+				'Der Kalender springt nur noch zwischen Monaten, in denen es etwas Neues gibt.',
+				'The calendar now only moves between months that have something new.'
+			)
+		]
+	},
+	{
 		date: '2026-12-13',
 		kind: 'fix',
 		title: text('Rundere Bedienung', 'Smoother controls'),
@@ -220,4 +235,63 @@ export function entriesOn(
 	entries: ChangelogEntry[] = changelog
 ): ChangelogEntry[] {
 	return day ? entries.filter((entry) => entry.date === day) : entries;
+}
+
+/** Number of individual changes across the entries, for the summary line. */
+export function countChanges(entries: ChangelogEntry[] = changelog): number {
+	return entries.reduce((sum, entry) => sum + entry.changes.length, 0);
+}
+
+/** Entries per kind, for the filter pills. */
+export function countByKind(
+	entries: ChangelogEntry[] = changelog
+): Record<ChangelogEntry['kind'], number> {
+	const counts: Record<ChangelogEntry['kind'], number> = { feature: 0, fix: 0, polish: 0 };
+	for (const entry of entries) counts[entry.kind] += 1;
+	return counts;
+}
+
+/** One month of entries, newest first like the source list. */
+export interface ChangelogMonth {
+	/** ISO year-month, e.g. 2026-12, also usable as an anchor id. */
+	key: string;
+	entries: ChangelogEntry[];
+}
+
+/** Splits the newest-first list into months so the page can print month headings. */
+export function groupByMonth(entries: ChangelogEntry[] = changelog): ChangelogMonth[] {
+	const months: ChangelogMonth[] = [];
+	for (const entry of entries) {
+		const key = entry.date.slice(0, 7);
+		const current = months[months.length - 1];
+		if (current?.key === key) current.entries.push(entry);
+		else months.push({ key, entries: [entry] });
+	}
+	return months;
+}
+
+/** Lowercases and strips accents so "kase" still finds "Käse". */
+function fold(value: string): string {
+	return value
+		.toLowerCase()
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.replace(/ß/g, 'ss');
+}
+
+/**
+ * Entries whose title or changes contain the query, ignoring case and accents. Both
+ * languages are searched: a reader may remember a word from the other one.
+ */
+export function searchEntries(
+	query: string,
+	entries: ChangelogEntry[] = changelog
+): ChangelogEntry[] {
+	const needle = fold(query.trim());
+	if (!needle) return entries;
+	return entries.filter((entry) =>
+		[entry.title, ...entry.changes].some(
+			(text) => fold(text.de).includes(needle) || fold(text.en).includes(needle)
+		)
+	);
 }

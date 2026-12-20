@@ -1,8 +1,8 @@
 <script lang="ts">
 	/**
 	 * The changelog as a readable page rather than a raw commit list: a searchable timeline
-	 * grouped by month, with a calendar to jump to a day and pills to narrow down the kind of
-	 * change. Long entries fold away after a preview so the page stays scannable.
+	 * grouped by month, with day chips and kind pills to narrow it down. Long entries fold
+	 * away after a preview so the page stays scannable.
 	 */
 	import { onMount } from 'svelte';
 	import * as m from '#lib/paraglide/messages.js';
@@ -18,7 +18,6 @@
 		searchEntries,
 		type ChangelogEntry
 	} from '#lib/changelog';
-	import Calendar from '#lib/components/ui/Calendar.svelte';
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
 
@@ -30,7 +29,6 @@
 	let day = $state<string | null>(null);
 	let kind = $state<Kind>(null);
 	let query = $state('');
-	let calendarOpen = $state(false);
 	let expanded = $state(new Set<string>());
 
 	const marked = entryDates();
@@ -65,12 +63,19 @@
 
 	/** One formatter per locale for days and months instead of a fresh Intl object per entry. */
 	const dayFormat = $derived(new Intl.DateTimeFormat(currentLocale(), { dateStyle: 'medium' }));
+	const shortDayFormat = $derived(
+		new Intl.DateTimeFormat(currentLocale(), { day: 'numeric', month: 'short' })
+	);
 	const monthFormat = $derived(
 		new Intl.DateTimeFormat(currentLocale(), { month: 'long', year: 'numeric' })
 	);
 
 	function formatDay(value: string): string {
 		return dayFormat.format(new Date(`${value}T12:00:00`));
+	}
+
+	function formatShortDay(value: string): string {
+		return shortDayFormat.format(new Date(`${value}T12:00:00`));
 	}
 
 	function formatMonth(key: string): string {
@@ -100,11 +105,8 @@
 		query = '';
 	}
 
-	function pickDay(next: string | null) {
-		day = next;
-		// On phones the calendar folds away again once a day is picked; the chip above
-		// the list keeps the choice visible and removable.
-		calendarOpen = false;
+	function pickDay(date: string) {
+		day = day === date ? null : date;
 	}
 
 	// Offscreen entries skip rendering (content-visibility), so the browser's first
@@ -202,25 +204,38 @@
 							{/each}
 						</div>
 					</div>
-				</div>
-			</div>
-
-			<div>
-				<button
-					type="button"
-					class="btn btn-soft btn-sm flex w-full justify-between xl:hidden"
-					aria-expanded={calendarOpen}
-					aria-controls="changelog-calendar"
-					onclick={() => (calendarOpen = !calendarOpen)}
-				>
-					<span class="truncate">{day ? formatDay(day) : m.changelog_jump_to_day()}</span>
-					<Icon name={calendarOpen ? 'chevron-up' : 'chevron-down'} size={16} />
-				</button>
-				<div
-					id="changelog-calendar"
-					class="{calendarOpen ? 'mt-2 block' : 'hidden'} xl:mt-0 xl:block"
-				>
-					<Calendar {marked} selected={day} onselect={pickDay} initial={latestDate} />
+					<div>
+						<p
+							class="text-base-content/55 mb-1.5 text-[0.7rem] font-semibold tracking-wide uppercase"
+						>
+							{m.changelog_day_label()}
+						</p>
+						<div class="flex flex-wrap gap-1.5">
+							<button
+								type="button"
+								class="btn btn-sm h-8 px-2.5 {day === null
+									? 'btn-primary'
+									: 'btn-ghost bg-base-300/50'}"
+								aria-pressed={day === null}
+								onclick={() => (day = null)}
+							>
+								{m.changelog_all_days()}
+							</button>
+							{#each [...marked] as date (date)}
+								<button
+									type="button"
+									class="btn btn-sm h-8 px-2.5 {day === date
+										? 'btn-primary'
+										: 'btn-ghost bg-base-300/50'}"
+									aria-pressed={day === date}
+									title={formatDay(date)}
+									onclick={() => pickDay(date)}
+								>
+									{formatShortDay(date)}
+								</button>
+							{/each}
+						</div>
+					</div>
 				</div>
 			</div>
 		</aside>
@@ -237,7 +252,7 @@
 						type="button"
 						class="btn btn-primary btn-soft btn-xs h-6 gap-1 pr-1"
 						onclick={() => (day = null)}
-						aria-label="{m.calendar_show_all()}: {formatDay(day)}"
+						aria-label="{m.changelog_clear_day()}: {formatDay(day)}"
 					>
 						{formatDay(day)}
 						<Icon name="close" size={11} />

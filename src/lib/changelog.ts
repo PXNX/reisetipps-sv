@@ -23,8 +23,8 @@ export const changelog: ChangelogEntry[] = [
 				'The news page can be searched, filtered by kind and read month by month; long entries expand when you want all of it.'
 			),
 			text(
-				'Der Kalender springt nur noch zwischen Monaten, in denen es etwas Neues gibt.',
-				'The calendar now only moves between months that have something new.'
+				'Die Neuigkeiten filtern jetzt über kompakte Chips nach Tag und Art statt über einen großen Kalender.',
+				'News now filters by day and kind through compact chips instead of a big calendar.'
 			),
 			text(
 				'Die Einstellungen sind klarer gegliedert – Anzeige, Entdecken und App-Infos –, mit Fortschrittsbalken im Entdecker-Pass und aufklappbaren Quellenangaben.',

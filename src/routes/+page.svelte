@@ -3,9 +3,9 @@
 	import { browser } from '$app/env';
 	import * as m from '#lib/paraglide/messages.js';
 	import { locations } from '#lib/data/locations';
-	import { directionsUrl, type Category, type Location } from '#lib/data/types';
+	import { directionsUrl, type Location } from '#lib/data/types';
 	import { categoryLabel } from '#lib/categories';
-	import { categoryIcons, locationIconName } from '#lib/icons';
+	import { locationIconName } from '#lib/icons';
 	import LoadingImage from '#lib/components/ui/LoadingImage.svelte';
 	import { currentLocale, localize } from '#lib/i18n';
 	import { findMatches } from '#lib/recommend';
@@ -34,9 +34,6 @@
 	let layer = $state<MapLayer>('standard');
 	let layersOpen = $state(false);
 	let layerMenu = $state<HTMLElement | null>(null);
-
-	/** The five most common wishes, always one tap away; the sheet holds the rest. */
-	const quickCategories: Category[] = ['nature', 'culture', 'culinary', 'viewpoint', 'cheese'];
 
 	const layerOptions: { id: MapLayer; icon: string; label: () => string }[] = [
 		{ id: 'standard', icon: 'map', label: m.layer_standard },
@@ -268,11 +265,6 @@
 	function toggleHideVisited() {
 		hideVisited = !hideVisited;
 		trackEvent('map_hide_visited', { hidden: hideVisited });
-	}
-
-	function toggleQuickCategory(category: Category) {
-		filters.toggleCategory(category);
-		trackEvent('quick_filter', { category, selected: filters.categories.includes(category) });
 	}
 
 	function setLayer(next: MapLayer) {
@@ -549,124 +541,80 @@
 				</div>
 			</div>
 		{/if}
+	</div>
+
+	<!-- Top-right cluster: the ideas shortcut and the layer switcher. Phones put it on the
+	     second row under the search; wide screens have room for it in the top row. -->
+	<div
+		class="absolute top-[calc(max(0.5rem,env(safe-area-inset-top))+3.25rem)] right-3 z-[1000] flex items-center gap-2 lg:top-[max(0.5rem,env(safe-area-inset-top))] lg:right-4"
+	>
+		<button
+			type="button"
+			class="btn h-11 min-h-11 gap-1 rounded-full border border-white/8 px-3 text-xs shadow-xl {activeCollection
+				? 'btn-primary'
+				: 'bg-base-100/90 text-base-content/85'}"
+			aria-pressed={activeCollection !== null}
+			onclick={() => {
+				collectionOpen = true;
+				trackEvent('collections_sheet_opened', {});
+			}}
+		>
+			<Icon name="sparkle" size={16} />
+			{m.collections_open()}
+		</button>
 
 		{#if !query.trim()}
-			<div
-				class="scroll-slim pointer-events-auto mt-2 flex gap-2 overflow-x-auto pb-1"
-				role="group"
-				aria-label={m.filter_categories_label()}
-			>
-				<button
-					type="button"
-					class="btn btn-sm h-11 shrink-0 gap-1.5 rounded-full px-3.5 text-[0.95rem] {activeCollection
-						? 'btn-primary'
-						: 'btn-soft'}"
-					onclick={() => {
-						collectionOpen = true;
-						trackEvent('collections_sheet_opened', {});
-					}}
+			<details bind:this={layerMenu} bind:open={layersOpen} class="dropdown dropdown-end lg:hidden">
+				<summary
+					class="btn bg-base-100/90 text-base-content/85 h-11 gap-1 rounded-full border border-white/8 px-2.5 text-xs shadow-xl"
+					aria-label="{m.map_layers()}: {currentLayer.label()}"
+					title={m.map_layers()}
 				>
-					<Icon name="sparkle" size={17} />
-					{m.collections_open()}
-				</button>
-				{#each quickCategories as category (category)}
-					{@const selected = filters.categories.includes(category)}
-					<button
-						type="button"
-						class="btn btn-sm h-11 shrink-0 gap-1.5 rounded-full px-3.5 text-[0.95rem] {selected
-							? 'btn-primary'
-							: 'btn-soft'}"
-						aria-pressed={selected}
-						onclick={() => toggleQuickCategory(category)}
-					>
-						<Icon name={categoryIcons[category]} size={17} />
-						{categoryLabel(category)}
-					</button>
-				{/each}
-				{#if filters.active}
-					<button
-						type="button"
-						class="btn btn-sm btn-soft h-11 shrink-0 rounded-full px-3.5 text-[0.95rem]"
-						onclick={() => filters.reset()}
-					>
-						<Icon name="close" size={16} />
-						{m.reset_filters()}
-					</button>
-				{/if}
-				<button
-					type="button"
-					class="btn btn-sm btn-soft h-11 shrink-0 rounded-full px-3.5 text-[0.95rem]"
-					onclick={() => {
-						filterOpen = true;
-						trackEvent('filter_sheet_opened', {});
-					}}
+					<Icon name={currentLayer.icon} size={16} />
+					{currentLayer.label()}
+				</summary>
+				<div
+					class="dropdown-content bg-base-100/90 mt-2 flex origin-top-right flex-col gap-0.5 rounded-2xl border border-white/10 p-1.5 shadow-xl"
+					role="group"
+					aria-label={m.map_layers()}
 				>
-					<Icon name="filter" size={16} />
-					{m.filter_title()}
-				</button>
+					{#each layerOptions as option (option.id)}
+						<button
+							type="button"
+							class="btn btn-sm justify-start rounded-xl {layer === option.id
+								? 'btn-primary'
+								: 'btn-ghost'}"
+							aria-pressed={layer === option.id}
+							onclick={() => setLayer(option.id)}
+						>
+							<Icon name={option.icon} />
+							{option.label()}
+						</button>
+					{/each}
+				</div>
+			</details>
+			<!-- The wrapper carries the breakpoint so the join can keep its own display. -->
+			<div class="hidden lg:block">
+				<div
+					class="join bg-base-100/90 rounded-full border border-white/8 p-1 shadow-xl"
+					role="group"
+					aria-label={m.map_layers()}
+				>
+					{#each layerOptions as option (option.id)}
+						<button
+							type="button"
+							class="btn join-item btn-sm {layer === option.id ? 'btn-primary' : 'btn-ghost'}"
+							aria-pressed={layer === option.id}
+							onclick={() => setLayer(option.id)}
+						>
+							<Icon name={option.icon} />
+							{option.label()}
+						</button>
+					{/each}
+				</div>
 			</div>
 		{/if}
 	</div>
-
-	<!-- Layer switcher. Phones and tablets get one small button with a menu under the top-right
-	     buttons; wide screens have room for the labelled control in the top row. -->
-	{#if !query.trim()}
-		<details
-			bind:this={layerMenu}
-			bind:open={layersOpen}
-			class="dropdown dropdown-end absolute top-[calc(max(0.5rem,env(safe-area-inset-top))+3.25rem)] right-3 z-[1000] lg:hidden"
-		>
-			<summary
-				class="btn bg-base-100/90 text-base-content/85 h-11 gap-1 rounded-full border border-white/8 px-2.5 text-xs shadow-xl"
-				aria-label="{m.map_layers()}: {currentLayer.label()}"
-				title={m.map_layers()}
-			>
-				<Icon name={currentLayer.icon} size={16} />
-				{currentLayer.label()}
-			</summary>
-			<div
-				class="dropdown-content bg-base-100/90 mt-2 flex origin-top-right flex-col gap-0.5 rounded-2xl border border-white/10 p-1.5 shadow-xl"
-				role="group"
-				aria-label={m.map_layers()}
-			>
-				{#each layerOptions as option (option.id)}
-					<button
-						type="button"
-						class="btn btn-sm justify-start rounded-xl {layer === option.id
-							? 'btn-primary'
-							: 'btn-ghost'}"
-						aria-pressed={layer === option.id}
-						onclick={() => setLayer(option.id)}
-					>
-						<Icon name={option.icon} />
-						{option.label()}
-					</button>
-				{/each}
-			</div>
-		</details>
-		<!-- The wrapper carries the breakpoint so the join can keep its own display. -->
-		<div
-			class="absolute top-[max(0.5rem,env(safe-area-inset-top))] right-4 z-[1000] hidden lg:block"
-		>
-			<div
-				class="join bg-base-100/90 rounded-full border border-white/8 p-1 shadow-xl"
-				role="group"
-				aria-label={m.map_layers()}
-			>
-				{#each layerOptions as option (option.id)}
-					<button
-						type="button"
-						class="btn join-item btn-sm {layer === option.id ? 'btn-primary' : 'btn-ghost'}"
-						aria-pressed={layer === option.id}
-						onclick={() => setLayer(option.id)}
-					>
-						<Icon name={option.icon} />
-						{option.label()}
-					</button>
-				{/each}
-			</div>
-		</div>
-	{/if}
 
 	<!-- Floating notices stack in one column so the collection banner, the notice and its
 	     close button never overlap each other. -->
@@ -719,9 +667,11 @@
 		{/if}
 	</div>
 
-	<!-- Thumb bar. The side buttons keep their size; only the recommendation grows. -->
+	<!-- Thumb bar. The side buttons keep their size; only the recommendation grows. It is
+	     fixed to the viewport rather than the map box: on phones the dynamic viewport
+	     height lags behind the browser toolbar, which could leave the bar offscreen. -->
 	<div
-		class="pointer-events-none absolute inset-x-0 bottom-0 z-[1000] px-3"
+		class="pointer-events-none fixed inset-x-0 bottom-0 z-[1000] px-3"
 		style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom))"
 	>
 		<div class="pointer-events-auto mx-auto flex max-w-2xl items-center gap-2">

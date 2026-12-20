@@ -23,8 +23,8 @@ export const changelog: ChangelogEntry[] = [
 				'The news page can be searched, filtered by kind and read month by month; long entries expand when you want all of it.'
 			),
 			text(
-				'Die Neuigkeiten filtern jetzt über kompakte Chips nach Tag und Art statt über einen großen Kalender.',
-				'News now filters by day and kind through compact chips instead of a big calendar.'
+				'Die Neuigkeiten filtern jetzt über kompakte Chips nach Art statt über einen großen Kalender.',
+				'News now filters by kind through compact chips instead of a big calendar.'
 			),
 			text(
 				'Die Einstellungen sind klarer gegliedert – Anzeige, Entdecken und App-Infos –, mit Fortschrittsbalken im Entdecker-Pass und aufklappbaren Quellenangaben.',
@@ -235,19 +235,6 @@ export const changelog: ChangelogEntry[] = [
 ];
 
 export const latestDate = changelog[0]?.date ?? '';
-
-/** Every day that has an entry, for the calendar dots. */
-export function entryDates(entries: ChangelogEntry[] = changelog): Set<string> {
-	return new Set(entries.map((entry) => entry.date));
-}
-
-/** Entries on one ISO day, or all when no day is picked. */
-export function entriesOn(
-	day: string | null,
-	entries: ChangelogEntry[] = changelog
-): ChangelogEntry[] {
-	return day ? entries.filter((entry) => entry.date === day) : entries;
-}
 
 /** Number of individual changes across the entries, for the summary line. */
 export function countChanges(entries: ChangelogEntry[] = changelog): number {

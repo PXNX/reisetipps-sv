@@ -1,8 +1,8 @@
 <script lang="ts">
 	/**
 	 * The changelog as a readable page rather than a raw commit list: a searchable timeline
-	 * grouped by month, with day chips and kind pills to narrow it down. Long entries fold
-	 * away after a preview so the page stays scannable.
+	 * grouped by month, with kind pills to narrow it down. Long entries fold away after a
+	 * preview so the page stays scannable.
 	 */
 	import { onMount } from 'svelte';
 	import * as m from '#lib/paraglide/messages.js';
@@ -11,8 +11,6 @@
 		changelog,
 		countByKind,
 		countChanges,
-		entriesOn,
-		entryDates,
 		groupByMonth,
 		latestDate,
 		searchEntries,
@@ -26,12 +24,10 @@
 	/** Changes shown per entry before the rest folds away behind "show all". */
 	const PREVIEW = 6;
 
-	let day = $state<string | null>(null);
 	let kind = $state<Kind>(null);
 	let query = $state('');
 	let expanded = $state(new Set<string>());
 
-	const marked = entryDates();
 	const totalChanges = countChanges();
 
 	const kinds: { id: Kind; label: () => string }[] = [
@@ -48,34 +44,25 @@
 		polish: { badge: 'badge-secondary', dot: 'bg-secondary', icon: 'sparkle' }
 	};
 
-	/** Only the day narrows the kind counts: the pills show what that day still offers. */
-	const dayEntries = $derived(entriesOn(day));
-	const counts = $derived(countByKind(dayEntries));
+	const counts = $derived(countByKind(changelog));
 	const shown = $derived(
-		searchEntries(query, dayEntries).filter((entry) => !kind || entry.kind === kind)
+		searchEntries(query, changelog).filter((entry) => !kind || entry.kind === kind)
 	);
 	const months = $derived(groupByMonth(shown));
-	const filtered = $derived(day !== null || kind !== null || query.trim() !== '');
+	const filtered = $derived(kind !== null || query.trim() !== '');
 
 	function kindCount(option: Kind): number {
-		return option === null ? dayEntries.length : counts[option];
+		return option === null ? changelog.length : counts[option];
 	}
 
-	/** One formatter per locale for days and months instead of a fresh Intl object per entry. */
+	/** One formatter per locale for the entry dates and month headings. */
 	const dayFormat = $derived(new Intl.DateTimeFormat(currentLocale(), { dateStyle: 'medium' }));
-	const shortDayFormat = $derived(
-		new Intl.DateTimeFormat(currentLocale(), { day: 'numeric', month: 'short' })
-	);
 	const monthFormat = $derived(
 		new Intl.DateTimeFormat(currentLocale(), { month: 'long', year: 'numeric' })
 	);
 
 	function formatDay(value: string): string {
 		return dayFormat.format(new Date(`${value}T12:00:00`));
-	}
-
-	function formatShortDay(value: string): string {
-		return shortDayFormat.format(new Date(`${value}T12:00:00`));
 	}
 
 	function formatMonth(key: string): string {
@@ -100,13 +87,8 @@
 	}
 
 	function resetFilters() {
-		day = null;
 		kind = null;
 		query = '';
-	}
-
-	function pickDay(date: string) {
-		day = day === date ? null : date;
 	}
 
 	// Offscreen entries skip rendering (content-visibility), so the browser's first
@@ -204,38 +186,6 @@
 							{/each}
 						</div>
 					</div>
-					<div>
-						<p
-							class="text-base-content/55 mb-1.5 text-[0.7rem] font-semibold tracking-wide uppercase"
-						>
-							{m.changelog_day_label()}
-						</p>
-						<div class="flex flex-wrap gap-1.5">
-							<button
-								type="button"
-								class="btn btn-sm h-8 px-2.5 {day === null
-									? 'btn-primary'
-									: 'btn-ghost bg-base-300/50'}"
-								aria-pressed={day === null}
-								onclick={() => (day = null)}
-							>
-								{m.changelog_all_days()}
-							</button>
-							{#each [...marked] as date (date)}
-								<button
-									type="button"
-									class="btn btn-sm h-8 px-2.5 {day === date
-										? 'btn-primary'
-										: 'btn-ghost bg-base-300/50'}"
-									aria-pressed={day === date}
-									title={formatDay(date)}
-									onclick={() => pickDay(date)}
-								>
-									{formatShortDay(date)}
-								</button>
-							{/each}
-						</div>
-					</div>
 				</div>
 			</div>
 		</aside>
@@ -247,17 +197,6 @@
 						? m.changelog_results_one()
 						: m.changelog_results_other({ count: shown.length })}
 				</p>
-				{#if day}
-					<button
-						type="button"
-						class="btn btn-primary btn-soft btn-xs h-6 gap-1 pr-1"
-						onclick={() => (day = null)}
-						aria-label="{m.changelog_clear_day()}: {formatDay(day)}"
-					>
-						{formatDay(day)}
-						<Icon name="close" size={11} />
-					</button>
-				{/if}
 				{#if filtered}
 					<button type="button" class="btn btn-ghost btn-xs ml-auto gap-1" onclick={resetFilters}>
 						<Icon name="refresh" size={13} />

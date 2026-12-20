@@ -3,8 +3,6 @@ import {
 	changelog,
 	countByKind,
 	countChanges,
-	entriesOn,
-	entryDates,
 	groupByMonth,
 	latestDate,
 	searchEntries
@@ -40,20 +38,6 @@ describe('changelog', () => {
 				expect(change.en.trim()).not.toBe('');
 			}
 		}
-	});
-
-	it('marks exactly the days that have an entry', () => {
-		const marked = entryDates();
-		expect(marked.size).toBe(changelog.length);
-		for (const entry of changelog) expect(marked.has(entry.date)).toBe(true);
-	});
-
-	it('filters by day and returns everything without one', () => {
-		const day = changelog[0].date;
-		expect(entriesOn(day).every((entry) => entry.date === day)).toBe(true);
-		expect(entriesOn(day).length).toBe(1);
-		expect(entriesOn(null)).toEqual(changelog);
-		expect(entriesOn('1999-01-01')).toEqual([]);
 	});
 
 	it('exposes the newest day as the latest date', () => {

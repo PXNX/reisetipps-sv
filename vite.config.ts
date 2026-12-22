@@ -1,7 +1,7 @@
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-bun';
 import { withPwa } from '@vite-pwa/sveltekit';
 
 export default defineConfig({
@@ -21,7 +21,9 @@ export default defineConfig({
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				adapter: adapter()
+				// The Bun server serves the prerendered pages as files, so pre-compressing
+				// them at build time (brotli/gzip, ETag per variant) is free speed at request time.
+				adapter: adapter({ precompress: true })
 			},
 			{
 				registerType: 'prompt',

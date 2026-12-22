@@ -6,9 +6,8 @@
 	 * visible state - no icon-only surprises.
 	 */
 	import { onMount } from 'svelte';
-	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { localizeHref, locales } from '#lib/paraglide/runtime';
+	import { localizeHref, locales, setLocale } from '#lib/paraglide/runtime';
 	import { currentLocale, LOCALE_CHOICE_KEY } from '#lib/i18n';
 	import { textSize, type TextSize } from '#lib/stores/textSize.svelte';
 	import { installHint } from '#lib/stores/installHint.svelte';
@@ -106,24 +105,26 @@
 					</div>
 					<div class="join mt-3 w-full">
 						{#each locales as locale (locale)}
-							<a
-								href={localizeHref(page.url.pathname, { locale })}
-								data-sveltekit-reload
+							<button
+								type="button"
 								class="btn join-item h-12 flex-1 {currentLocale() === locale
 									? 'btn-primary'
 									: 'btn-soft'}"
 								aria-current={currentLocale() === locale ? 'true' : undefined}
 								onclick={() => {
+									if (currentLocale() === locale) return;
 									try {
 										localStorage.setItem(LOCALE_CHOICE_KEY, '1');
 									} catch {
 										// Storage can be unavailable; the chosen locale still applies this visit.
 									}
 									trackEvent('language_changed', { locale });
+									// Stores the choice and reloads, so every message re-renders.
+									setLocale(locale);
 								}}
 							>
 								{locale === 'de' ? 'Deutsch' : 'English'}
-							</a>
+							</button>
 						{/each}
 					</div>
 				</div>

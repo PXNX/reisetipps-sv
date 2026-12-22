@@ -9,10 +9,8 @@ export default defineConfig({
 		tailwindcss(),
 		withPwa(
 			{
-				// Every page is static HTML. The explicit English entries are needed because the
-				// prerenderer only finds pages by following links, and the language switch lives
-				// in a lazily loaded sheet - without them /en would 404 in production.
-				prerender: { entries: ['*', '/en', '/en/changelog', '/en/privacy'] },
+				// Every page is static HTML.
+				prerender: { entries: ['*'] },
 				// Absolute URLs: the service worker then registers at /sw.js with scope / from every
 				// page, instead of a path relative to the current URL.
 				paths: { relative: false },
@@ -138,7 +136,9 @@ export default defineConfig({
 			project: './project.inlang',
 			outdir: './src/lib/paraglide',
 			emitTsDeclarations: true,
-			strategy: ['url', 'baseLocale']
+			// No `url` strategy: the locale never appears in the path. An explicit
+			// choice in Settings wins, then the browser language, then German.
+			strategy: ['localStorage', 'preferredLanguage', 'baseLocale']
 		})
 	],
 	test: {

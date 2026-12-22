@@ -14,6 +14,17 @@ const text = (de: string, en: string): LocalizedText => ({ de, en });
 /** Newest first. Add to an existing day instead of creating a second entry for the same date. */
 export const changelog: ChangelogEntry[] = [
 	{
+		date: '2026-12-22',
+		kind: 'polish',
+		title: text('Eine Sprache, eine Adresse', 'One language, one address'),
+		changes: [
+			text(
+				'Die Sprache steckt nicht mehr in der Adresse: Der Guide erscheint auf Deutsch oder Englisch – je nach Gerätesprache oder deiner Wahl in den Einstellungen – und bleibt unter derselben Adresse erreichbar.',
+				'The language no longer lives in the address: the guide opens in German or English – following your device language or your choice in Settings – and stays reachable at the same address.'
+			)
+		]
+	},
+	{
 		date: '2026-12-20',
 		kind: 'feature',
 		title: text('Neu und aufgeräumt', 'New and tidy'),

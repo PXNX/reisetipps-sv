@@ -4,9 +4,9 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"dev": "bun --smol x vite dev",
+		"dev": "BUN_JSC_forceRAMSize=268435456 bun --smol --bun x vite dev",
 		"build": "bun --smol x vite build",
-		"preview": "bun --smol x vite preview",
+		"preview": "bun --smol --bun x vite preview",
 		"prepare": "bun --smol x svelte-kit sync || echo ''",
 		"check": "bun --smol x svelte-kit sync && bun --smol x svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "bun --smol x svelte-kit sync && bun --smol x svelte-check --tsconfig ./tsconfig.json --watch",

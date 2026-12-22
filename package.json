@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "bun --smol x vite dev",
-		"build": "bun --smol --bun x vite build",
+		"build": "bun --smol x vite build",
 		"preview": "bun --smol x vite preview",
 		"prepare": "bun --smol x svelte-kit sync || echo ''",
 		"check": "bun --smol x svelte-kit sync && bun --smol x svelte-check --tsconfig ./tsconfig.json",
@@ -22,7 +22,7 @@
 	"devDependencies": {
 		"@iconify-json/fluent": "^1.2.63",
 		"@inlang/paraglide-js": "^3.5.1",
-		"@sveltejs/adapter-bun": "^1.0.4",
+		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@sveltejs/kit": "^3.6.0",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@tailwindcss/vite": "^4.3.5",

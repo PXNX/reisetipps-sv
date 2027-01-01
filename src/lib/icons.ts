@@ -1,7 +1,13 @@
 import { iconData } from './iconData';
+import { iconDataEmoji } from './iconDataEmoji';
 import { fluentNames } from './iconNames';
 
 export { categoryIcons, fluentNames, locationEmoji, locationIconName } from './iconNames';
+
+// Map pins are built as HTML strings inside Leaflet, so they need the emoji artwork
+// synchronously. This module is only part of the map page, where that cost is paid anyway;
+// every other page gets the emoji lazily through Icon.svelte instead.
+Object.assign(iconData, iconDataEmoji);
 
 /** Fluent SVG markup for Leaflet's HTML-based markers. */
 export function fluentSvg(name: string, size = 22): string {

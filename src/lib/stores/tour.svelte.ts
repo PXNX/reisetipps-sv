@@ -1,109 +1,55 @@
-import { browser } from '$app/env';
-import { SvelteSet } from 'svelte/reactivity';
 import { locations } from '#lib/data/locations';
 import type { Location } from '#lib/data/types';
+import { tourState, type TourMode } from './tourState.svelte';
 
-export type TourMode = 'walk' | 'bike';
+export type { TourMode };
 
-const STOPS_KEY = 'tour-stops';
-const MODE_KEY = 'tour-mode';
+const knownIds = new Set(locations.map((location) => location.id));
 
-function loadStops(): SvelteSet<string> {
-	if (!browser) return new SvelteSet();
-	try {
-		const raw = localStorage.getItem(STOPS_KEY);
-		if (!raw) return new SvelteSet();
-		// Drop ids that no longer exist, e.g. from an older build.
-		const known = new Set(locations.map((location) => location.id));
-		return new SvelteSet((JSON.parse(raw) as string[]).filter((id) => known.has(id)));
-	} catch {
-		return new SvelteSet();
-	}
-}
-
-function loadMode(): TourMode {
-	if (!browser) return 'walk';
-	try {
-		return localStorage.getItem(MODE_KEY) === 'bike' ? 'bike' : 'walk';
-	} catch {
-		return 'walk';
-	}
-}
-
-function saveStops(stops: SvelteSet<string>) {
-	if (!browser) return;
-	localStorage.setItem(STOPS_KEY, JSON.stringify([...stops]));
+// Stored ids can outlive the place they point at, e.g. after a rebuild. Only this module knows
+// the dataset, so drop the stale ids the first time it loads.
+for (const id of [...tourState.stops]) {
+	if (!knownIds.has(id)) tourState.stops.delete(id);
 }
 
 /**
- * The reader's own tour: an ordered list of stops plus the travel mode. It is planned by adding
- * places from the details view, kept in localStorage and shared by every other view.
+ * The reader's tour with the place dataset attached. The layout badge reads tourState instead,
+ * so the places chunk only loads where places are shown (or once a tour actually has stops).
  */
-class Tour {
-	stops = loadStops();
-	mode = $state<TourMode>(loadMode());
+export const tour = {
+	get stops() {
+		return tourState.stops;
+	},
+
+	get mode(): TourMode {
+		return tourState.mode;
+	},
+
+	get count(): number {
+		return tourState.count;
+	},
 
 	/** The stops in order, resolved against the current location list. */
 	get plan(): Location[] {
 		const byId = new Map(locations.map((location) => [location.id, location]));
-		return [...this.stops].flatMap((id) => {
+		return [...tourState.stops].flatMap((id) => {
 			const location = byId.get(id);
 			return location ? [location] : [];
 		});
-	}
+	},
 
-	get count(): number {
-		return this.stops.size;
-	}
-
-	has(id: string): boolean {
-		return this.stops.has(id);
-	}
-
-	toggle(id: string) {
-		if (this.stops.has(id)) this.stops.delete(id);
-		else this.stops.add(id);
-		saveStops(this.stops);
-	}
-
-	remove(id: string) {
-		this.stops.delete(id);
-		saveStops(this.stops);
-	}
+	has: (id: string) => tourState.has(id),
+	toggle: (id: string) => tourState.toggle(id),
+	remove: (id: string) => tourState.remove(id),
+	move: (id: string, direction: -1 | 1) => tourState.move(id, direction),
+	clear: () => tourState.clear(),
+	setMode: (mode: TourMode) => tourState.setMode(mode),
 
 	/** Replaces the whole plan, e.g. when a shared link is opened. Unknown ids are ignored. */
 	setStops(ids: string[]) {
-		const known = new Set(locations.map((location) => location.id));
-		this.stops.clear();
-		for (const id of ids) {
-			if (known.has(id)) this.stops.add(id);
-		}
-		saveStops(this.stops);
+		tourState.replaceStops(ids.filter((id) => knownIds.has(id)));
 	}
-
-	move(id: string, direction: -1 | 1) {
-		const order = [...this.stops];
-		const index = order.indexOf(id);
-		const target = index + direction;
-		if (index < 0 || target < 0 || target >= order.length) return;
-		[order[index], order[target]] = [order[target], order[index]];
-		this.stops.clear();
-		for (const stop of order) this.stops.add(stop);
-		saveStops(this.stops);
-	}
-
-	clear() {
-		this.stops.clear();
-		saveStops(this.stops);
-	}
-
-	setMode(mode: TourMode) {
-		this.mode = mode;
-		if (browser) localStorage.setItem(MODE_KEY, mode);
-	}
-}
-
-export const tour = new Tour();
+};
 
 /** A Google Maps directions link with every stop as a waypoint, on foot or by bike. */
 export function tourRouteUrl(stops: Location[], mode: TourMode): string {

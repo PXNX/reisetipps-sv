@@ -12,25 +12,27 @@
 	import InstallHint from '#lib/components/sheets/InstallHint.svelte';
 	import ServiceWorker from '#lib/components/sheets/ServiceWorker.svelte';
 	import SuggestSheet from '#lib/components/sheets/SuggestSheet.svelte';
-	import TourPlanner from '#lib/components/sheets/TourPlanner.svelte';
 	import { locationMarks } from '#lib/stores/locationMarks.svelte';
-	import { tour } from '#lib/stores/tour.svelte';
+	import { tourState } from '#lib/stores/tourState.svelte';
 	import { shell } from '#lib/stores/shell.svelte';
 	import { trackEvent } from '#lib/telemetry';
 	import Icon from '#lib/components/ui/Icon.svelte';
 
 	let { children } = $props();
 
-	// These three sheets read the whole locations dataset, which every other page would then
-	// download too. Import them the first time one is opened; once shown they stay mounted so
-	// their close animation can finish. The promises are cached and not reactive, so an
-	// unrelated update never re-runs the await block.
+	// These sheets (and the tour store behind the tour planner) read the whole locations
+	// dataset, which every other page would then download too. Import them the first time one
+	// is opened; once shown they stay mounted so their close animation can finish. The
+	// promises are cached and not reactive, so an unrelated update never re-runs the await
+	// block.
 	type WishlistModule = typeof import('#lib/components/sheets/WishlistSheet.svelte');
 	type SettingsModule = typeof import('#lib/components/sheets/SettingsSheet.svelte');
 	type PassportModule = typeof import('#lib/components/sheets/PassportSheet.svelte');
+	type TourModule = typeof import('#lib/components/sheets/TourPlanner.svelte');
 	let wishlistLoad: Promise<WishlistModule> | null = null;
 	let settingsLoad: Promise<SettingsModule> | null = null;
 	let passportLoad: Promise<PassportModule> | null = null;
+	let tourLoad: Promise<TourModule> | null = null;
 	function loadWishlist() {
 		return (wishlistLoad ??= import('#lib/components/sheets/WishlistSheet.svelte'));
 	}
@@ -40,10 +42,18 @@
 	function loadPassport() {
 		return (passportLoad ??= import('#lib/components/sheets/PassportSheet.svelte'));
 	}
-	let shown = $state({ wishlist: false, settings: false, passport: false });
+	function loadTour() {
+		return (tourLoad ??= import('#lib/components/sheets/TourPlanner.svelte'));
+	}
+	let shown = $state({ wishlist: false, settings: false, passport: false, tour: false });
 	$effect(() => {
 		const active = shell.active;
 		if (active && active in shown) shown[active as keyof typeof shown] = true;
+	});
+	// The floating tour button lives inside TourPlanner and only shows once stops exist, so
+	// mount the planner as soon as there are stops - and never on a page without one.
+	$effect(() => {
+		if (tourState.count > 0) shown.tour = true;
 	});
 
 	const path = $derived(deLocalizeUrl(page.url).pathname);
@@ -60,6 +70,7 @@
 			loadWishlist();
 			loadSettings();
 			loadPassport();
+			loadTour();
 		});
 	});
 
@@ -75,7 +86,7 @@
 
 	function openTour() {
 		shell.open('tour');
-		trackEvent('tour_opened', { stops: tour.count, mode: tour.mode });
+		trackEvent('tour_opened', { stops: tourState.count, mode: tourState.mode });
 	}
 </script>
 
@@ -127,10 +138,10 @@
 				</li>
 				<li>
 					<button type="button" onclick={openTour}>
-						<Icon name={tour.mode === 'bike' ? 'bike' : 'walk'} size={19} />
+						<Icon name={tourState.mode === 'bike' ? 'bike' : 'walk'} size={19} />
 						{m.tour_title()}
-						{#if tour.count > 0}
-							<span class="badge badge-primary badge-sm ml-auto">{tour.count}</span>
+						{#if tourState.count > 0}
+							<span class="badge badge-primary badge-sm ml-auto">{tourState.count}</span>
 						{/if}
 					</button>
 				</li>
@@ -254,7 +265,11 @@
 	<GreetingSheet />
 	<InstallHint />
 	<ServiceWorker />
-	<TourPlanner />
+	{#if shown.tour}
+		{#await loadTour() then { default: TourPlanner }}
+			<TourPlanner />
+		{/await}
+	{/if}
 	{#if shown.wishlist}
 		{#await loadWishlist() then { default: WishlistSheet }}
 			<WishlistSheet open={shell.isOpen('wishlist')} onclose={() => shell.close()} />

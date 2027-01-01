@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as m from '#lib/paraglide/messages.js';
 	import { trackEvent } from '#lib/telemetry';
+	import { photoSrcSet } from '#lib/photos';
 	import Icon from '../ui/Icon.svelte';
 	import LoadingImage from '../ui/LoadingImage.svelte';
 
@@ -211,7 +212,10 @@
 				{#key index}
 					<img
 						src={slides[index].src}
+						srcset={photoSrcSet(slides[index].src) || undefined}
+						sizes="(min-width: 640px) calc(100vw - 48px), calc(100vw - 24px)"
 						alt={slides[index].alt}
+						decoding="async"
 						class="gallery-fade max-h-[68dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl ring-1 ring-white/10 transition-opacity duration-300 {slideLoaded &&
 						!slideFailed
 							? 'opacity-100'

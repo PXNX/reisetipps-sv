@@ -3,7 +3,8 @@
  * Writes smaller copies of every place photo next to the originals:
  * - static/images/thumbs/…webp  (144 px, for list rows and search results)
  * - static/images/medium/…webp  (900 px wide, for the photo at the top of a place)
- * - static/images/large/…webp   (1600 px wide, for the full-screen gallery)
+ * - static/images/large/…webp   (1600 px wide, for the full-screen gallery; skipped
+ *   when the original is already at most 900 px wide, since medium covers it)
  * The originals stay for downloads and postcards. Run after adding photos:
  *   bun scripts/generate-photo-sizes.ts
  */
@@ -24,6 +25,11 @@ interface TargetSize {
 	dir: string;
 	apply: (image: Bun.Image, size: { width: number; height: number }) => Bun.Image;
 	quality: number;
+	/**
+	 * Only write this copy when the original is wider than this. A narrower original
+	 * would come out identical to a smaller copy, wasting space for nothing.
+	 */
+	minWidth?: number;
 }
 
 const sizes: TargetSize[] = [
@@ -42,8 +48,10 @@ const sizes: TargetSize[] = [
 	},
 	{
 		// The lightbox fills the screen; 1600 px stays crisp on a phone and halves the
-		// megabytes the original costs.
+		// megabytes the original costs. Originals at most 900 px wide are skipped: the
+		// medium copy already is the whole photo, so a large copy would only repeat it.
 		dir: 'static/images/large',
+		minWidth: 900,
 		apply: (img, size) => (size.width > 1600 ? img.resize(1600) : img),
 		quality: 76
 	}
@@ -53,7 +61,8 @@ let written = 0;
 for (const file of walk(source)) {
 	const rel = relative(source, file).replace(/\.[^.]+$/, '.webp');
 	const size = await new Bun.Image(file).metadata();
-	for (const { dir, apply, quality } of sizes) {
+	for (const { dir, apply, quality, minWidth } of sizes) {
+		if (minWidth && size.width <= minWidth) continue;
 		const out = join(dir, rel);
 		if (existsSync(out) && statSync(out).mtimeMs >= statSync(file).mtimeMs) continue;
 		mkdirSync(dirname(out), { recursive: true });

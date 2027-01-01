@@ -1,7 +1,8 @@
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
-import adapter from '@sveltejs/adapter-vercel';
+import adapterVercel from '@sveltejs/adapter-vercel';
+import adapterBun from '@sveltejs/adapter-bun';
 import { withPwa } from '@vite-pwa/sveltekit';
 
 export default defineConfig({
@@ -19,7 +20,9 @@ export default defineConfig({
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				adapter: adapter()
+				adapter: process.env.VERCEL
+					? adapterVercel({ runtime: 'bun1.x' })
+					: adapterBun({ buildOptions: { compile: { aot: true } } })
 			},
 			{
 				registerType: 'prompt',
@@ -67,7 +70,8 @@ export default defineConfig({
 							handler: 'CacheFirst',
 							options: {
 								cacheName: 'place-photos',
-								expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 90 }
+								// 202 medium/large copies exist, plus originals opened from the map.
+								expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 }
 							}
 						},
 						{

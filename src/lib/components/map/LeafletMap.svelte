@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { Map as LMap, TileLayer, Marker, DivIcon, ControlZoom, Polyline } from 'sveaflet';
+	import { untrack } from 'svelte';
+	import { Map as LMap, TileLayer, ControlZoom, Polyline } from 'sveaflet';
 	import type { Map } from 'leaflet';
 	import { browser } from '$app/env';
 	import type { Location } from '#lib/data/types';
-	import { localize } from '#lib/i18n';
 	import { locationMarks } from '#lib/stores/locationMarks.svelte';
-	import { fluentImg, locationIconName } from '#lib/icons';
 	import { mapTiles as tiles, type MapLayer as Layer } from '#lib/mapTiles';
 	import { haversineDistanceKm } from '#lib/geo';
 	import { tour } from '#lib/stores/tour.svelte';
+	import MapPin from './MapPin.svelte';
 
 	const reducedMotion =
 		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,11 +64,19 @@
 
 	// Focus changes come from search, the list and the wishlist. Fly there gently instead of
 	// jumping, and keep enough of the map visible above the sheet once it opens.
+	// Only the id drives this: the location list changes with every filter, search or origin
+	// update, and reading it untracked keeps a 0.9s flyTo animation from restarting each time.
+	let flownFocusId: string | null = null;
 	$effect(() => {
 		const id = focusId;
-		if (!map || !id) return;
-		const target = locations.find((location) => location.id === id);
+		if (!id) {
+			flownFocusId = null;
+			return;
+		}
+		if (!map || id === flownFocusId) return;
+		const target = untrack(() => locations.find((location) => location.id === id));
 		if (!target) return;
+		flownFocusId = id;
 		if (reducedMotion) map.panTo(target.coordinates);
 		else map.flyTo(target.coordinates, Math.max(map.getZoom(), 13), { duration: 0.9 });
 	});
@@ -116,28 +124,8 @@
 				/>
 			{/if}
 			{#each locations as location, index (location.id)}
-				<Marker
-					latLng={location.coordinates}
-					options={{ keyboard: true, riseOnHover: true }}
-					onclick={() => onselect(location)}
-				>
-					<!-- sveaflet reads the icon options once, so a changed state (selected, visited,
-					     starred) rebuilds just that pin's icon. -->
-					{#key pinClass(location)}
-						<DivIcon
-							options={{
-								className: pinClass(location),
-								iconSize: [30, 36],
-								iconAnchor: [15, 34]
-							}}
-							style="--pin-delay: {Math.min(index, 24) * 12}ms"
-						>
-							{@html fluentImg(locationIconName(location), 16)}
-							<!-- No hover tooltip; the name is still announced to screen readers. -->
-							<span class="sr-only">{localize(location.name)}</span>
-						</DivIcon>
-					{/key}
-				</Marker>
+				{const classes = $derived(pinClass(location))}
+				<MapPin {location} {index} pinClasses={classes} {onselect} />
 			{/each}
 		</LMap>
 	{/if}
@@ -179,8 +167,6 @@
 			0 3px 8px rgb(0 0 0 / 0.4),
 			0 0 0 2px rgb(6 20 32 / 0.45);
 		transform-origin: 50% 100%;
-		animation: pin-drop 300ms cubic-bezier(0.34, 1.5, 0.5, 1) backwards;
-		animation-delay: var(--pin-delay, 0ms);
 		transition:
 			transform 160ms cubic-bezier(0.34, 1.6, 0.5, 1),
 			box-shadow 160ms ease-out;
@@ -252,12 +238,13 @@
 		--pin-color: #f3b3cd;
 	}
 
-	/* A place within roughly 12 km quietly breathes, so nearby options are easy to spot.
-	   Opacity is composited; animating the ring's box-shadow would repaint every near pin. */
+	/* A place within roughly 12 km gets a quiet static ring, so nearby options are easy to
+	   spot without an endless animation repainting every near pin. */
 	:global(.map-pin-near > div) {
-		animation:
-			pin-drop 300ms cubic-bezier(0.34, 1.5, 0.5, 1) backwards,
-			pin-near 2.8s ease-in-out 400ms infinite;
+		box-shadow:
+			0 3px 8px rgb(0 0 0 / 0.4),
+			0 0 0 2px rgb(6 20 32 / 0.45),
+			0 0 0 6px rgb(127 211 234 / 0.2);
 	}
 
 	:global(.map-pin-visited > div) {
@@ -317,7 +304,6 @@
 
 	:global(.map-pin-highlight > div) {
 		--pin-color: #7fd3ea;
-		animation: pin-pulse 2s ease-in-out infinite;
 	}
 
 	/* ------------------------------------------------------ map furniture ---- */
@@ -380,6 +366,19 @@
 		color: #7fd3ea !important;
 	}
 
+	/* Motion here is decoration: the drop-in and the highlight pulse only run when the reader
+	   has not asked for reduced motion. */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.map-pin > div) {
+			animation: pin-drop 300ms cubic-bezier(0.34, 1.5, 0.5, 1) backwards;
+			animation-delay: var(--pin-delay, 0ms);
+		}
+
+		:global(.map-pin-highlight > div) {
+			animation: pin-pulse 2s ease-in-out infinite;
+		}
+	}
+
 	@keyframes pin-drop {
 		from {
 			opacity: 0;
@@ -388,16 +387,6 @@
 		to {
 			opacity: 1;
 			transform: none;
-		}
-	}
-
-	@keyframes pin-near {
-		0%,
-		100% {
-			opacity: 1;
-		}
-		50% {
-			opacity: 0.7;
 		}
 	}
 

@@ -280,6 +280,8 @@
 
 	function close() {
 		selected = null;
+		// Cleared so the map flies to the same place again when it is reopened later.
+		focusId = null;
 	}
 
 	function toggleHideVisited() {
